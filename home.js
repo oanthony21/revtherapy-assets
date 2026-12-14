@@ -20,7 +20,7 @@ var RT_HOME = {
 
   // "Subscribe" button: opens a popup showing this Systeme.io opt-in page (name + email form).
   // Leave "" and the button shows "Follow" (Facebook) instead.
-  subscribeUrl: "",
+  subscribeUrl: "https://www.revtherapy.co/subscribe",
 
   socials: {
     facebook:  "https://www.facebook.com/rev.therapy",
@@ -35,9 +35,13 @@ var RT_HOME = {
     b: { name: "Lamborghini Aventador",  spec: "6.5L V12 · 700 CV" },
     video: "https://www.tiktok.com/@rev.therapy/video/7718430390934867202"   // the battle video (button "Watch the battle")
   },
+  // Stats: Umami website ID (cloud.umami.is > Settings > Websites > your site > Website ID).
+  // Leave "" for no stats. If the Umami script is already on the page, this is ignored.
+  umamiId: "1e17a963-95de-4431-a020-7de53ec30127",
+
   // Real vote counting: the Google Apps Script web-app link (ends in /exec). See vote-counter.gs.
   // Leave "" and the site only remembers each visitor's own pick.
-  voteApi: "",
+  voteApi: "https://script.google.com/macros/s/AKfycbyEoi7Lqpx5OzzZ1mHiWAUU-BJUhW0KEdK06CxCD9kJtPMSz2GWAnQaXA0nKAwpVndQ/exec",
 
   // ---------- LATEST VIDEOS ----------
   // Paste TikTok, Instagram, Facebook or YouTube Shorts links, newest first. 3 or 6 look best.
@@ -569,7 +573,7 @@ var RT_HOME = {
           if (C.voteApi) api().then(function (t) { show(prev, t); }, function () { show(prev); }); else show(prev);
           return;
         }
-        store(key, sd);
+        store(key, sd); track("vote", { battle: B.number, car: B[sd].name });
         if (!C.voteApi) { show(sd); return; }
         busy = true; note.textContent = "Counting your vote…";
         api(sd).then(function (t) { show(sd, t); }, function () { show(sd); }).then(function () { busy = false; });
@@ -637,6 +641,33 @@ var RT_HOME = {
     });
   }
 
+  /* ---------- stats (Umami) ---------- */
+  function track(name, data) { try { if (window.umami && umami.track) umami.track(name, data || {}); } catch (e) {} }
+
+  function stats() {
+    if (C.umamiId && !window.umami && !document.querySelector('script[src*="umami"]')) {
+      var sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
+      sc.setAttribute("data-website-id", C.umamiId); document.head.appendChild(sc);
+    }
+    var page = document.getElementById("rt-home") ? "home" : document.getElementById("rt-gear-page") ? "gear" : document.getElementById("rt-blog-page") ? "blog" : "other";
+    function txt(el, sel) { var x = el && el.querySelector(sel); return x ? (x.textContent || x.getAttribute("alt") || "").trim().slice(0, 80) : ""; }
+    // One listener classifies every click we care about.
+    document.addEventListener("click", function (e) {
+      var t = e.target; if (!t.closest) return;
+      var a = t.closest("a, button"); if (!a || !a.closest(".rt-root")) return;
+      var href = a.getAttribute("href") || "", where = a.closest(".rt-nav") ? "nav" : a.closest(".rt-follow") ? "footer" : page;
+      if (/sponsored/.test(a.getAttribute("rel") || "")) { var g = a.closest(".rt-g"); track("amazon-click", { product: txt(g, "h3") || txt(a, "img"), page: page }); }
+      else if (a.classList.contains("rt-thumb") || a.hasAttribute("download") || /\/wallpapers\//.test(href) || (C.optinUrl && href === C.optinUrl)) track("wallpaper-click", { name: txt(a, "span") || "wallpaper of the week" });
+      else if (a.classList.contains("rt-sub")) track("subscribe-open", { where: where });
+      else if (a.classList.contains("rt-art")) track("article-click", { title: txt(a, "h3"), page: page });
+      else if (a.closest(".rt-g-btns")) track("review-click", { product: txt(a.closest(".rt-g"), "h3") });
+      else if (a.classList.contains("rt-chip")) track("filter", { value: a.getAttribute("data-g") || "all", page: page });
+      else if (a.classList.contains("rt-retry")) track("video-reload", {});
+      else if (a.classList.contains("rt-link")) track("section-link", { label: a.textContent.replace(/[^\w ()]/g, "").trim() });
+      else if (/instagram\.com|tiktok\.com|facebook\.com/.test(href)) track("social-click", { network: (href.match(/(instagram|tiktok|facebook)/) || [])[1], where: where });
+    }, true);
+  }
+
   function subscribe() {
     if (!C.subscribeUrl) return;
     var m = null, last = null;
@@ -646,14 +677,14 @@ var RT_HOME = {
       if (!m) {
         m = document.createElement("div"); m.className = "rt-modal rt-root"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Subscribe");
         m.innerHTML = '<div class="rt-modal-bg"></div><div class="rt-modal-box"><button class="rt-x" type="button" aria-label="Close">&times;</button>' +
-          '<div class="rt-kicker">Join the garage</div><h2 class="rt-h">Get the <span>good stuff</span></h2><p>New sound battles, free wallpapers and the best car gear. No spam.</p>' +
+          '<div class="rt-kicker">Join the garage</div><h2 class="rt-h">Get the <span>good stuff</span></h2><p>New articles, car facts worth knowing and the gear we actually rate. No spam.</p>' +
           '<iframe title="Subscribe form" src="about:blank"></iframe></div>';
         document.body.appendChild(m);
         m.querySelector(".rt-modal-bg").addEventListener("click", close);
         m.querySelector(".rt-x").addEventListener("click", close);
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
       }
-      var f = m.querySelector("iframe"); if (f.getAttribute("src") === "about:blank") f.src = C.subscribeUrl;
+      var f = m.querySelector("iframe"); if (f.getAttribute("src") === "about:blank") f.src = C.subscribeUrl + (C.subscribeUrl.indexOf("?") < 0 ? "?" : "&") + "embed=1";
       m.style.display = "flex"; document.documentElement.style.overflow = "hidden";
       requestAnimationFrame(function () { m.classList.add("rt-open"); m.querySelector(".rt-x").focus(); });
     }
@@ -675,7 +706,7 @@ var RT_HOME = {
       bp.innerHTML = nav(false) + blogPage() + follow();
       chipsBehaviour(bp); observe(bp); progress(bp); smooth(bp);
     }
-    if (!window.__rtSub) { window.__rtSub = 1; subscribe(); }
+    if (!window.__rtSub) { window.__rtSub = 1; subscribe(); stats(); }
     if (gp && !gp.getAttribute("data-rt")) {
       gp.setAttribute("data-rt", "1"); gp.className += " rt-root";
       gp.innerHTML = nav(false) + gearPage() + follow();
