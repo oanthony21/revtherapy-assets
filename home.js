@@ -18,10 +18,6 @@ var RT_HOME = {
   // Leave "" and the buttons download the wallpaper directly (no email).
   optinUrl: "",
 
-  // "Subscribe" button: opens a popup showing this Systeme.io opt-in page (name + email form).
-  // Leave "" and the button shows "Follow" (Facebook) instead.
-  subscribeUrl: "https://www.revtherapy.co/subscribe",
-
   socials: {
     facebook:  "https://www.facebook.com/rev.therapy",
     instagram: "https://www.instagram.com/rev.therapy",
@@ -35,13 +31,6 @@ var RT_HOME = {
     b: { name: "Lamborghini Aventador",  spec: "6.5L V12 · 700 CV" },
     video: "https://www.tiktok.com/@rev.therapy/video/7718430390934867202"   // the battle video (button "Watch the battle")
   },
-  // Stats: Umami website ID (cloud.umami.is > Settings > Websites > your site > Website ID).
-  // Leave "" for no stats. If the Umami script is already on the page, this is ignored.
-  umamiId: "1e17a963-95de-4431-a020-7de53ec30127",
-
-  // Real vote counting: the Google Apps Script web-app link (ends in /exec). See vote-counter.gs.
-  // Leave "" and the site only remembers each visitor's own pick.
-  voteApi: "https://script.google.com/macros/s/AKfycbyEoi7Lqpx5OzzZ1mHiWAUU-BJUhW0KEdK06CxCD9kJtPMSz2GWAnQaXA0nKAwpVndQ/exec",
 
   // ---------- LATEST VIDEOS ----------
   // Paste TikTok, Instagram, Facebook or YouTube Shorts links, newest first. 3 or 6 look best.
@@ -55,7 +44,6 @@ var RT_HOME = {
     { title: "Lamborghini Revuelto", url: "https://www.tiktok.com/@rev.therapy/video/7715084853695270166" },
     { title: "Ferrari SF90",         url: "https://www.tiktok.com/@rev.therapy/video/7718024191911431446" }
   ],
-  videosShown: 3,   // how many videos from the list appear on the homepage
   videosLink: "https://www.instagram.com/rev.therapy",   // "All videos" button
 
   // ---------- WALLPAPERS ----------
@@ -129,56 +117,21 @@ var RT_HOME = {
   ],
 
   // ---------- ARTICLES ----------
-  // Newest first. The homepage shows the first 6; the blog page shows all of them.
-  // img = the article's cover image (right-click the cover on the blog > Copy image address).
   articles: [
-    { title: "The $40 Tool That Reads Your Check Engine Light", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/ancel-obd2-scanner",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6ae8a76acbbcf9.97046811_images_1.43_1.png",
-      ex: "The $40 ANCEL AD410 reads your check engine light, clears codes and shows live data. No app, no garage fee." },
-    { title: "The Cleanest Way to Mount Your Phone in Any Car", tag: "Tech", url: "https://www.revtherapy.co/blog/lisen-car-mount",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a86ec2e63d5d6.75147914_61EgpJ9dL._AC_SL1000__1.43_1.png",
-      ex: "Suction cups leave marks, clamps block your vents. The cleanest phone mount is magnetic, flush and one-handed." },
-    { title: "The $8 Tool That Could Prevent a Blowout", tag: "Safety", url: "https://www.revtherapy.co/blog/astroai",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a79f59e14d7f8.36210119_71k7ETf0DAL._SL1500__1.43_1.png",
-      ex: "Underinflated tires cause blowouts, waste fuel and wear out faster. This $8 gauge catches it in seconds." },
-    { title: "Car Emergency Kit Essentials: 5 Things Every Driver Needs", tag: "Emergency", url: "https://www.revtherapy.co/blog/car-emergency-kit",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a675face44a19.79935173_nischal-kanishk-i5W5r1IQ6wA-unsplash_1.43_1.png",
-      ex: "Forget the 142-piece junk boxes. These 5 essentials actually cover a breakdown." },
-    { title: "The 1000-Amp Box That Saves You From a $150 Tow", tag: "Emergency", url: "https://www.revtherapy.co/blog/noco-boost",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a60aaaa988ee1.61355494_91PF8cxu2ML._AC_SL1500__1.43_1.png",
-      ex: "NOCO Boost Plus GB40 review: restart a dead battery with no second car. How to use it, real limits, honest cons." },
-    { title: "Meguiar's Hybrid Ceramic Wax Review: The $15 Ceramic Spray", tag: "Detailing", url: "https://www.revtherapy.co/blog/meguiar-hybrid-ceramic-wax-review",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a4bf1d816cdf6.99423154_pexels-photo-6873177_1.43_1.png",
-      ex: "The spray-on, rinse-off ceramic wax that makes water bead off your paint. Real durability, honest cons." },
-    { title: "This $44 Device Converts Your Car to Wireless CarPlay", tag: "Tech", url: "https://www.revtherapy.co/blog/wireless-carplay",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a2d1f018334a9.31412741_vadym-kudriavtsev-I3cOqvPflbU-unsplash_1.43_1.png",
-      ex: "Wired CarPlay in your car? This adapter makes it wireless for good. Plug in, pair once, done." },
-    { title: "The $9 Tool Every Driver Needs in Their Car", tag: "Safety", url: "https://www.revtherapy.co/blog/tool-every-driver-needs",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a160306be0449.21953343_sippakorn-yamkasikorn-etT-7AqYKOA-unsplash_1.43_1.png",
-      ex: "Breaks car windows and cuts seat belts. Every driver needs one and almost nobody has it." },
-    { title: "The Cheapest Car Detailing Hack Nobody Talks About", tag: "Detailing", url: "https://www.revtherapy.co/blog/cheapest-car-detailing-hack",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a0c5a6b5e0796.01909785_vitali-adutskevich-gAm_dPRQqvQ-unsplash_1.43_1.png",
-      ex: "The $10 gel pro detailers use on every job: vents, cup holders and every tight gap in minutes." },
-    { title: "Best Men's Grooming Kits of 2026", tag: "Grooming", url: "https://www.revtherapy.co/blog/best-grooming-kit-2026",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6a02308d3ef8a2.56777978_andrea-donato-V3NNg858vkA-unsplash_1.43_1_1.43_1.png",
-      ex: "Two kits, one complete 10-minute routine: body, beard and skin. Under $90 combined." },
-    { title: "How to Remove Small Scratches From Car Paint at Home", tag: "Detailing", url: "https://www.revtherapy.co/blog/remove-scratches-from-car",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69fc92e4f0cfc9.05789383_pexels-gustavo-fring-6870296_1.43_1.png",
-      ex: "Most small scratches can be fixed at home in under an hour. The exact steps, and the one product that works." },
-    { title: "Top 10 Budget Cars For New Drivers in 2026", tag: "Buying guide", url: "https://www.revtherapy.co/blog/budget-cars-2026",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69f9e85df31cd4.58580219_pexels-freestockpro-9822745_1.43_1.png",
-      ex: "The 10 best first cars under $15,000: reliability, insurance costs, fuel economy and what to watch for." },
-    { title: "Best Budget Detailing Kit Under €50", tag: "Detailing", url: "https://www.revtherapy.co/blog/best-budget-detailing-kit",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69f35c6c2b0c67.32403813_nik-phP5Qa0CauQ-unsplash_1.43_1.png",
-      ex: "" },
-    { title: "How to Detail Your Car at Home Like a Pro", tag: "Detailing", url: "https://www.revtherapy.co/blog/how-to-detail-your-car-at-home",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69f35bf7b82944.97249196_deniz-demirci-4mUNFO4Kjyk-unsplash_1.43_1.png",
-      ex: "" },
-    { title: "Best Car Accessories on Amazon 2026", tag: "Buying guide", url: "https://www.revtherapy.co/blog/best-car-accessories-amazon-2026",
-      img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69f35ba6a30438.81840719_waldemar-brandt-c-xuKGftep4-unsplash_1.43_1.png",
-      ex: "" }
+    { title: "The car emergency kit you'll actually use", tag: "Emergency", url: "https://www.revtherapy.co/blog/car-emergency-kit",
+      img: "https://m.media-amazon.com/images/I/91XD8iKU+dL._AC_SL1500_.jpg" },
+    { title: "NOCO GB40: the jump starter that lives in your glovebox", tag: "Emergency", url: "https://www.revtherapy.co/blog/noco-boost",
+      img: "https://m.media-amazon.com/images/I/91PF8cxu2ML._AC_SL1500_.jpg" },
+    { title: "Meguiar's Hybrid Ceramic Wax: worth it?", tag: "Detailing", url: "https://www.revtherapy.co/blog/meguiar-hybrid-ceramic-wax-review",
+      img: "https://m.media-amazon.com/images/I/81vFQ6edbOL._AC_SX679_.jpg" },
+    { title: "The cheapest car detailing hack", tag: "Detailing", url: "https://www.revtherapy.co/blog/cheapest-car-detailing-hack",
+      img: "https://m.media-amazon.com/images/I/71R0gev+0zL._AC_SL1500_.jpg" },
+    { title: "Read your own engine codes with the ANCEL AD410", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/ancel-obd2-scanner",
+      img: "https://m.media-amazon.com/images/I/81S0XgJq1iL._AC_SL1500_.jpg" },
+    { title: "Wireless CarPlay in 2 minutes", tag: "Tech", url: "https://www.revtherapy.co/blog/wireless-carplay",
+      img: "https://m.media-amazon.com/images/I/61QCvBu+VcL._AC_SL1202_.jpg" }
   ],
-  blogUrl: "https://www.revtherapy.co/blog-index",
+  blogUrl: "https://www.revtherapy.co/blog",
   homeUrl: "https://www.revtherapy.co/",
 
   // ---------- GEAR STRIP ----------
@@ -303,12 +256,7 @@ var RT_HOME = {
     ".rt-vids{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}",
     ".rt-vid{position:relative;aspect-ratio:9/16;border:1px solid var(--l);background:#151515;overflow:hidden;transition:border-color .3s,transform .3s}",
     ".rt-vid:hover{border-color:var(--r);transform:translateY(-4px)}",
-    ".rt-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}",
-    ".rt-vid[data-fb]{cursor:pointer}.rt-vid-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1)}.rt-vid:hover .rt-vid-img{opacity:1;transform:scale(1.05)}",
-    ".rt-vid-n{font-family:'Bebas Neue';font-size:120px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(224,62,45,.55);position:absolute;top:18px;left:18px}",
-    ".rt-playing .rt-vid-t,.rt-playing .rt-vid-ph{display:none}",
-    ".rt-retry{position:absolute;top:10px;right:10px;z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(13,13,13,.75);color:#fff;font-size:19px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}.rt-retry:hover{opacity:1;background:var(--r)}",
-    ".rt-pv{position:relative}.rt-pv .rt-retry{top:18px;right:18px}",
+    ".rt-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}",
     ".rt-vid-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--m);text-align:center;padding:24px;background:repeating-linear-gradient(-24deg,transparent 0 22px,rgba(255,255,255,.025) 22px 23px)}",
     ".rt-play{width:74px;height:74px;border-radius:50%;border:2px solid var(--r);display:flex;align-items:center;justify-content:center;transition:background .3s,transform .3s}",
     ".rt-play:after{content:'';border-left:20px solid var(--w);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}",
@@ -331,17 +279,8 @@ var RT_HOME = {
     ".rt-arts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}",
     ".rt-art{display:flex;flex-direction:column;border:1px solid var(--l);background:#121212;transition:transform .35s,border-color .35s,box-shadow .35s}",
     ".rt-art:hover{transform:translateY(-6px);border-color:var(--r);box-shadow:0 24px 50px -24px rgba(224,62,45,.55)}",
-    ".rt-art-img{aspect-ratio:16/10;background:#1a1a1a;overflow:hidden;position:relative}",
-    ".rt-art-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}",
-    ".rt-art-b p{color:var(--m);font-size:15px;margin:10px 0 0}",
-    ".rt-art-big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rt-art-big .rt-art-img{aspect-ratio:auto;min-height:340px}.rt-art.rt-art-big .rt-art-b{padding:40px;justify-content:center}.rt-art.rt-art-big .rt-art-b .rt-h{font-size:clamp(36px,4vw,56px);flex:none}",
-    /* subscribe modal */
-    ".rt-modal{background:transparent;overflow:visible;position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .3s}.rt-modal.rt-open{opacity:1}",
-    ".rt-modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}",
-    ".rt-modal-box{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 36px);overflow:auto;background:var(--k);border:1px solid var(--l);border-top:4px solid var(--r);padding:34px 30px 26px;transform:translateY(24px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 90px -30px rgba(224,62,45,.6)}",
-    ".rt-open .rt-modal-box{transform:none}.rt-modal-box .rt-h{font-size:52px}.rt-modal-box .rt-h span{color:var(--r)}.rt-modal-box p{color:var(--m);margin:10px 0 18px}",
-    ".rt-modal-box iframe{display:block;width:100%;height:330px;border:0;background:transparent}",
-    ".rt-x{position:absolute;top:10px;right:12px;width:40px;height:40px;background:none;border:0;color:var(--w);font-size:30px;line-height:1;cursor:pointer;opacity:.7}.rt-x:hover{opacity:1;color:var(--r)}",
+    ".rt-art-img{aspect-ratio:16/10;background:#f2f2f2;overflow:hidden;position:relative}",
+    ".rt-art-img img{width:100%;height:100%;object-fit:contain;padding:22px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}",
     ".rt-art:hover .rt-art-img img{transform:scale(1.06)}",
     ".rt-art-img.rt-noimg{background:repeating-linear-gradient(-24deg,#151515 0 22px,#1a1a1a 22px 23px)}",
     ".rt-art-tag{position:absolute;top:14px;left:14px;background:var(--r);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px}",
@@ -361,7 +300,7 @@ var RT_HOME = {
     ".rt-rv.rt-in{opacity:1;transform:none}",
     /* responsive */
     "@media(max-width:900px){.rt-menu{display:none}.rt-vids,.rt-arts,.rt-facts{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'vid' 'side'}.rt-hero-top{text-align:center}.rt-hero-top .rt-kicker{justify-content:center}.rt-hero-vid{margin-bottom:32px;max-width:300px}.rt-hero-note{text-align:center}.rt-hero-cta{justify-content:center}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
-    "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:70px 0}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts{grid-template-columns:1fr}.rt-art-big{display:flex}.rt-art-big .rt-art-img{aspect-ratio:16/10;min-height:0}.rt-art-big .rt-art-b{padding:22px}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-hero .rt-vs{justify-content:center;padding:0}.rt-hero .rt-car,.rt-hero .rt-car.rt-b{text-align:center}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:1fr 1fr}.rt-nav .rt-btn{display:none}.rt-hero{padding:50px 0}}",
+    "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:70px 0}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts{grid-template-columns:1fr}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-hero .rt-vs{justify-content:center;padding:0}.rt-hero .rt-car,.rt-hero .rt-car.rt-b{text-align:center}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:1fr 1fr}.rt-nav .rt-btn{display:none}.rt-hero{padding:50px 0}}",
     "@media(prefers-reduced-motion:reduce){.rt-root *,.rt-root *:before,.rt-root *:after{animation:none!important;transition:none!important}.rt-rv{opacity:1;transform:none}.rt-lines{display:none}}"
   ].join("");
 
@@ -406,7 +345,7 @@ var RT_HOME = {
   }
 
   function videos() {
-    var v = C.videos.slice(0, C.videosShown || 3), cards = "";
+    var v = C.videos.slice(0, 6), cards = "";
     if (!v.length) v = [{}, {}, {}];
     v.forEach(function (x, i) {
       cards += '<div class="rt-vid rt-rv" style="--i:' + (i % 3) + '"' + (x.url ? ' data-fb="' + esc(x.url) + '"' : "") + ">" +
@@ -455,28 +394,14 @@ var RT_HOME = {
     return '<section class="rt-sec" id="rt-facts"><div class="rt-wrap">' + head("Did you know · new every 2 weeks", "Car facts") + '<div class="rt-facts">' + c + "</div></div></section>";
   }
 
-  function acard(a, i, big) {
-    return '<a class="rt-art rt-rv' + (big ? " rt-art-big" : "") + '" style="--i:' + (i % 3) + '" href="' + esc(a.url) + '"' + (a.tag ? ' data-g="' + esc(a.tag) + '"' : "") + '><div class="rt-art-img' + (a.img ? "" : " rt-noimg") + '">' +
-      (a.img ? '<img loading="lazy" src="' + esc(a.img) + '" alt="">' : "") + (a.tag ? '<span class="rt-art-tag">' + esc(a.tag) + "</span>" : "") +
-      '</div><div class="rt-art-b"><h3 class="rt-h">' + esc(a.title) + "</h3>" + ((big || a.ex) && a.ex ? "<p>" + esc(a.ex) + "</p>" : "") + "<em>Read <span>&rarr;</span></em></div></a>";
-  }
-
-  function blogPage() {
-    var A = C.articles; if (!A.length) return "";
-    var tags = []; A.forEach(function (a) { if (a.tag && tags.indexOf(a.tag) < 0) tags.push(a.tag); });
-    var chips = '<button class="rt-chip rt-on" data-g="">All <i>' + A.length + "</i></button>" + tags.map(function (g) {
-      return '<button class="rt-chip" data-g="' + esc(g) + '">' + esc(g) + " <i>" + A.filter(function (a) { return a.tag === g; }).length + "</i></button>"; }).join("");
-    return '<section class="rt-gp-hero"><div class="rt-glow"></div><div class="rt-wrap" style="position:relative"><div class="rt-kicker rt-rv">Guides, reviews, hacks</div>' +
-      '<h1 class="rt-h rt-rv" style="--i:1">The <span>blog</span></h1><p class="rt-rv" style="--i:2">Straight answers on the gear, fixes and cars worth your money.</p>' +
-      '<div class="rt-chips rt-rv" style="--i:3">' + chips + '</div></div></section>' +
-      '<section class="rt-sec" style="border:0;padding-top:30px"><div class="rt-wrap"><div class="rt-arts rt-filter">' +
-      A.map(function (a, i) { return acard(a, i, i === 0); }).join("") + "</div></div></section>";
-  }
-
   function articles() {
     var c = "";
-    C.articles.slice(0, 6).forEach(function (a, i) { c += acard(a, i, false); });
-    return '<section class="rt-sec" id="rt-blog"><div class="rt-wrap">' + head("From the blog", "Articles", "All articles (" + C.articles.length + ")", C.blogUrl) + '<div class="rt-arts">' + c + "</div></div></section>";
+    C.articles.slice(0, 6).forEach(function (a, i) {
+      c += '<a class="rt-art rt-rv" style="--i:' + (i % 3) + '" href="' + esc(a.url) + '"><div class="rt-art-img' + (a.img ? "" : " rt-noimg") + '">' +
+        (a.img ? '<img loading="lazy" src="' + esc(a.img) + '" alt="">' : "") + (a.tag ? '<span class="rt-art-tag">' + esc(a.tag) + "</span>" : "") +
+        '</div><div class="rt-art-b"><h3 class="rt-h">' + esc(a.title) + "</h3><em>Read <span>&rarr;</span></em></div></a>";
+    });
+    return '<section class="rt-sec" id="rt-blog"><div class="rt-wrap">' + head("From the blog", "Articles", "All articles", C.blogUrl) + '<div class="rt-arts">' + c + "</div></div></section>";
   }
 
   function products() { var P = (typeof RT_PRODUCTS !== "undefined") ? RT_PRODUCTS : window.RT_PRODUCTS; return (P && P.length) ? P : null; }
@@ -517,7 +442,7 @@ var RT_HOME = {
       var c = e.target.closest && e.target.closest(".rt-chip"); if (!c) return;
       var g = c.getAttribute("data-g");
       Array.prototype.forEach.call(root.querySelectorAll(".rt-chip"), function (x) { x.classList.toggle("rt-on", x === c); });
-      Array.prototype.forEach.call(root.querySelectorAll(".rt-gear-all .rt-g, .rt-filter .rt-art"), function (x) { x.style.display = (!g || x.getAttribute("data-g") === g) ? "" : "none"; x.classList.add("rt-in"); });
+      Array.prototype.forEach.call(root.querySelectorAll(".rt-gear-all .rt-g"), function (x) { x.style.display = (!g || x.getAttribute("data-g") === g) ? "" : "none"; x.classList.add("rt-in"); });
     });
   }
 
@@ -526,8 +451,7 @@ var RT_HOME = {
     return '<section class="rt-sec rt-follow"><div class="rt-glow"></div><div class="rt-wrap" style="position:relative"><div class="rt-kicker rt-rv" style="justify-content:center">Daily car therapy</div>' +
       '<h2 class="rt-h rt-rv" style="--i:1">Don\'t miss <span>the next one</span></h2><p class="rt-rv" style="--i:2">New videos and sound battles every day. Follow wherever you scroll.</p>' +
       '<div class="rt-socials rt-rv" style="--i:3">' +
-      (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe by email</button>' : "") +
-      (s.facebook ? '<a class="rt-btn' + (C.subscribeUrl ? " rt-ghost" : "") + '" href="' + esc(s.facebook) + '" target="_blank" rel="noopener">Facebook</a>' : "") +
+      (s.facebook ? '<a class="rt-btn" href="' + esc(s.facebook) + '" target="_blank" rel="noopener">Facebook</a>' : "") +
       (s.instagram ? '<a class="rt-btn rt-ghost" href="' + esc(s.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : "") +
       (s.tiktok ? '<a class="rt-btn rt-ghost" href="' + esc(s.tiktok) + '" target="_blank" rel="noopener">TikTok</a>' : "") +
       '</div></div></section><footer class="rt-foot"><div class="rt-wrap"><span>&copy; ' + new Date().getFullYear() + ' Rev.Therapy</span><a href="mailto:contact.revtherapy@gmail.com">contact.revtherapy@gmail.com</a></div></footer>';
@@ -536,51 +460,29 @@ var RT_HOME = {
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
-      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a><a href="' + h + '#rt-walls">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
+      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a><a href="' + h + '#rt-walls">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + h + '#rt-blog">Blog</a>' +
       (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") + "</div>" +
-      (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe</button>' :
-       C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") + "</div></nav>";
+      (C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") + "</div></nav>";
   }
 
   /* ---------- behaviour ---------- */
   function vote(root) {
-    var B = C.battle, key = "rt-vote-" + B.number, cars = root.querySelectorAll(".rt-car"), note = root.querySelector(".rt-hero-note"), busy = false;
-    var cta = B.video ? ' <a href="' + esc(B.video) + '" target="_blank" rel="noopener">Defend it in the comments &rarr;</a>' : "";
-    function api(side) {
-      var u = C.voteApi + (C.voteApi.indexOf("?") < 0 ? "?" : "&") + "battle=" + encodeURIComponent(B.number) + (side ? "&side=" + side : "");
-      return fetch(u).then(function (r) { return r.json(); }).then(function (d) {
-        var a = +d.a || 0, b = +d.b || 0; if (!isFinite(a) || !isFinite(b)) throw new Error("bad data"); return { a: a, b: b };
-      });
-    }
-    // Shows this visitor's pick, plus real percentages when the counter answered.
-    function show(side, t) {
+    var key = "rt-vote-" + C.battle.number, cars = root.querySelectorAll(".rt-car"), note = root.querySelector(".rt-hero-note");
+    function show(side) {
+      // No backend: we only remember this visitor's pick. The real vote is in the video comments.
       root.querySelector(".rt-battle").classList.add("rt-voted");
-      var total = t ? t.a + t.b : 0;
       Array.prototype.forEach.call(cars, function (c) {
         var sd = c.getAttribute("data-side"), mine = sd === side;
-        var pct = total ? Math.round(t[sd] * 100 / total) : (mine ? 100 : 0);
         c.classList.toggle("rt-mine", mine);
-        c.querySelector(".rt-pct").textContent = total ? pct + "%" + (mine ? " · your pick" : "") : (mine ? "Your pick" : "");
-        setTimeout(function () { c.querySelector(".rt-bar").style.width = pct + "%"; }, 30);
+        c.querySelector(".rt-pct").textContent = mine ? "Your pick" : "";
+        setTimeout(function () { c.querySelector(".rt-bar").style.width = mine ? "100%" : "0"; }, 30);
       });
-      note.innerHTML = "You picked the " + esc(B[side].name) + "." + (total ? " " + total.toLocaleString("en-US") + " vote" + (total > 1 ? "s" : "") + " so far." : "") + cta;
+      note.innerHTML = "You picked the " + esc(C.battle[side].name) + ". " + (C.battle.video ? '<a href="' + esc(C.battle.video) + '" target="_blank" rel="noopener">Defend it in the comments &rarr;</a>' : "Next battle drops soon.");
     }
     Array.prototype.forEach.call(cars, function (c) {
-      c.addEventListener("click", function () {
-        var sd = c.getAttribute("data-side"), prev = store(key);
-        if (busy) return;
-        if (prev === "a" || prev === "b") { // one vote per visitor: just show the results again
-          if (C.voteApi) api().then(function (t) { show(prev, t); }, function () { show(prev); }); else show(prev);
-          return;
-        }
-        store(key, sd); track("vote", { battle: B.number, car: B[sd].name });
-        if (!C.voteApi) { show(sd); return; }
-        busy = true; note.textContent = "Counting your vote…";
-        api(sd).then(function (t) { show(sd, t); }, function () { show(sd); }).then(function () { busy = false; });
-      });
+      c.addEventListener("click", function () { var sd = c.getAttribute("data-side"); store(key, sd); show(sd); });
     });
-    var prev = store(key);
-    if (prev === "a" || prev === "b") { show(prev); if (C.voteApi) api().then(function (t) { show(prev, t); }, function () {}); }
+    var prev = store(key); if (prev === "a" || prev === "b") show(prev);
   }
 
   // Turns a TikTok / Instagram / YouTube / Facebook link into an embeddable player URL.
@@ -603,26 +505,11 @@ var RT_HOME = {
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       Array.prototype.forEach.call(els, function (e) { io.observe(e); });
     }
-    // Videos load when scrolled near, like before. Each gets a small ↻ reload button for TikTok's occasional "Player error".
-    function load(v) {
-      if (v.querySelector("iframe")) return;
-      var u = v.getAttribute("data-fb"), src = embedSrc(u);
-      if (!src) { var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "position:absolute;inset:0"; a.setAttribute("aria-label", "Watch video"); v.appendChild(a); return; }
-      var f = document.createElement("iframe"); f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Rev.Therapy video";
-      v.appendChild(f); v.appendChild(retryBtn(f));
-    }
+    function load(v) { if (v.querySelector("iframe")) return; var f = document.createElement("iframe"); var u = v.getAttribute("data-fb"), src = embedSrc(u); if (!src) { var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "position:absolute;inset:0"; a.setAttribute("aria-label", "Watch video"); v.appendChild(a); return; } f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.loading = "lazy"; f.title = "Rev.Therapy video"; v.appendChild(f); }
     if ("IntersectionObserver" in window) {
       var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); vo.unobserve(e.target); } }); }, { rootMargin: "300px" });
       Array.prototype.forEach.call(vids, function (v) { vo.observe(v); });
     } else Array.prototype.forEach.call(vids, load);
-    var hf = root.querySelector(".rt-pv iframe"); if (hf) hf.parentNode.appendChild(retryBtn(hf));
-  }
-
-  // Small ↻ button that reloads a TikTok player when it shows "Player error".
-  function retryBtn(f) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "rt-retry"; b.title = "Video not loading? Reload it"; b.setAttribute("aria-label", "Reload video"); b.innerHTML = "&#8635;";
-    b.addEventListener("click", function (e) { e.stopPropagation(); var s = f.src; f.src = "about:blank"; setTimeout(function () { f.src = s; }, 60); });
-    return b;
   }
 
   function progress(root) {
@@ -641,72 +528,15 @@ var RT_HOME = {
     });
   }
 
-  /* ---------- stats (Umami) ---------- */
-  function track(name, data) { try { if (window.umami && umami.track) umami.track(name, data || {}); } catch (e) {} }
-
-  function stats() {
-    if (C.umamiId && !window.umami && !document.querySelector('script[src*="umami"]')) {
-      var sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
-      sc.setAttribute("data-website-id", C.umamiId); document.head.appendChild(sc);
-    }
-    var page = document.getElementById("rt-home") ? "home" : document.getElementById("rt-gear-page") ? "gear" : document.getElementById("rt-blog-page") ? "blog" : "other";
-    function txt(el, sel) { var x = el && el.querySelector(sel); return x ? (x.textContent || x.getAttribute("alt") || "").trim().slice(0, 80) : ""; }
-    // One listener classifies every click we care about.
-    document.addEventListener("click", function (e) {
-      var t = e.target; if (!t.closest) return;
-      var a = t.closest("a, button"); if (!a || !a.closest(".rt-root")) return;
-      var href = a.getAttribute("href") || "", where = a.closest(".rt-nav") ? "nav" : a.closest(".rt-follow") ? "footer" : page;
-      if (/sponsored/.test(a.getAttribute("rel") || "")) { var g = a.closest(".rt-g"); track("amazon-click", { product: txt(g, "h3") || txt(a, "img"), page: page }); }
-      else if (a.classList.contains("rt-thumb") || a.hasAttribute("download") || /\/wallpapers\//.test(href) || (C.optinUrl && href === C.optinUrl)) track("wallpaper-click", { name: txt(a, "span") || "wallpaper of the week" });
-      else if (a.classList.contains("rt-sub")) track("subscribe-open", { where: where });
-      else if (a.classList.contains("rt-art")) track("article-click", { title: txt(a, "h3"), page: page });
-      else if (a.closest(".rt-g-btns")) track("review-click", { product: txt(a.closest(".rt-g"), "h3") });
-      else if (a.classList.contains("rt-chip")) track("filter", { value: a.getAttribute("data-g") || "all", page: page });
-      else if (a.classList.contains("rt-retry")) track("video-reload", {});
-      else if (a.classList.contains("rt-link")) track("section-link", { label: a.textContent.replace(/[^\w ()]/g, "").trim() });
-      else if (/instagram\.com|tiktok\.com|facebook\.com/.test(href)) track("social-click", { network: (href.match(/(instagram|tiktok|facebook)/) || [])[1], where: where });
-    }, true);
-  }
-
-  function subscribe() {
-    if (!C.subscribeUrl) return;
-    var m = null, last = null;
-    function close() { if (!m) return; m.classList.remove("rt-open"); document.documentElement.style.overflow = ""; setTimeout(function () { if (m && !m.classList.contains("rt-open")) m.style.display = "none"; }, 300); if (last) last.focus(); }
-    function open(btn) {
-      last = btn;
-      if (!m) {
-        m = document.createElement("div"); m.className = "rt-modal rt-root"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Subscribe");
-        m.innerHTML = '<div class="rt-modal-bg"></div><div class="rt-modal-box"><button class="rt-x" type="button" aria-label="Close">&times;</button>' +
-          '<div class="rt-kicker">Join the garage</div><h2 class="rt-h">Get the <span>good stuff</span></h2><p>New articles, car facts worth knowing and the gear we actually rate. No spam.</p>' +
-          '<iframe title="Subscribe form" src="about:blank"></iframe></div>';
-        document.body.appendChild(m);
-        m.querySelector(".rt-modal-bg").addEventListener("click", close);
-        m.querySelector(".rt-x").addEventListener("click", close);
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-      }
-      var f = m.querySelector("iframe"); if (f.getAttribute("src") === "about:blank") f.src = C.subscribeUrl + (C.subscribeUrl.indexOf("?") < 0 ? "?" : "&") + "embed=1";
-      m.style.display = "flex"; document.documentElement.style.overflow = "hidden";
-      requestAnimationFrame(function () { m.classList.add("rt-open"); m.querySelector(".rt-x").focus(); });
-    }
-    document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".rt-sub"); if (b) { e.preventDefault(); open(b); } });
-  }
-
   function render() {
     var home = document.getElementById("rt-home"), gp = document.getElementById("rt-gear-page");
-    if ((!home || home.getAttribute("data-rt")) && (!gp || gp.getAttribute("data-rt")) && (!document.getElementById("rt-blog-page") || document.getElementById("rt-blog-page").getAttribute("data-rt"))) return;
+    if ((!home || home.getAttribute("data-rt")) && (!gp || gp.getAttribute("data-rt"))) return;
     if (!document.getElementById("rt-style")) { var st = document.createElement("style"); st.id = "rt-style"; st.textContent = CSS; document.head.appendChild(st); }
     if (home && !home.getAttribute("data-rt")) {
       home.setAttribute("data-rt", "1"); home.className += " rt-root";
       home.innerHTML = nav(true) + hero() + ticker() + videos() + walls() + facts() + articles() + gear() + follow();
       vote(home); observe(home); progress(home); smooth(home);
     }
-    var bp = document.getElementById("rt-blog-page");
-    if (bp && !bp.getAttribute("data-rt")) {
-      bp.setAttribute("data-rt", "1"); bp.className += " rt-root";
-      bp.innerHTML = nav(false) + blogPage() + follow();
-      chipsBehaviour(bp); observe(bp); progress(bp); smooth(bp);
-    }
-    if (!window.__rtSub) { window.__rtSub = 1; subscribe(); stats(); }
     if (gp && !gp.getAttribute("data-rt")) {
       gp.setAttribute("data-rt", "1"); gp.className += " rt-root";
       gp.innerHTML = nav(false) + gearPage() + follow();
