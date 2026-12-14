@@ -37,7 +37,7 @@ var RT_HOME = {
   },
   // Stats: Umami website ID (cloud.umami.is > Settings > Websites > your site > Website ID).
   // Leave "" for no stats. If the Umami script is already on the page, this is ignored.
-  umamiId: "",
+  umamiId: "1e17a963-95de-4431-a020-7de53ec30127",
 
   // Real vote counting: the Google Apps Script web-app link (ends in /exec). See vote-counter.gs.
   // Leave "" and the site only remembers each visitor's own pick.
@@ -684,7 +684,7 @@ var RT_HOME = {
         m.querySelector(".rt-x").addEventListener("click", close);
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
       }
-      var f = m.querySelector("iframe"); if (f.getAttribute("src") === "about:blank") f.src = C.subscribeUrl;
+      var f = m.querySelector("iframe"); if (f.getAttribute("src") === "about:blank") f.src = C.subscribeUrl + (C.subscribeUrl.indexOf("?") < 0 ? "?" : "&") + "embed=1";
       m.style.display = "flex"; document.documentElement.style.overflow = "hidden";
       requestAnimationFrame(function () { m.classList.add("rt-open"); m.querySelector(".rt-x").focus(); });
     }
