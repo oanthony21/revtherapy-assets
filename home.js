@@ -29,17 +29,28 @@ var RT_HOME = {
     number: 1,
     a: { name: "Ferrari 812 Superfast",  spec: "6.5L V12 · 800 CV" },
     b: { name: "Lamborghini Aventador",  spec: "6.5L V12 · 700 CV" },
-    video: ""   // Facebook link of the battle video (button "Watch & vote in the comments")
+    video: "https://www.tiktok.com/@rev.therapy/video/7718430390934867202"   // the battle video (button "Watch the battle")
   },
 
   // ---------- LATEST VIDEOS ----------
-  // Paste Facebook video/reel links, newest first. 3 or 6 look best.
+  // Paste TikTok, Instagram, Facebook or YouTube Shorts links, newest first. 3 or 6 look best.
+  // TikTok: use the full link from a computer (tiktok.com/@rev.therapy/video/123...),
+  // not the short vm.tiktok.com link from the app.
   videos: [
-    // { title: "Ferrari 812 vs Aventador", url: "https://www.facebook.com/reel/1234567890" },
+    { title: "BMW M Power",          url: "https://www.tiktok.com/@rev.therapy/video/7708331639788588310" },
+    { title: "Shelby GT500",         url: "https://www.tiktok.com/@rev.therapy/video/7705737650015063318" },
+    { title: "Audi S7 V8",           url: "https://www.tiktok.com/@rev.therapy/video/7710229767928220950" },
+    { title: "Mustang Dark Horse",   url: "https://www.tiktok.com/@rev.therapy/video/7707733381404052758" },
+    { title: "Lamborghini Revuelto", url: "https://www.tiktok.com/@rev.therapy/video/7715084853695270166" },
+    { title: "Ferrari SF90",         url: "https://www.tiktok.com/@rev.therapy/video/7718024191911431446" }
   ],
+  videosLink: "https://www.instagram.com/rev.therapy",   // "All videos" button
 
   // ---------- WALLPAPERS ----------
-  // file = name in the /wallpapers folder (without .png). First one = wallpaper of the week.
+  // First one = wallpaper of the week. Two ways to add one:
+  //   { file: "redline", name: "Redline" }   -> uses wallpapers/redline.png + wallpapers/redline-thumb.jpg in this repo
+  //   { img: "https://i.postimg.cc/xxxx/my-wallpaper.png", name: "My Wallpaper" }   -> any image link (e.g. postimages.org)
+  // Best size: 1080 x 2340 (phone, vertical).
   wallpapers: [
     { file: "redline",    name: "Redline" },
     { file: "no-lift",    name: "No Lift" },
@@ -48,13 +59,61 @@ var RT_HOME = {
   ],
 
   // ---------- CAR FACTS ----------
+  // A pool of facts. The site shows `factsShown` of them and moves to the next batch
+  // automatically every `factsEveryDays` days, then loops. Add more facts to make the loop longer.
+  // Photos: Wikimedia Commons, free licences — keep the credit (by / lic / src).
+  factsShown: 6,
+  factsEveryDays: 14,
+  factsStart: "2026-12-14",
   facts: [
-    { title: "812 isn't random", text: "Ferrari's 812 Superfast is named after its output: 800 CV from a 12-cylinder engine." },
-    { title: "The middle seat", text: "The McLaren F1 puts the driver in the centre, with a passenger seat on each side, set slightly back." },
-    { title: "Rotary wins Le Mans", text: "In 1991 the Mazda 787B became the only rotary-engined car ever to win the 24 Hours of Le Mans." },
-    { title: "The name tells you", text: "Lamborghini's LP 700-4 code means: engine mounted lengthwise behind the driver, 700 CV, 4-wheel drive." },
-    { title: "Best-seller of all time", text: "The Toyota Corolla is the best-selling car nameplate in history, with more than 50 million built." },
-    { title: "Upside down, in theory", text: "At high speed an F1 car makes more downforce than it weighs — enough, on paper, to drive on a ceiling." }
+    { title: "812 isn't random", text: "Ferrari's 812 Superfast is named after its output: 800 CV from a 12-cylinder engine.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Ferrari_812_Superfast_IMG_8829.jpg/960px-Ferrari_812_Superfast_IMG_8829.jpg", by: "Alexander-93", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Ferrari_812_Superfast_IMG_8829.jpg" },
+    { title: "The middle seat", text: "The McLaren F1 puts the driver in the centre, with a passenger seat on each side, set slightly back.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/McLaren_F1_BMW_road_car_DSC_0757_%281%29_%2851728585078%29.jpg/960px-McLaren_F1_BMW_road_car_DSC_0757_%281%29_%2851728585078%29.jpg", by: "Bill Abbott", lic: "CC BY-SA 2.0", src: "https://commons.wikimedia.org/wiki/File:McLaren_F1_BMW_road_car_DSC_0757_(1)_(51728585078).jpg" },
+    { title: "Rotary wins Le Mans", text: "In 1991 the Mazda 787B became the only rotary-engined car ever to win the 24 Hours of Le Mans.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Mazda_787B_in_the_Mazda_Museum.jpg/960px-Mazda_787B_in_the_Mazda_Museum.jpg", by: "NAParish", lic: "CC BY-SA 2.0", src: "https://commons.wikimedia.org/wiki/File:Mazda_787B_in_the_Mazda_Museum.jpg" },
+    { title: "The name tells you", text: "Lamborghini's LP 700-4 code means: engine mounted lengthwise behind the driver, 700 CV, 4-wheel drive.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Lamborghini_Aventador_LP700-4_IMG_0004.jpg/960px-Lamborghini_Aventador_LP700-4_IMG_0004.jpg", by: "Alexander Migl", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_LP700-4_IMG_0004.jpg" },
+    { title: "Best-seller of all time", text: "The Toyota Corolla is the best-selling car nameplate in history, with more than 50 million built.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/2023_Toyota_Corolla_Hybrid_%28E210%29_hatchback_IMG_9877.jpg/960px-2023_Toyota_Corolla_Hybrid_%28E210%29_hatchback_IMG_9877.jpg", by: "Alexander-93", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:2023_Toyota_Corolla_Hybrid_(E210)_hatchback_IMG_9877.jpg" },
+    { title: "Upside down, in theory", text: "At high speed an F1 car makes more downforce than it weighs — enough, on paper, to drive on a ceiling.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/2022_Formula_One_car_at_the_2021_British_Grand_Prix_%2851350002179%29.jpg/960px-2022_Formula_One_car_at_the_2021_British_Grand_Prix_%2851350002179%29.jpg", by: "Jen Ross", lic: "CC BY 2.0", src: "https://commons.wikimedia.org/wiki/File:2022_Formula_One_car_at_the_2021_British_Grand_Prix_(51350002179).jpg" },
+    { title: "Over 400 km/h", text: "In 2005 the Bugatti Veyron's quad-turbo W16 made it the first production car to pass 400 km/h.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_%281%29%2C_5._April_2012%2C_D%C3%BCsseldorf.jpg/960px-Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_%281%29%2C_5._April_2012%2C_D%C3%BCsseldorf.jpg", by: "M 93", lic: "CC BY-SA 3.0 de", src: "https://commons.wikimedia.org/wiki/File:Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_(1),_5._April_2012,_D%C3%BCsseldorf.jpg" },
+    { title: "Key on the left", text: "Porsche puts the ignition left of the wheel. The legend: at Le Mans starts, drivers could turn the key with the left hand while shifting with the right.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Porsche_992_Carrera_S_coupe_IMG_5838.jpg/960px-Porsche_992_Carrera_S_coupe_IMG_5838.jpg", by: "Alexander Migl", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Porsche_992_Carrera_S_coupe_IMG_5838.jpg" },
+    { title: "Tractors first", text: "Before the supercars, Ferruccio Lamborghini built tractors. The tractor company came first and still exists.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lamborghini_tractor_-_orange.jpg/960px-Lamborghini_tractor_-_orange.jpg", by: "Cjp24", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Lamborghini_tractor_-_orange.jpg" },
+    { title: "15 million Model Ts", text: "Ford built more than 15 million Model Ts between 1908 and 1927, on the moving assembly line it made famous.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/1924_Ford_Model_T_Flivver_IAA_2023_1X7A0610.jpg/960px-1924_Ford_Model_T_Flivver_IAA_2023_1X7A0610.jpg", by: "Alexander-93", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:1924_Ford_Model_T_Flivver_IAA_2023_1X7A0610.jpg" },
+    { title: "21.5 million Beetles", text: "The original VW Beetle stayed in production until 2003 in Mexico, with more than 21.5 million built.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Red_Volkswagen_Beetle_side_view.jpg/960px-Red_Volkswagen_Beetle_side_view.jpg", by: "Renée Kools", lic: "CC BY 4.0", src: "https://commons.wikimedia.org/wiki/File:Red_Volkswagen_Beetle_side_view.jpg" },
+    { title: "The first Ferrari", text: "The first car to wear the Ferrari name was the 125 S of 1947, powered by a small 1.5-litre V12.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ferrari_125_S_fl.jpg/960px-Ferrari_125_S_fl.jpg", by: "Herranderssvensson", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Ferrari_125_S_fl.jpg" },
+    { title: "One man, one engine", text: "Mercedes-AMG engines are hand-built by a single technician, who signs a plaque on the engine.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/e/ec/2003MY_Mercedes_AMG_3.2_litre_V6_supercharged_engine._October_2012.jpg", by: "Pinback66", lic: "CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:2003MY_Mercedes_AMG_3.2_litre_V6_supercharged_engine._October_2012.jpg" },
+    { title: "Built by Takumi", text: "Every Nissan GT-R R35 engine is hand-assembled by one of a small team of master craftsmen called Takumi.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Nissan_GT-R_R35_at_the_2026_Adelaide_Motorsport_Festival_%28DSCF2567%29.jpg/960px-Nissan_GT-R_R35_at_the_2026_Adelaide_Motorsport_Festival_%28DSCF2567%29.jpg", by: "Yu Chu Chin", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Nissan_GT-R_R35_at_the_2026_Adelaide_Motorsport_Festival_(DSCF2567).jpg" },
+    { title: "British body, American V8", text: "The Cobra was Carroll Shelby's idea: drop a Ford V8 into the light British AC Ace roadster.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/AC_Cobra_427.jpg/960px-AC_Cobra_427.jpg", by: "JoachimKohler-HB", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:AC_Cobra_427.jpg" },
+    { title: "Countach means wow", text: "'Countach' is an exclamation of amazement in the Piedmontese dialect, said when the prototype was first seen.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Lamborghini_Countach_LP_5000S_1983.jpg/960px-Lamborghini_Countach_LP_5000S_1983.jpg", by: "Palauenc05", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Lamborghini_Countach_LP_5000S_1983.jpg" },
+    { title: "Wheelie from the factory", text: "Guinness recognised the 2018 Dodge Challenger SRT Demon for the longest wheelie from a standing start by a production car.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/2018_Dodge_Challenger_SRT_Demon.jpg/960px-2018_Dodge_Challenger_SRT_Demon.jpg", by: "Calreyn88", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:2018_Dodge_Challenger_SRT_Demon.jpg" },
+    { title: "Quattro changed rallying", text: "Audi brought four-wheel drive to the World Rally Championship in 1981. Within a few years, every top team followed.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Audi_Quattro_Rally_3.jpg/960px-Audi_Quattro_Rally_3.jpg", by: "Calreyn88", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Audi_Quattro_Rally_3.jpg" },
+    { title: "M is for Motorsport", text: "BMW's M badge comes from BMW Motorsport GmbH, the racing division founded in 1972.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/BMW_M3_%28E30%29_of_Peter_Brock_at_the_2025_Adelaide_Grand_Final.jpg/960px-BMW_M3_%28E30%29_of_Peter_Brock_at_the_2025_Adelaide_Grand_Final.jpg", by: "Yu Chu Chin", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:BMW_M3_(E30)_of_Peter_Brock_at_the_2025_Adelaide_Grand_Final.jpg" },
+    { title: "Born in 1964", text: "The Ford Mustang was revealed in April 1964 at the New York World's Fair and created the 'pony car' class.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Ford_Mustang_GT_BJ_1965_4290435.jpg/960px-Ford_Mustang_GT_BJ_1965_4290435.jpg", by: "Ermell", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_BJ_1965_4290435.jpg" },
+    { title: "Senna's input", text: "Ayrton Senna tested the Honda NSX during development, and his feedback pushed Honda to stiffen the chassis.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/1991_Honda_NSX_%28NA1%29_Coupe.jpg/960px-1991_Honda_NSX_%28NA1%29_Coupe.jpg", by: "Coolalabright", lic: "CC BY 4.0", src: "https://commons.wikimedia.org/wiki/File:1991_Honda_NSX_(NA1)_Coupe.jpg" },
+    { title: "5,410 km in a day", text: "The Le Mans distance record is 5,410 km, set by Audi in 2010 — all of it in 24 hours.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Porsche_936_%281977_24_Hours_of_Le_Mans%2C_No.4%29_in_the_Porsche-Museum_%282009%29_1X7A0361.jpg/960px-Porsche_936_%281977_24_Hours_of_Le_Mans%2C_No.4%29_in_the_Porsche-Museum_%282009%29_1X7A0361.jpg", by: "Alexander Migl", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Porsche_936_(1977_24_Hours_of_Le_Mans,_No.4)_in_the_Porsche-Museum_(2009)_1X7A0361.jpg" },
+    { title: "Why gullwing doors", text: "The 300 SL's tube-frame chassis ran high along the sides, so normal doors wouldn't fit. Mercedes hinged them in the roof.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Mercedes-Benz_W198_300_SL_Gullwing_Genf_2019_1Y7A4987.jpg/960px-Mercedes-Benz_W198_300_SL_Gullwing_Genf_2019_1Y7A4987.jpg", by: "Alexander Migl", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W198_300_SL_Gullwing_Genf_2019_1Y7A4987.jpg" },
+    { title: "No paint", text: "The DeLorean DMC-12's body panels are brushed stainless steel, left unpainted from the factory.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/DeLorean_DMC-12_BW_2017-07-16_15-10-09.jpg/960px-DeLorean_DMC-12_BW_2017-07-16_15-10-09.jpg", by: "Berthold Werner", lic: "CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:DeLorean_DMC-12_BW_2017-07-16_15-10-09.jpg" }
   ],
 
   // ---------- ARTICLES ----------
@@ -73,9 +132,11 @@ var RT_HOME = {
       img: "https://m.media-amazon.com/images/I/61QCvBu+VcL._AC_SL1202_.jpg" }
   ],
   blogUrl: "https://www.revtherapy.co/blog",
+  homeUrl: "https://www.revtherapy.co/",
 
   // ---------- GEAR STRIP ----------
   // Exact names from products.js. Hidden if products.js doesn't load.
+  gearUrl: "https://www.revtherapy.co/gear",   // "All gear" button (the page with <div id="rt-gear-page">)
   gear: [
     "NOCO Boost Plus GB40 Jump Starter",
     "Meguiar's Hybrid Ceramic Wax",
@@ -91,12 +152,14 @@ var RT_HOME = {
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  function wpUrl(w) { return C.optinUrl || (C.assets + "wallpapers/" + w.file + ".png"); }
-  function wpThumb(w) { return C.assets + "wallpapers/" + w.file + "-thumb.jpg"; }
+  function wpFull(w) { return w.img || (C.assets + "wallpapers/" + w.file + ".png"); }
+  function wpUrl(w) { return C.optinUrl || wpFull(w); }
+  function wpThumb(w) { return w.thumb || w.img || (C.assets + "wallpapers/" + w.file + "-thumb.jpg"); }
+  function wpName(w) { return "revtherapy-" + String(w.file || w.name || "wallpaper").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png"; }
 
   var CSS = "@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Bebas+Neue&display=swap');" + [
-    "#rt-home{--r:#E03E2D;--k:#0d0d0d;--w:#fff;--m:rgba(255,255,255,.62);--l:rgba(255,255,255,.1);background:var(--k);color:var(--w);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}",
-    "#rt-home *{box-sizing:border-box}#rt-home a{color:inherit;text-decoration:none}#rt-home img{display:block;max-width:100%}",
+    ".rt-root{--r:#E03E2D;--k:#0d0d0d;--w:#fff;--m:rgba(255,255,255,.62);--l:rgba(255,255,255,.1);background:var(--k);color:var(--w);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}",
+    ".rt-root *{box-sizing:border-box}.rt-root a{color:inherit;text-decoration:none}.rt-root img{display:block;max-width:100%}",
     ".rt-wrap{max-width:1180px;margin:0 auto;padding:0 24px}",
     ".rt-h{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}",
     ".rt-kicker{font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:10px;margin-bottom:14px}",
@@ -145,6 +208,45 @@ var RT_HOME = {
     "@keyframes rt-pulse{70%{box-shadow:0 0 0 22px rgba(224,62,45,0)}100%{box-shadow:0 0 0 0 rgba(224,62,45,0)}}",
     ".rt-hero-cta{text-align:center;margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}",
     ".rt-hero-note{text-align:center;color:var(--m);font-size:14px;margin-top:14px;min-height:22px}",
+    /* hero layout */
+    ".rt-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:'top vid' 'side vid';column-gap:64px;align-items:center}",
+    ".rt-novid .rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'side';max-width:820px;margin:0 auto}",
+    ".rt-hero-top{grid-area:top;text-align:left;margin-bottom:28px;align-self:end}.rt-hero-top .rt-kicker{justify-content:flex-start}.rt-hero-top .rt-kicker:after{display:none}",
+    ".rt-hero-top .rt-h{font-size:clamp(56px,7.4vw,118px)}.rt-hero-top p{margin:14px 0 0}",
+    ".rt-hero-side{grid-area:side;align-self:start}.rt-hero-vid{grid-area:vid;width:100%;max-width:340px;justify-self:center}",
+    ".rt-phone.rt-pv{animation:none;padding:10px}.rt-pv:before{display:none}.rt-pv iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:34px;background:#000}",
+    ".rt-hero .rt-battle{grid-template-columns:1fr;max-width:none}.rt-hero .rt-vs{width:auto;height:0;z-index:3;justify-content:flex-end;padding-right:28px}.rt-hero .rt-vs span{width:64px;height:64px;font-size:30px}",
+    ".rt-hero .rt-car{padding:22px 26px}.rt-hero .rt-car.rt-b{text-align:left}.rt-hero .rt-car.rt-b .rt-tag{left:auto;right:16px}.rt-hero .rt-car.rt-b .rt-bar{left:0;right:auto}",
+    ".rt-hero .rt-car .rt-pick{margin-top:14px}.rt-hero-cta{justify-content:flex-start}.rt-hero-note{text-align:left}.rt-hero-note a{color:var(--r);font-weight:700}",
+    /* facts */
+    ".rt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}",
+    ".rt-fact{background:#121212;border:1px solid var(--l);position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}",
+    ".rt-fact:hover{transform:translateY(-6px);border-color:var(--r);box-shadow:0 24px 50px -24px rgba(224,62,45,.55)}",
+    ".rt-fact-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1a1a}",
+    ".rt-fact-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.85) contrast(1.05)}",
+    ".rt-fact:hover .rt-fact-img img{transform:scale(1.07);filter:none}",
+    ".rt-fact-img:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(13,13,13,.75));pointer-events:none}",
+    ".rt-fact-img b,.rt-fact-n{position:absolute;top:12px;left:14px;font-family:'Bebas Neue';font-weight:400;font-size:30px;line-height:1;background:var(--r);padding:6px 10px 3px;z-index:1}",
+    ".rt-fact-n{position:static;display:inline-block;margin:24px 0 0 24px}",
+    ".rt-cred{position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.6);z-index:1;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt-cred:hover{color:var(--w)}",
+    ".rt-fact-b{padding:22px 24px 26px}.rt-fact .rt-h{font-size:30px;margin-bottom:8px}.rt-fact p{color:var(--m);margin:0}",
+    /* gear */
+    ".rt-gear{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}",
+    ".rt-g{border:1px solid var(--l);background:#121212;display:flex;flex-direction:column;transition:transform .35s,border-color .35s,box-shadow .35s}",
+    ".rt-g:hover{transform:translateY(-6px);border-color:var(--r);box-shadow:0 24px 50px -24px rgba(224,62,45,.55)}",
+    ".rt-g-img{position:relative;display:block;aspect-ratio:1/1;background:#f2f2f2;overflow:hidden}",
+    ".rt-g-img img{width:100%;height:100%;object-fit:contain;padding:26px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.rt-g:hover .rt-g-img img{transform:scale(1.07)}",
+    ".rt-g-b{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}",
+    ".rt-g-b h3{font-family:'Bebas Neue';font-weight:400;font-size:26px;line-height:1;margin:0 0 8px}.rt-g-b p{color:var(--m);font-size:15px;margin:0 0 12px}",
+    ".rt-g-meta{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:6px}.rt-g-price{font-family:'Bebas Neue';color:var(--r);font-size:30px;line-height:1}",
+    ".rt-g-rate{font-size:13px;color:var(--w)}.rt-g-rate i{font-style:normal;color:var(--m)}",
+    ".rt-g-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.rt-g-btns .rt-btn{padding:11px 14px;font-size:11px;flex:1;justify-content:center}",
+    ".rt-disc{color:rgba(255,255,255,.4);font-size:12px;margin-top:18px}",
+    /* gear page */
+    ".rt-gp-hero{position:relative;overflow:hidden;padding:90px 0 30px}.rt-gp-hero .rt-h{font-size:clamp(64px,10vw,140px)}.rt-gp-hero .rt-h span{color:var(--r)}.rt-gp-hero p{color:var(--m);max-width:520px;margin:12px 0 28px}",
+    ".rt-chips{display:flex;gap:10px;flex-wrap:wrap}",
+    ".rt-chip{font-family:inherit;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--w);background:transparent;border:1px solid var(--l);padding:11px 16px;cursor:pointer;transition:border-color .25s,background .25s}",
+    ".rt-chip i{font-style:normal;color:var(--r);margin-left:4px}.rt-chip:hover{border-color:var(--r)}.rt-chip.rt-on{background:var(--r);border-color:var(--r)}.rt-chip.rt-on i{color:var(--w)}",
     /* stats ticker */
     ".rt-ticker{border-top:1px solid var(--l);border-bottom:1px solid var(--l);overflow:hidden;white-space:nowrap;background:var(--r)}",
     ".rt-ticker div{display:inline-block;padding:14px 0;animation:rt-marq 50s linear infinite}",
@@ -173,13 +275,6 @@ var RT_HOME = {
     ".rt-thumb:hover{border-color:var(--r)}.rt-thumb:hover img{transform:scale(1.07);filter:none}",
     ".rt-thumb span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Bebas Neue';font-size:20px;text-align:center;transform:translateY(100%);transition:transform .35s}",
     ".rt-thumb:hover span{transform:none}",
-    /* facts */
-    ".rt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--l);border:1px solid var(--l)}",
-    ".rt-fact{background:var(--k);padding:34px 30px 38px;position:relative;overflow:hidden;transition:background .35s}",
-    ".rt-fact:before{content:'';position:absolute;left:0;top:0;height:3px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}",
-    ".rt-fact:hover{background:#141414}.rt-fact:hover:before{transform:scaleX(1)}",
-    ".rt-fact b{font-family:'Bebas Neue';font-weight:400;font-size:64px;line-height:1;color:var(--r);display:block;margin-bottom:14px}",
-    ".rt-fact .rt-h{font-size:30px;margin-bottom:10px}.rt-fact p{color:var(--m);margin:0}",
     /* articles */
     ".rt-arts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}",
     ".rt-art{display:flex;flex-direction:column;border:1px solid var(--l);background:#121212;transition:transform .35s,border-color .35s,box-shadow .35s}",
@@ -193,13 +288,6 @@ var RT_HOME = {
     ".rt-art-b .rt-h{font-size:30px;line-height:1;flex:1}",
     ".rt-art-b em{font-style:normal;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--r);margin-top:18px;display:inline-flex;gap:8px;transition:gap .3s}",
     ".rt-art:hover em{gap:14px}",
-    /* gear */
-    ".rt-gear{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}",
-    ".rt-g{border:1px solid var(--l);padding:16px;display:flex;gap:14px;align-items:center;transition:border-color .3s,background .3s}",
-    ".rt-g:hover{border-color:var(--r);background:#141414}",
-    ".rt-g img{width:64px;height:64px;object-fit:contain;background:#f2f2f2;padding:6px;flex:none}",
-    ".rt-g strong{display:block;font-size:14px;line-height:1.25}.rt-g span{font-family:'Bebas Neue';color:var(--r);font-size:22px}",
-    ".rt-disc{color:rgba(255,255,255,.4);font-size:12px;margin-top:18px}",
     /* follow + footer */
     ".rt-follow{text-align:center;padding:110px 0;overflow:hidden;position:relative}",
     ".rt-follow .rt-h{font-size:clamp(60px,10vw,140px)}.rt-follow .rt-h span{color:var(--r)}",
@@ -211,9 +299,9 @@ var RT_HOME = {
     ".rt-rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}",
     ".rt-rv.rt-in{opacity:1;transform:none}",
     /* responsive */
-    "@media(max-width:900px){.rt-menu{display:none}.rt-vids,.rt-arts,.rt-facts{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:1fr 1fr}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
-    "@media(max-width:600px){#rt-home{font-size:16px}.rt-sec{padding:70px 0}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts,.rt-gear{grid-template-columns:1fr}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:1fr 1fr}.rt-nav .rt-btn{display:none}.rt-hero{padding:50px 0}}",
-    "@media(prefers-reduced-motion:reduce){#rt-home *,#rt-home *:before,#rt-home *:after{animation:none!important;transition:none!important}.rt-rv{opacity:1;transform:none}.rt-lines{display:none}}"
+    "@media(max-width:900px){.rt-menu{display:none}.rt-vids,.rt-arts,.rt-facts{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'vid' 'side'}.rt-hero-top{text-align:center}.rt-hero-top .rt-kicker{justify-content:center}.rt-hero-vid{margin-bottom:32px;max-width:300px}.rt-hero-note{text-align:center}.rt-hero-cta{justify-content:center}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
+    "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:70px 0}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts{grid-template-columns:1fr}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-hero .rt-vs{justify-content:center;padding:0}.rt-hero .rt-car,.rt-hero .rt-car.rt-b{text-align:center}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:1fr 1fr}.rt-nav .rt-btn{display:none}.rt-hero{padding:50px 0}}",
+    "@media(prefers-reduced-motion:reduce){.rt-root *,.rt-root *:before,.rt-root *:after{animation:none!important;transition:none!important}.rt-rv{opacity:1;transform:none}.rt-lines{display:none}}"
   ].join("");
 
   function lines() {
@@ -226,22 +314,22 @@ var RT_HOME = {
   }
 
   function hero() {
-    var b = C.battle;
+    var b = C.battle, src = b.video ? embedSrc(b.video) : "";
     function car(side, d) {
-      return '<button class="rt-car rt-' + side + ' rt-rv" style="--i:' + (side === "a" ? 2 : 3) + '" data-side="' + side + '" type="button">' +
+      return '<button class="rt-car rt-' + side + ' rt-rv" style="--i:' + (side === "a" ? 3 : 4) + '" data-side="' + side + '" type="button">' +
         '<span class="rt-tag">' + side.toUpperCase() + "</span>" +
         '<h3 class="rt-h">' + esc(d.name) + "</h3><small>" + esc(d.spec) + "</small>" +
-        '<span class="rt-pick">Tap to vote &rarr;</span><span class="rt-pct">0%</span><span class="rt-bar"></span></button>';
+        '<span class="rt-pick">Tap to vote &rarr;</span><span class="rt-pct"></span><span class="rt-bar"></span></button>';
     }
-    return '<section class="rt-hero" id="rt-battle"><div class="rt-glow"></div><div class="rt-lines">' + lines() + '</div><div class="rt-wrap">' +
+    return '<section class="rt-hero' + (src ? "" : " rt-novid") + '" id="rt-battle"><div class="rt-glow"></div><div class="rt-lines">' + lines() + '</div><div class="rt-wrap"><div class="rt-hero-grid">' +
       '<div class="rt-hero-top"><div class="rt-kicker rt-rv">Sound Battle #' + esc(b.number) + '</div>' +
       '<h1 class="rt-h rt-rv" style="--i:1">Which one <span>sounds</span> better?</h1>' +
-      '<p class="rt-rv" style="--i:2">Two engines. One winner. Pick yours, then hear them both in the video.</p></div>' +
-      '<div class="rt-battle">' + car("a", b.a) + '<div class="rt-vs rt-rv" style="--i:3"><span>VS</span></div>' + car("b", b.b) + "</div>" +
+      '<p class="rt-rv" style="--i:2">' + (src ? "Turn the sound up, hit play, then pick your winner." : "Two engines. One winner. Pick yours.") + "</p></div>" +
+      (src ? '<div class="rt-hero-vid rt-rv" style="--i:2"><div class="rt-phone rt-pv"><iframe src="' + esc(src) + '" title="Sound Battle #' + esc(b.number) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>' : "") +
+      '<div class="rt-hero-side"><div class="rt-battle">' + car("a", b.a) + '<div class="rt-vs rt-rv" style="--i:3"><span>VS</span></div>' + car("b", b.b) + "</div>" +
       '<div class="rt-hero-note" aria-live="polite"></div>' +
-      '<div class="rt-hero-cta rt-rv" style="--i:4">' +
-      (b.video ? '<a class="rt-btn" href="' + esc(b.video) + '" target="_blank" rel="noopener">&#9654; Watch the battle</a>' : "") +
-      '<a class="rt-btn rt-ghost" href="#rt-walls">Free wallpapers</a></div></div></section>';
+      '<div class="rt-hero-cta rt-rv" style="--i:5"><a class="rt-btn rt-ghost" href="#rt-videos">More videos</a><a class="rt-btn rt-ghost" href="#rt-walls">Free wallpapers</a></div></div>' +
+      "</div></div></section>";
   }
 
   function ticker() {
@@ -264,7 +352,7 @@ var RT_HOME = {
         '<div class="rt-vid-ph"><span class="rt-play"></span>' + (x.url ? "" : "<span>New video soon</span>") + "</div>" +
         (x.title ? '<div class="rt-vid-t">' + esc(x.title) + "</div>" : "") + "</div>";
     });
-    return '<section class="rt-sec" id="rt-videos"><div class="rt-wrap">' + head("Latest drops", "Videos", "All videos on Facebook", C.socials.facebook) +
+    return '<section class="rt-sec" id="rt-videos"><div class="rt-wrap">' + head("Most watched", "Videos", "All videos", C.videosLink || C.socials.tiktok || C.socials.facebook) +
       '<div class="rt-vids">' + cards + "</div></div></section>";
   }
 
@@ -272,23 +360,38 @@ var RT_HOME = {
     var w = C.wallpapers; if (!w.length) return "";
     var top = w[0], thumbs = "";
     w.forEach(function (x, i) {
-      thumbs += '<a class="rt-thumb rt-rv" style="--i:' + i + '" href="' + esc(wpUrl(x)) + '"' + (C.optinUrl ? "" : ' download="revtherapy-' + esc(x.file) + '.png"') + ' target="_blank" rel="noopener">' +
+      thumbs += '<a class="rt-thumb rt-rv" style="--i:' + i + '" href="' + esc(wpUrl(x)) + '"' + (C.optinUrl ? "" : ' download="' + esc(wpName(x)) + '"') + ' target="_blank" rel="noopener">' +
         '<img loading="lazy" src="' + esc(wpThumb(x)) + '" alt="' + esc(x.name) + ' phone wallpaper"><span>' + esc(x.name) + "</span></a>";
     });
     return '<section class="rt-sec" id="rt-walls"><div class="rt-wrap"><div class="rt-wp">' +
       '<div class="rt-phone rt-rv"><img src="' + esc(wpThumb(top)) + '" alt="' + esc(top.name) + ' wallpaper"></div>' +
       '<div class="rt-wp-info"><div class="rt-kicker rt-rv">Wallpaper of the week</div><h2 class="rt-h rt-rv" style="--i:1">' + esc(top.name) + "</h2>" +
       '<p class="rt-rv" style="--i:2">Full-resolution phone wallpaper, made for your lock screen. Free — ' + (C.optinUrl ? "drop your email and it's yours." : "tap and it's yours.") + "</p>" +
-      '<a class="rt-btn rt-rv" style="--i:3" href="' + esc(wpUrl(top)) + '"' + (C.optinUrl ? "" : ' download="revtherapy-' + esc(top.file) + '.png"') + ' target="_blank" rel="noopener">&#8595; Get it free</a></div></div>' +
+      '<a class="rt-btn rt-rv" style="--i:3" href="' + esc(wpUrl(top)) + '"' + (C.optinUrl ? "" : ' download="' + esc(wpName(top)) + '"') + ' target="_blank" rel="noopener">&#8595; Get it free</a></div></div>' +
       '<div class="rt-thumbs">' + thumbs + "</div></div></section>";
+  }
+
+  // Picks this fortnight's facts from the pool (rotates every factsEveryDays, then loops).
+  function currentFacts() {
+    var all = C.facts, n = Math.min(C.factsShown || 6, all.length); if (!n) return [];
+    var start = new Date((C.factsStart || "2026-12-14") + "T00:00:00").getTime();
+    var period = Math.max(0, Math.floor((Date.now() - start) / ((C.factsEveryDays || 14) * 864e5)));
+    var batches = Math.ceil(all.length / n), first = (period % batches) * n, out = [];
+    for (var i = 0; i < n; i++) { var k = (first + i) % all.length; out.push({ f: all[k], k: k }); }
+    return out;
   }
 
   function facts() {
     var c = "";
-    C.facts.forEach(function (f, i) {
-      c += '<div class="rt-fact rt-rv" style="--i:' + (i % 3) + '"><b>' + (i < 9 ? "0" : "") + (i + 1) + '</b><h3 class="rt-h">' + esc(f.title) + "</h3><p>" + esc(f.text) + "</p></div>";
+    currentFacts().forEach(function (x, i) {
+      var f = x.f;
+      c += '<div class="rt-fact rt-rv" style="--i:' + (i % 3) + '">' +
+        (f.img ? '<div class="rt-fact-img"><img loading="lazy" src="' + esc(f.img) + '" alt="' + esc(f.title) + '"><b>#' + (x.k < 9 ? "0" : "") + (x.k + 1) + "</b>" +
+          (f.by ? '<a class="rt-cred" href="' + esc(f.src || "#") + '" target="_blank" rel="noopener">Photo: ' + esc(f.by) + (f.lic ? " · " + esc(f.lic) : "") + "</a>" : "") + "</div>"
+          : '<b class="rt-fact-n">#' + (x.k < 9 ? "0" : "") + (x.k + 1) + "</b>") +
+        '<div class="rt-fact-b"><h3 class="rt-h">' + esc(f.title) + "</h3><p>" + esc(f.text) + "</p></div></div>";
     });
-    return '<section class="rt-sec" id="rt-facts"><div class="rt-wrap">' + head("Did you know", "Car facts") + '<div class="rt-facts">' + c + "</div></div></section>";
+    return '<section class="rt-sec" id="rt-facts"><div class="rt-wrap">' + head("Did you know · new every 2 weeks", "Car facts") + '<div class="rt-facts">' + c + "</div></div></section>";
   }
 
   function articles() {
@@ -301,16 +404,46 @@ var RT_HOME = {
     return '<section class="rt-sec" id="rt-blog"><div class="rt-wrap">' + head("From the blog", "Articles", "All articles", C.blogUrl) + '<div class="rt-arts">' + c + "</div></div></section>";
   }
 
+  function products() { var P = (typeof RT_PRODUCTS !== "undefined") ? RT_PRODUCTS : window.RT_PRODUCTS; return (P && P.length) ? P : null; }
+
+  function gcard(p, i, full) {
+    var stars = p.rating ? '<span class="rt-g-rate">&#9733; ' + esc(p.rating) + (p.reviews ? ' <i>(' + Number(p.reviews).toLocaleString("en-US") + ")</i>" : "") + "</span>" : "";
+    return '<div class="rt-g rt-rv" style="--i:' + (i % 4) + '"><a class="rt-g-img" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener"><img loading="lazy" src="' + esc(p.img) + '" alt="' + esc(p.name) + '">' +
+      (p.badge ? '<span class="rt-art-tag">' + esc(p.badge) + "</span>" : "") + '</a><div class="rt-g-b"><h3>' + esc(p.name) + "</h3>" +
+      (full && p.hook ? "<p>" + esc(p.hook) + "</p>" : "") + '<div class="rt-g-meta"><span class="rt-g-price">' + esc(p.price) + "</span>" + stars + "</div>" +
+      '<div class="rt-g-btns"><a class="rt-btn" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">View on Amazon</a>' +
+      (full && p.article ? '<a class="rt-btn rt-ghost" href="' + esc(p.article) + '">Review</a>' : "") + "</div></div></div>";
+  }
+
+  var DISC = '<p class="rt-disc">As an Amazon Associate, Rev.Therapy earns from qualifying purchases.</p>';
+
   function gear() {
-    var P = (typeof RT_PRODUCTS !== "undefined") ? RT_PRODUCTS : window.RT_PRODUCTS; if (!P || !P.length || !C.gear.length) return "";
-    var c = "";
-    C.gear.forEach(function (n, i) {
-      var p = P.filter(function (x) { return x.name === n; })[0]; if (!p) return;
-      c += '<a class="rt-g rt-rv" style="--i:' + i + '" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener"><img loading="lazy" src="' + esc(p.img) + '" alt=""><div><strong>' + esc(p.name) + "</strong><span>" + esc(p.price) + "</span></div></a>";
-    });
+    var P = products(); if (!P || !C.gear.length) return "";
+    var c = "", i = 0;
+    C.gear.forEach(function (n) { var p = P.filter(function (x) { return x.name === n; })[0]; if (p) c += gcard(p, i++, false); });
     if (!c) return "";
-    return '<section class="rt-sec" id="rt-gear"><div class="rt-wrap">' + head("In the glovebox", "Gear we rate") + '<div class="rt-gear">' + c + "</div>" +
-      '<p class="rt-disc">As an Amazon Associate, Rev.Therapy earns from qualifying purchases.</p></div></section>';
+    return '<section class="rt-sec" id="rt-gear"><div class="rt-wrap">' + head("In the glovebox", "Gear we rate", C.gearUrl ? "All gear (" + P.length + ")" : "", C.gearUrl) + '<div class="rt-gear">' + c + "</div>" + DISC + "</div></section>";
+  }
+
+  function gearPage() {
+    var P = products();
+    if (!P) return '<section class="rt-sec"><div class="rt-wrap"><p>Gear is loading&hellip; refresh the page if nothing shows.</p></div></section>';
+    var groups = []; P.forEach(function (p) { if (groups.indexOf(p.group) < 0) groups.push(p.group); });
+    var chips = '<button class="rt-chip rt-on" data-g="">All <i>' + P.length + "</i></button>" + groups.map(function (g) {
+      return '<button class="rt-chip" data-g="' + esc(g) + '">' + esc(g) + " <i>" + P.filter(function (p) { return p.group === g; }).length + "</i></button>"; }).join("");
+    var cards = P.map(function (p, i) { return gcard(p, i, true).replace('<div class="rt-g ', '<div data-g="' + esc(p.group) + '" class="rt-g '); }).join("");
+    return '<section class="rt-gp-hero"><div class="rt-glow"></div><div class="rt-wrap" style="position:relative"><div class="rt-kicker rt-rv">Tested, rated, worth it</div>' +
+      '<h1 class="rt-h rt-rv" style="--i:1">Gear we <span>rate</span></h1><p class="rt-rv" style="--i:2">Everything we\'d actually keep in the car, the glovebox and the bathroom.</p>' +
+      '<div class="rt-chips rt-rv" style="--i:3">' + chips + '</div></div></section><section class="rt-sec" style="border:0;padding-top:30px"><div class="rt-wrap"><div class="rt-gear rt-gear-all">' + cards + "</div>" + DISC + "</div></section>";
+  }
+
+  function chipsBehaviour(root) {
+    root.addEventListener("click", function (e) {
+      var c = e.target.closest && e.target.closest(".rt-chip"); if (!c) return;
+      var g = c.getAttribute("data-g");
+      Array.prototype.forEach.call(root.querySelectorAll(".rt-chip"), function (x) { x.classList.toggle("rt-on", x === c); });
+      Array.prototype.forEach.call(root.querySelectorAll(".rt-gear-all .rt-g"), function (x) { x.style.display = (!g || x.getAttribute("data-g") === g) ? "" : "none"; x.classList.add("rt-in"); });
+    });
   }
 
   function follow() {
@@ -324,9 +457,11 @@ var RT_HOME = {
       '</div></div></section><footer class="rt-foot"><div class="rt-wrap"><span>&copy; ' + new Date().getFullYear() + ' Rev.Therapy</span><a href="mailto:contact.revtherapy@gmail.com">contact.revtherapy@gmail.com</a></div></footer>';
   }
 
-  function nav() {
-    return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="#rt-battle">REV<b>.</b>THERAPY</a>' +
-      '<div class="rt-menu"><a href="#rt-videos">Videos</a><a href="#rt-walls">Wallpapers</a><a href="#rt-facts">Facts</a><a href="#rt-blog">Blog</a></div>' +
+  function nav(home) {
+    var h = home ? "" : (C.homeUrl || "/");
+    return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
+      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a><a href="' + h + '#rt-walls">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + h + '#rt-blog">Blog</a>' +
+      (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") + "</div>" +
       (C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") + "</div></nav>";
   }
 
@@ -342,7 +477,7 @@ var RT_HOME = {
         c.querySelector(".rt-pct").textContent = mine ? "Your pick" : "";
         setTimeout(function () { c.querySelector(".rt-bar").style.width = mine ? "100%" : "0"; }, 30);
       });
-      note.textContent = "You picked the " + C.battle[side].name + ". " + (C.battle.video ? "Defend it in the video comments." : "Next battle drops soon.");
+      note.innerHTML = "You picked the " + esc(C.battle[side].name) + ". " + (C.battle.video ? '<a href="' + esc(C.battle.video) + '" target="_blank" rel="noopener">Defend it in the comments &rarr;</a>' : "Next battle drops soon.");
     }
     Array.prototype.forEach.call(cars, function (c) {
       c.addEventListener("click", function () { var sd = c.getAttribute("data-side"); store(key, sd); show(sd); });
@@ -350,7 +485,15 @@ var RT_HOME = {
     var prev = store(key); if (prev === "a" || prev === "b") show(prev);
   }
 
-  function fbSrc(u) { return "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(u) + "&show_text=false&width=360&t=0"; }
+  // Turns a TikTok / Instagram / YouTube / Facebook link into an embeddable player URL.
+  function embedSrc(u) {
+    var m;
+    if ((m = u.match(/tiktok\.com\/.*\/video\/(\d+)/))) return "https://www.tiktok.com/player/v1/" + m[1] + "?music_info=0&description=0&rel=0&native_context_menu=0";
+    if ((m = u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return "https://www.instagram.com/" + (m[1] === "p" ? "p" : "reel") + "/" + m[2] + "/embed/";
+    if ((m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/))) return "https://www.youtube.com/embed/" + m[1] + "?rel=0";
+    if (/facebook\.com|fb\.watch/.test(u)) return "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(u) + "&show_text=false&width=360&t=0";
+    return "";
+  }
 
   function observe(root) {
     var els = root.querySelectorAll(".rt-rv"), vids = root.querySelectorAll(".rt-vid[data-fb]");
@@ -362,7 +505,7 @@ var RT_HOME = {
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       Array.prototype.forEach.call(els, function (e) { io.observe(e); });
     }
-    function load(v) { if (v.querySelector("iframe")) return; var f = document.createElement("iframe"); f.src = fbSrc(v.getAttribute("data-fb")); f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.loading = "lazy"; f.title = "Rev.Therapy video"; v.appendChild(f); }
+    function load(v) { if (v.querySelector("iframe")) return; var f = document.createElement("iframe"); var u = v.getAttribute("data-fb"), src = embedSrc(u); if (!src) { var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "position:absolute;inset:0"; a.setAttribute("aria-label", "Watch video"); v.appendChild(a); return; } f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.loading = "lazy"; f.title = "Rev.Therapy video"; v.appendChild(f); }
     if ("IntersectionObserver" in window) {
       var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); vo.unobserve(e.target); } }); }, { rootMargin: "300px" });
       Array.prototype.forEach.call(vids, function (v) { vo.observe(v); });
@@ -386,11 +529,19 @@ var RT_HOME = {
   }
 
   function render() {
-    var root = document.getElementById("rt-home"); if (!root || root.getAttribute("data-rt")) return;
-    root.setAttribute("data-rt", "1");
-    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-    root.innerHTML = nav() + hero() + ticker() + videos() + walls() + facts() + articles() + gear() + follow();
-    vote(root); observe(root); progress(root); smooth(root);
+    var home = document.getElementById("rt-home"), gp = document.getElementById("rt-gear-page");
+    if ((!home || home.getAttribute("data-rt")) && (!gp || gp.getAttribute("data-rt"))) return;
+    if (!document.getElementById("rt-style")) { var st = document.createElement("style"); st.id = "rt-style"; st.textContent = CSS; document.head.appendChild(st); }
+    if (home && !home.getAttribute("data-rt")) {
+      home.setAttribute("data-rt", "1"); home.className += " rt-root";
+      home.innerHTML = nav(true) + hero() + ticker() + videos() + walls() + facts() + articles() + gear() + follow();
+      vote(home); observe(home); progress(home); smooth(home);
+    }
+    if (gp && !gp.getAttribute("data-rt")) {
+      gp.setAttribute("data-rt", "1"); gp.className += " rt-root";
+      gp.innerHTML = nav(false) + gearPage() + follow();
+      chipsBehaviour(gp); observe(gp); progress(gp); smooth(gp);
+    }
   }
 
   window.rtRenderHome = render;
