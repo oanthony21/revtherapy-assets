@@ -35,6 +35,9 @@ var RT_HOME = {
     b: { name: "Lamborghini Aventador",  spec: "6.5L V12 · 700 CV" },
     video: "https://www.tiktok.com/@rev.therapy/video/7718430390934867202"   // the battle video (button "Watch the battle")
   },
+  // Real vote counting: the Google Apps Script web-app link (ends in /exec). See vote-counter.gs.
+  // Leave "" and the site only remembers each visitor's own pick.
+  voteApi: "",
 
   // ---------- LATEST VIDEOS ----------
   // Paste TikTok, Instagram, Facebook or YouTube Shorts links, newest first. 3 or 6 look best.
@@ -48,6 +51,7 @@ var RT_HOME = {
     { title: "Lamborghini Revuelto", url: "https://www.tiktok.com/@rev.therapy/video/7715084853695270166" },
     { title: "Ferrari SF90",         url: "https://www.tiktok.com/@rev.therapy/video/7718024191911431446" }
   ],
+  videosShown: 3,   // how many videos from the list appear on the homepage
   videosLink: "https://www.instagram.com/rev.therapy",   // "All videos" button
 
   // ---------- WALLPAPERS ----------
@@ -295,7 +299,12 @@ var RT_HOME = {
     ".rt-vids{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}",
     ".rt-vid{position:relative;aspect-ratio:9/16;border:1px solid var(--l);background:#151515;overflow:hidden;transition:border-color .3s,transform .3s}",
     ".rt-vid:hover{border-color:var(--r);transform:translateY(-4px)}",
-    ".rt-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}",
+    ".rt-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}",
+    ".rt-vid[data-fb]{cursor:pointer}.rt-vid-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1)}.rt-vid:hover .rt-vid-img{opacity:1;transform:scale(1.05)}",
+    ".rt-vid-n{font-family:'Bebas Neue';font-size:120px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(224,62,45,.55);position:absolute;top:18px;left:18px}",
+    ".rt-playing .rt-vid-t,.rt-playing .rt-vid-ph{display:none}",
+    ".rt-retry{position:absolute;top:10px;right:10px;z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(13,13,13,.75);color:#fff;font-size:19px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}.rt-retry:hover{opacity:1;background:var(--r)}",
+    ".rt-pv{position:relative}.rt-pv .rt-retry{top:18px;right:18px}",
     ".rt-vid-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--m);text-align:center;padding:24px;background:repeating-linear-gradient(-24deg,transparent 0 22px,rgba(255,255,255,.025) 22px 23px)}",
     ".rt-play{width:74px;height:74px;border-radius:50%;border:2px solid var(--r);display:flex;align-items:center;justify-content:center;transition:background .3s,transform .3s}",
     ".rt-play:after{content:'';border-left:20px solid var(--w);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}",
@@ -393,7 +402,7 @@ var RT_HOME = {
   }
 
   function videos() {
-    var v = C.videos.slice(0, 6), cards = "";
+    var v = C.videos.slice(0, C.videosShown || 3), cards = "";
     if (!v.length) v = [{}, {}, {}];
     v.forEach(function (x, i) {
       cards += '<div class="rt-vid rt-rv" style="--i:' + (i % 3) + '"' + (x.url ? ' data-fb="' + esc(x.url) + '"' : "") + ">" +
@@ -531,22 +540,43 @@ var RT_HOME = {
 
   /* ---------- behaviour ---------- */
   function vote(root) {
-    var key = "rt-vote-" + C.battle.number, cars = root.querySelectorAll(".rt-car"), note = root.querySelector(".rt-hero-note");
-    function show(side) {
-      // No backend: we only remember this visitor's pick. The real vote is in the video comments.
+    var B = C.battle, key = "rt-vote-" + B.number, cars = root.querySelectorAll(".rt-car"), note = root.querySelector(".rt-hero-note"), busy = false;
+    var cta = B.video ? ' <a href="' + esc(B.video) + '" target="_blank" rel="noopener">Defend it in the comments &rarr;</a>' : "";
+    function api(side) {
+      var u = C.voteApi + (C.voteApi.indexOf("?") < 0 ? "?" : "&") + "battle=" + encodeURIComponent(B.number) + (side ? "&side=" + side : "");
+      return fetch(u).then(function (r) { return r.json(); }).then(function (d) {
+        var a = +d.a || 0, b = +d.b || 0; if (!isFinite(a) || !isFinite(b)) throw new Error("bad data"); return { a: a, b: b };
+      });
+    }
+    // Shows this visitor's pick, plus real percentages when the counter answered.
+    function show(side, t) {
       root.querySelector(".rt-battle").classList.add("rt-voted");
+      var total = t ? t.a + t.b : 0;
       Array.prototype.forEach.call(cars, function (c) {
         var sd = c.getAttribute("data-side"), mine = sd === side;
+        var pct = total ? Math.round(t[sd] * 100 / total) : (mine ? 100 : 0);
         c.classList.toggle("rt-mine", mine);
-        c.querySelector(".rt-pct").textContent = mine ? "Your pick" : "";
-        setTimeout(function () { c.querySelector(".rt-bar").style.width = mine ? "100%" : "0"; }, 30);
+        c.querySelector(".rt-pct").textContent = total ? pct + "%" + (mine ? " · your pick" : "") : (mine ? "Your pick" : "");
+        setTimeout(function () { c.querySelector(".rt-bar").style.width = pct + "%"; }, 30);
       });
-      note.innerHTML = "You picked the " + esc(C.battle[side].name) + ". " + (C.battle.video ? '<a href="' + esc(C.battle.video) + '" target="_blank" rel="noopener">Defend it in the comments &rarr;</a>' : "Next battle drops soon.");
+      note.innerHTML = "You picked the " + esc(B[side].name) + "." + (total ? " " + total.toLocaleString("en-US") + " vote" + (total > 1 ? "s" : "") + " so far." : "") + cta;
     }
     Array.prototype.forEach.call(cars, function (c) {
-      c.addEventListener("click", function () { var sd = c.getAttribute("data-side"); store(key, sd); show(sd); });
+      c.addEventListener("click", function () {
+        var sd = c.getAttribute("data-side"), prev = store(key);
+        if (busy) return;
+        if (prev === "a" || prev === "b") { // one vote per visitor: just show the results again
+          if (C.voteApi) api().then(function (t) { show(prev, t); }, function () { show(prev); }); else show(prev);
+          return;
+        }
+        store(key, sd);
+        if (!C.voteApi) { show(sd); return; }
+        busy = true; note.textContent = "Counting your vote…";
+        api(sd).then(function (t) { show(sd, t); }, function () { show(sd); }).then(function () { busy = false; });
+      });
     });
-    var prev = store(key); if (prev === "a" || prev === "b") show(prev);
+    var prev = store(key);
+    if (prev === "a" || prev === "b") { show(prev); if (C.voteApi) api().then(function (t) { show(prev, t); }, function () {}); }
   }
 
   // Turns a TikTok / Instagram / YouTube / Facebook link into an embeddable player URL.
@@ -569,11 +599,26 @@ var RT_HOME = {
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       Array.prototype.forEach.call(els, function (e) { io.observe(e); });
     }
-    function load(v) { if (v.querySelector("iframe")) return; var f = document.createElement("iframe"); var u = v.getAttribute("data-fb"), src = embedSrc(u); if (!src) { var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "position:absolute;inset:0"; a.setAttribute("aria-label", "Watch video"); v.appendChild(a); return; } f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.loading = "lazy"; f.title = "Rev.Therapy video"; v.appendChild(f); }
+    // Videos load when scrolled near, like before. Each gets a small ↻ reload button for TikTok's occasional "Player error".
+    function load(v) {
+      if (v.querySelector("iframe")) return;
+      var u = v.getAttribute("data-fb"), src = embedSrc(u);
+      if (!src) { var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "position:absolute;inset:0"; a.setAttribute("aria-label", "Watch video"); v.appendChild(a); return; }
+      var f = document.createElement("iframe"); f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Rev.Therapy video";
+      v.appendChild(f); v.appendChild(retryBtn(f));
+    }
     if ("IntersectionObserver" in window) {
       var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); vo.unobserve(e.target); } }); }, { rootMargin: "300px" });
       Array.prototype.forEach.call(vids, function (v) { vo.observe(v); });
     } else Array.prototype.forEach.call(vids, load);
+    var hf = root.querySelector(".rt-pv iframe"); if (hf) hf.parentNode.appendChild(retryBtn(hf));
+  }
+
+  // Small ↻ button that reloads a TikTok player when it shows "Player error".
+  function retryBtn(f) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "rt-retry"; b.title = "Video not loading? Reload it"; b.setAttribute("aria-label", "Reload video"); b.innerHTML = "&#8635;";
+    b.addEventListener("click", function (e) { e.stopPropagation(); var s = f.src; f.src = "about:blank"; setTimeout(function () { f.src = s; }, 60); });
+    return b;
   }
 
   function progress(root) {
