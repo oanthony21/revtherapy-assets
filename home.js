@@ -37,7 +37,7 @@ var RT_HOME = {
   },
   // Real vote counting: the Google Apps Script web-app link (ends in /exec). See vote-counter.gs.
   // Leave "" and the site only remembers each visitor's own pick.
-  voteApi: "",
+  voteApi: "https://script.google.com/macros/s/AKfycbyEoi7Lqpx5OzzZ1mHiWAUU-BJUhW0KEdK06CxCD9kJtPMSz2GWAnQaXA0nKAwpVndQ/exec",
 
   // ---------- LATEST VIDEOS ----------
   // Paste TikTok, Instagram, Facebook or YouTube Shorts links, newest first. 3 or 6 look best.
