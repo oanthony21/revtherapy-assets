@@ -696,6 +696,9 @@ var RT_HOME = {
       requestAnimationFrame(function () { m.classList.add("rt-open"); m.querySelector(".rt-x").focus(); });
     }
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".rt-sub"); if (b) { e.preventDefault(); open(b); } });
+    // Old links from blog posts (revtherapy.co/#rt-email) and #subscribe open the popup directly.
+    function fromHash() { if (/^#(rt-email|subscribe)$/.test(location.hash)) { setTimeout(function () { open(null); track("subscribe-open", { where: "link " + location.hash }); }, 700); } }
+    window.addEventListener("hashchange", fromHash); fromHash();
   }
 
   function render() {
