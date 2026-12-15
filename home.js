@@ -184,6 +184,7 @@ var RT_HOME = {
   ],
   blogUrl: "https://www.revtherapy.co/blog-index",
   vaultUrl: "https://cars.revtherapy.co/",   // Car Vault: menu link + homepage section (leave "" to hide both)
+  wallsUrl: "https://walls.revtherapy.co/",  // Wallpapers site: menu link + homepage section links out (leave "" to use the on-page section)
   // The 3 cars shown in the homepage Car Vault section (file names from the Vault's data/cars folder).
   // Leave [] to show 3 random cars on each visit.
   vaultCars: ["lamborghini-revuelto", "nissan-gt-r-r35", "porsche-911-gt3-rs"],
@@ -407,7 +408,7 @@ var RT_HOME = {
       (src ? '<div class="rt-hero-vid rt-rv" style="--i:2"><div class="rt-phone rt-pv"><iframe src="' + esc(src) + '" title="Sound Battle #' + esc(b.number) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>' : "") +
       '<div class="rt-hero-side"><div class="rt-battle">' + car("a", b.a) + '<div class="rt-vs rt-rv" style="--i:3"><span>VS</span></div>' + car("b", b.b) + "</div>" +
       '<div class="rt-hero-note" aria-live="polite"></div>' +
-      '<div class="rt-hero-cta rt-rv" style="--i:5"><a class="rt-btn rt-ghost" href="#rt-videos">More videos</a><a class="rt-btn rt-ghost" href="#rt-walls">Free wallpapers</a></div></div>' +
+      '<div class="rt-hero-cta rt-rv" style="--i:5"><a class="rt-btn rt-ghost" href="#rt-videos">More videos</a><a class="rt-btn rt-ghost" href="' + esc(C.wallsUrl || "#rt-walls") + '">Free wallpapers</a></div></div>' +
       "</div></div></section>";
   }
 
@@ -470,18 +471,17 @@ var RT_HOME = {
 
   function walls() {
     var w = C.wallpapers; if (!w.length) return "";
-    var top = w[0], thumbs = "", shown = C.wallpapersShown || 6;
-    w.forEach(function (x, i) {
-      thumbs += '<a class="rt-thumb rt-rv' + (i >= shown ? " rt-more" : "") + '" style="--i:' + (i % shown) + '" href="' + esc(wpUrl(x)) + '"' + (C.optinUrl ? "" : ' download="' + esc(wpName(x)) + '"') + ' target="_blank" rel="noopener">' +
+    var top = w[0], shown = C.wallpapersShown || 6, more = C.wallsUrl || "#rt-walls", thumbs = "";
+    w.slice(0, shown).forEach(function (x, i) {
+      thumbs += '<a class="rt-thumb rt-rv" style="--i:' + i + '" href="' + esc(more) + '" target="_blank" rel="noopener">' +
         '<img loading="lazy" src="' + esc(wpThumb(x)) + '" alt="' + esc(x.name) + ' phone wallpaper"><span>' + esc(x.name) + "</span></a>";
     });
     return '<section class="rt-sec" id="rt-walls"><div class="rt-wrap"><div class="rt-wp">' +
       '<div class="rt-phone rt-rv"><img src="' + esc(wpThumb(top)) + '" alt="' + esc(top.name) + ' wallpaper"></div>' +
-      '<div class="rt-wp-info"><div class="rt-kicker rt-rv">Wallpaper of the week</div><h2 class="rt-h rt-rv" style="--i:1">' + esc(top.name) + "</h2>" +
-      '<p class="rt-rv" style="--i:2">Full-resolution phone wallpaper, made for your lock screen. Free — ' + (C.optinUrl ? "drop your email and it's yours." : "tap and it's yours.") + "</p>" +
-      '<a class="rt-btn rt-rv" style="--i:3" href="' + esc(wpUrl(top)) + '"' + (C.optinUrl ? "" : ' download="' + esc(wpName(top)) + '"') + ' target="_blank" rel="noopener">&#8595; Get it free</a></div></div>' +
+      '<div class="rt-wp-info"><div class="rt-kicker rt-rv">Free 4K wallpapers</div><h2 class="rt-h rt-rv" style="--i:1">' + esc(top.name) + "</h2>" +
+      '<p class="rt-rv" style="--i:2">Full-resolution phone wallpapers for your lock screen — browse the whole collection and download any one free.</p>' +
+      '<a class="rt-btn rt-rv" style="--i:3" href="' + esc(more) + '" target="_blank" rel="noopener">Browse all wallpapers &#8594;</a></div></div>' +
       '<div class="rt-thumbs" style="--n:' + Math.min(w.length, shown) + '">' + thumbs + "</div>" +
-      (w.length > shown ? '<div class="rt-more-wrap"><button class="rt-btn rt-ghost rt-showall" type="button">Show all wallpapers (' + w.length + ")</button></div>" : "") +
       "</div></section>";
   }
 
@@ -589,7 +589,7 @@ var RT_HOME = {
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
-      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a>' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + h + '#rt-walls">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
+      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a>' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + esc(C.wallsUrl || (h + "#rt-walls")) + '">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
       (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") + "</div>" +
       (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe</button>' :
        C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") + "</div></nav>";
