@@ -183,6 +183,7 @@ var RT_HOME = {
       ex: "" }
   ],
   blogUrl: "https://www.revtherapy.co/blog-index",
+  vaultUrl: "https://cars.revtherapy.co/",   // "Car Vault" link in the menu (leave "" to hide it)
   homeUrl: "https://www.revtherapy.co/",
 
   // ---------- GEAR STRIP ----------
@@ -543,7 +544,7 @@ var RT_HOME = {
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
-      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a><a href="' + h + '#rt-walls">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
+      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a><a href="' + h + '#rt-walls">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a>' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
       (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") + "</div>" +
       (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe</button>' :
        C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") + "</div></nav>";
