@@ -65,13 +65,15 @@ var RT_HOME = {
   //   { file: "redline", name: "Redline" }   -> uses wallpapers/redline.png + wallpapers/redline-thumb.jpg in this repo
   //   { img: "https://i.postimg.cc/xxxx/my-wallpaper.png", name: "My Wallpaper" }   -> any image link (e.g. postimages.org)
   // Best size: 1080 x 2340 (phone, vertical).
+  // Homepage teaser only — thumbnails pull straight from the live wallpaper site.
+  // The whole section links out to wallsUrl, so just show your best 6 here.
   wallpapers: [
-    { file: "rain-session", name: "Rain Session" },
-    { file: "northbound", name: "Northbound" },
-    { file: "redline",    name: "Redline" },
-    { file: "launch",     name: "Launch" },
-    { file: "sixth-gear", name: "Sixth Gear" },
-    { file: "full-boost", name: "Full Boost" }
+    { img: "https://walls.revtherapy.co/img/porsche-gt2-rs-wallpaper.jpg",      name: "Code Red" },
+    { img: "https://walls.revtherapy.co/img/dodge-challenger-wallpaper.jpg",    name: "Demon Eyes" },
+    { img: "https://walls.revtherapy.co/img/lamborghini-aventador-wallpaper.jpg", name: "Raging Bull" },
+    { img: "https://walls.revtherapy.co/img/mustang-taillight-wallpaper.jpg",   name: "After Hours" },
+    { img: "https://walls.revtherapy.co/img/bmw-m4-wallpaper.jpg",              name: "Blue Steel" },
+    { img: "https://walls.revtherapy.co/img/toyota-supra-wallpaper.jpg",        name: "Legend Reborn" }
   ],
 
   // ---------- CAR FACTS ----------
