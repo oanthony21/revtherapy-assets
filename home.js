@@ -239,6 +239,12 @@ var RT_HOME = {
     ".rt-menu a{position:relative;padding:6px 0}.rt-menu a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:right;transition:transform .3s}",
     ".rt-menu a:hover:after{transform:scaleX(1);transform-origin:left}",
     ".rt-nav .rt-btn{padding:10px 18px;font-size:12px}",
+    ".rt-burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:46px;height:46px;padding:0;border:0;background:transparent;cursor:pointer}",
+    ".rt-burger span{display:block;width:28px;height:3px;margin:0 auto;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}",
+    ".rt-nav.rt-open .rt-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}",
+    ".rt-nav.rt-open .rt-burger span:nth-child(2){opacity:0}",
+    ".rt-nav.rt-open .rt-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}",
+    ".rt-menu-sub{display:none;color:var(--r);background:transparent;border:0;font:inherit;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}",
     /* hero */
     ".rt-hero{position:relative;min-height:calc(100vh - 64px);min-height:min(900px,calc(100vh - 64px));display:flex;align-items:center;overflow:hidden;padding:70px 0}",
     ".rt-lines{position:absolute;inset:-20%;transform:rotate(-24deg);pointer-events:none;opacity:.9}",
@@ -381,7 +387,7 @@ var RT_HOME = {
     ".rt-rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}",
     ".rt-rv.rt-in{opacity:1;transform:none}",
     /* responsive */
-    "@media(max-width:900px){.rt-menu{display:none}.rt-vids,.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'vid' 'side'}.rt-hero-top{text-align:center}.rt-hero-top .rt-kicker{justify-content:center}.rt-hero-vid{margin-bottom:32px;max-width:300px}.rt-hero-note{text-align:center}.rt-hero-cta{justify-content:center}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
+    "@media(max-width:900px){.rt-burger{display:flex}.rt-menu{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#0d0d0d;border-bottom:1px solid var(--l);padding:6px 18px 16px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}.rt-nav.rt-open .rt-menu{opacity:1;transform:none;pointer-events:auto}.rt-menu a{padding:15px 2px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}.rt-menu a:after{display:none}.rt-menu-sub{display:block;text-align:left;width:100%;padding:15px 2px}.rt-vids,.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'vid' 'side'}.rt-hero-top{text-align:center}.rt-hero-top .rt-kicker{justify-content:center}.rt-hero-vid{margin-bottom:32px;max-width:300px}.rt-hero-note{text-align:center}.rt-hero-cta{justify-content:center}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
     "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:44px 0}.rt-follow .rt-h{white-space:normal}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr}.rt-art-big{display:flex}.rt-art-big .rt-art-img{aspect-ratio:16/10;min-height:0}.rt-art-big .rt-art-b{padding:22px}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-hero .rt-vs{justify-content:center;padding:0}.rt-hero .rt-car,.rt-hero .rt-car.rt-b{text-align:center}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rt-nav .rt-btn{display:none}.rt-hero{padding:50px 0}}",
     "@media(prefers-reduced-motion:reduce){.rt-root *,.rt-root *:before,.rt-root *:after{animation:none!important;transition:none!important}.rt-rv{opacity:1;transform:none}.rt-lines{display:none}}"
   ].join("");
@@ -592,9 +598,11 @@ var RT_HOME = {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
       '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a>' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + esc(C.wallsUrl || (h + "#rt-walls")) + '">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
-      (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") + "</div>" +
+      (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") +
+      (C.subscribeUrl ? '<button class="rt-sub rt-menu-sub" type="button">Subscribe by email</button>' : "") + "</div>" +
       (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe</button>' :
-       C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") + "</div></nav>";
+       C.socials.facebook ? '<a class="rt-btn" href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener">Follow</a>' : "") +
+      '<button class="rt-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' + "</div></nav>";
   }
 
   /* ---------- behaviour ---------- */
@@ -749,6 +757,19 @@ var RT_HOME = {
     window.addEventListener("hashchange", fromHash); fromHash();
   }
 
+  function menuInit() {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".rt-burger");
+      if (b) { e.preventDefault(); var n = b.closest(".rt-nav"); if (n) { var o = n.classList.toggle("rt-open"); b.setAttribute("aria-expanded", o ? "true" : "false"); } return; }
+      var open = document.querySelectorAll(".rt-nav.rt-open");
+      if (!open.length) return;
+      var inLink = e.target.closest(".rt-menu a, .rt-menu-sub"), inNav = e.target.closest(".rt-nav");
+      Array.prototype.forEach.call(open, function (n) {
+        if (inLink || !inNav) { n.classList.remove("rt-open"); var bb = n.querySelector(".rt-burger"); if (bb) bb.setAttribute("aria-expanded", "false"); }
+      });
+    });
+  }
+
   function render() {
     var home = document.getElementById("rt-home"), gp = document.getElementById("rt-gear-page");
     if ((!home || home.getAttribute("data-rt")) && (!gp || gp.getAttribute("data-rt")) && (!document.getElementById("rt-blog-page") || document.getElementById("rt-blog-page").getAttribute("data-rt"))) return;
@@ -771,7 +792,7 @@ var RT_HOME = {
       bp.innerHTML = nav(false) + blogPage() + follow();
       chipsBehaviour(bp); observe(bp); progress(bp); smooth(bp);
     }
-    if (!window.__rtSub) { window.__rtSub = 1; subscribe(); stats(); }
+    if (!window.__rtSub) { window.__rtSub = 1; subscribe(); stats(); menuInit(); }
     if (gp && !gp.getAttribute("data-rt")) {
       gp.setAttribute("data-rt", "1"); gp.className += " rt-root";
       gp.innerHTML = nav(false) + gearPage() + follow();
