@@ -295,6 +295,12 @@ var RT_HOME = {
     ".rt-fact-n{position:static;display:inline-block;margin:24px 0 0 24px}",
     ".rt-cred{position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.6);z-index:1;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt-cred:hover{color:var(--w)}",
     ".rt-fact-b{padding:22px 24px 26px}.rt-fact .rt-h{font-size:30px;margin-bottom:8px}.rt-fact p{color:var(--m);margin:0}",
+    ".rt-quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:28px;background:#151515;border:1px solid var(--l);border-left:3px solid var(--r);border-radius:12px;padding:22px 26px;transition:border-color .2s}",
+    ".rt-quiz-cta:hover{border-color:var(--r)}",
+    ".rt-qc-k{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--r);margin-bottom:6px}",
+    ".rt-quiz-cta b{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px;color:#f0f0ee;line-height:1}",
+    ".rt-qc-btn{flex-shrink:0;background:var(--r);color:#fff;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:13px 22px;border-radius:3px;white-space:nowrap}",
+    "@media(max-width:600px){.rt-quiz-cta{padding:20px}.rt-quiz-cta b{font-size:23px}.rt-qc-btn{width:100%;text-align:center}}",
     /* gear */
     ".rt-gear{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}",
     ".rt-g{border:1px solid var(--l);background:#121212;display:flex;flex-direction:column;transition:transform .35s,border-color .35s,box-shadow .35s}",
@@ -513,7 +519,9 @@ var RT_HOME = {
           : '<b class="rt-fact-n">#' + (x.k < 9 ? "0" : "") + (x.k + 1) + "</b>") +
         '<div class="rt-fact-b"><h3 class="rt-h">' + esc(f.title) + "</h3><p>" + esc(f.text) + "</p></div></div>";
     });
-    return '<section class="rt-sec" id="rt-facts"><div class="rt-wrap">' + head("Did you know · new every 2 weeks", "Car facts") + '<div class="rt-facts">' + c + "</div></div></section>";
+    return '<section class="rt-sec" id="rt-facts"><div class="rt-wrap">' + head("Did you know · new every 2 weeks", "Car facts") + '<div class="rt-facts">' + c + "</div>" +
+      '<a class="rt-quiz-cta rt-rv" href="' + esc(C.quizUrl || "/quiz") + '" data-umami-event="quiz-open"><div><span class="rt-qc-k">Car quiz · 1 min</span><b>What car matches your personality?</b></div><span class="rt-qc-btn">Take the quiz &rarr;</span></a>' +
+      "</div></section>";
   }
 
   function acard(a, i, big) {
