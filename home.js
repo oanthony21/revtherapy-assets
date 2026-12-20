@@ -139,7 +139,7 @@ var RT_HOME = {
   // img = the article's cover image (right-click the cover on the blog > Copy image address).
   articles: [
     { title: "The Spray That Beat WD-40 in Every Test", tag: "Maintenance", url: "https://www.revtherapy.co/blog/rocket-tt-lubricant-review",
-      img: "https://m.media-amazon.com/images/I/81sx700b5yL._SL1500_.jpg",
+      img: "https://m.media-amazon.com/images/I/81VICVdMlSL._SL1500_.jpg",
       ex: "Rocket TT is a gel lubricant that stays where you spray it. Frees seized bolts, kills squeaks, keeps rust off." },
     { title: "The $40 Tool That Reads Your Check Engine Light", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/ancel-obd2-scanner",
       img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6ae8a76acbbcf9.97046811_images_1.43_1.png",
