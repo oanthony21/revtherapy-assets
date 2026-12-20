@@ -84,10 +84,10 @@ const RT_PRODUCTS = [
     price:"$109", rating:4.5, reviews:8200,
     article:"" },
 
-  { group:"Car Accessories", badge:"Maintenance", name:"Rocket TT Multi-Use Super Lubricant",
+  { group:"Car Accessories", badge:"Maintenance", name:"Rocket TT Multi-Use Super Lubricant (2-Pack)",
     url:"https://link.amazon/B01hr75wW", img:"https://m.media-amazon.com/images/I/81sx700b5yL._SL1500_.jpg",
     hook:"The gel spray that beat WD-40 in every Auto Express test. Frees seized bolts, kills squeaks, stays where you spray it.",
-    price:"", rating:0, reviews:0,
+    price:"$17.98", rating:5.0, reviews:2,
     article:"https://www.revtherapy.co/blog/rocket-tt-lubricant-review" },
 
   { group:"Car Accessories", badge:"Diagnostics", name:"ANCEL AD410 OBD2 Scanner",
