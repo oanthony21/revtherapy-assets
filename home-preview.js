@@ -433,7 +433,20 @@ var RT_HOME = {
     ".rt-gm p{position:relative;z-index:2;color:#cfcfca;font-size:15px;margin:8px 0 0;max-width:430px}",
     ".rt-gplay{position:relative;z-index:2;margin-top:16px;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;display:inline-flex;gap:8px;transition:gap .3s}.rt-gm:hover .rt-gplay{gap:14px}",
     "@media(max-width:900px){.rt-tiles{grid-template-columns:repeat(2,1fr)}.rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-gms{grid-template-columns:1fr}}",
-    "@media(max-width:600px){.rt-tiles{grid-auto-rows:132px;gap:12px}.rt-tile{padding:16px 18px}.rt-tile .rt-tk{font-size:24px}.rt-tile.rt-big .rt-tk{font-size:38px}.rt-ft{font-size:16px}}",
+    "@media(max-width:600px){.rt-tiles{grid-auto-rows:132px;gap:12px}.rt-tile{padding:16px 18px}.rt-tile .rt-tk{font-size:24px}.rt-tile.rt-big .rt-tk{font-size:38px}.rt-ft{font-size:16px}.rt-vtile .rt-tk{font-size:28px}}",
+    /* video swiper tile */
+    ".rt-vtile{padding:0;background:#0b0b0b}",
+    ".rt-vswipe{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rt-vswipe::-webkit-scrollbar{display:none}",
+    ".rt-vslide{position:relative;flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:#0b0b0b;overflow:hidden}",
+    ".rt-vslide iframe{width:100%;height:100%;border:0;background:#000;z-index:2}",
+    ".rt-vph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(-24deg,transparent 0 22px,rgba(255,255,255,.03) 22px 23px)}",
+    ".rt-vcap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Bebas Neue';font-size:22px;pointer-events:none;z-index:1}",
+    ".rt-vmore{flex-direction:column;gap:8px;text-decoration:none;color:var(--w);background:#151515}.rt-vmore .rt-tk{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px}.rt-vmore .rt-ts{color:var(--r);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}",
+    ".rt-varr{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(11,11,11,.72);color:#fff;font-size:24px;line-height:38px;text-align:center;padding:0;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}.rt-varr:hover{opacity:1;background:var(--r)}",
+    ".rt-vprev{left:10px}.rt-vnext{right:10px}",
+    ".rt-vlabel{position:absolute;top:12px;left:14px;z-index:5;font-family:'Bebas Neue';font-size:20px;color:#fff;background:rgba(11,11,11,.6);padding:3px 11px;border-radius:6px;pointer-events:none}",
+    ".rt-vdots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:7px;justify-content:center;z-index:5;pointer-events:auto}",
+    ".rt-vdot{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}.rt-vdot.rt-on{background:var(--r)}",
     /* reveal */
     ".rt-rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}",
     ".rt-rv.rt-in{opacity:1;transform:none}",
@@ -585,7 +598,19 @@ var RT_HOME = {
     var s = "";
     s += '<a class="rt-tile rt-big rt-ph rt-rv" id="rt-tile-vault" style="--i:0" href="' + vault + '"><span class="rt-tile-img"></span>' +
       '<div class="rt-tk">The Car Vault</div><div class="rt-ts">Specs, stories &amp; head-to-head battles</div></a>';
-    s += '<a class="rt-tile rt-w rt-ph rt-rv" style="--i:1" href="' + walls + '"' + wTarget + '>' +
+    var vids = (C.videos || []).slice(0, 3);
+    var moreV = esc(C.videosLink || C.socials.instagram || C.socials.tiktok || "#");
+    var vslides = vids.map(function (v) {
+      return '<div class="rt-vslide" data-fb="' + esc(v.url) + '"><div class="rt-vph"><span class="rt-play"></span></div>' +
+        (v.title ? '<span class="rt-vcap">' + esc(v.title) + "</span>" : "") + "</div>";
+    }).join("");
+    s += '<div class="rt-tile rt-big rt-vtile rt-rv" id="rt-tile-videos" style="--i:1"><span class="rt-vlabel">Videos</span>' +
+      '<div class="rt-vswipe">' + vslides +
+      '<a class="rt-vslide rt-vmore" href="' + moreV + '" target="_blank" rel="noopener"><div class="rt-tk">More videos</div><div class="rt-ts">Watch them all on Instagram &rarr;</div></a></div>' +
+      '<button class="rt-varr rt-vprev" type="button" aria-label="Previous video">&#8249;</button>' +
+      '<button class="rt-varr rt-vnext" type="button" aria-label="Next video">&#8250;</button>' +
+      '<div class="rt-vdots"></div></div>';
+    s += '<a class="rt-tile rt-w rt-ph rt-rv" style="--i:2" href="' + walls + '"' + wTarget + '>' +
       (wp.img ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(wp.img) + '" alt=""></span>' : "") +
       '<div class="rt-tk">Wallpapers</div><div class="rt-ts">Free 4K phone downloads</div></a>';
     s += '<a class="rt-tile rt-rv" style="--i:2" href="' + quiz + '" data-umami-event="quiz-open">' +
@@ -611,6 +636,31 @@ var RT_HOME = {
       var pick = (C.vaultCars || []).map(function (id) { return by[id]; }).filter(Boolean)[0] || all[0];
       if (pick && pick.img) { var im = new Image(); im.alt = ""; im.loading = "lazy"; im.src = pick.img; holder.appendChild(im); }
     }).catch(function () {});
+  }
+
+  // Swipeable TikTok videos inside the Videos tile (3 videos + a "more" panel).
+  function vswipe(root) {
+    var strip = root.querySelector(".rt-vswipe"); if (!strip) return;
+    var slides = strip.querySelectorAll(".rt-vslide"), dots = root.querySelector(".rt-vdots"), tile = root.querySelector("#rt-tile-videos");
+    function load(sl) {
+      if (!sl || sl.querySelector("iframe") || !sl.getAttribute("data-fb")) return;
+      var src = embedSrc(sl.getAttribute("data-fb")); if (!src) return;
+      var f = document.createElement("iframe"); f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Rev.Therapy video";
+      var ph = sl.querySelector(".rt-vph"); if (ph) ph.parentNode.removeChild(ph);
+      sl.appendChild(f); sl.appendChild(retryBtn(f));
+    }
+    function at() { var c = strip.scrollLeft + strip.clientWidth / 2, idx = 0; Array.prototype.forEach.call(slides, function (s, i) { if (s.offsetLeft <= c) idx = i; }); return idx; }
+    function to(i) { i = Math.max(0, Math.min(slides.length - 1, i)); var s = slides[i]; strip.scrollTo({ left: s.offsetLeft - (strip.clientWidth - s.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" }); }
+    function sync() { var i = at(); if (dots) Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle("rt-on", j === i); }); load(slides[i]); load(slides[i + 1]); }
+    if (dots) Array.prototype.forEach.call(slides, function (s, i) { var d = document.createElement("button"); d.type = "button"; d.className = "rt-vdot" + (i === 0 ? " rt-on" : ""); d.setAttribute("aria-label", "Video " + (i + 1)); d.addEventListener("click", function () { to(i); }); dots.appendChild(d); });
+    var pv = root.querySelector(".rt-vprev"), nx = root.querySelector(".rt-vnext");
+    if (pv) pv.addEventListener("click", function () { to(at() - 1); });
+    if (nx) nx.addEventListener("click", function () { to(at() + 1); });
+    strip.addEventListener("scroll", function () { clearTimeout(strip._t); strip._t = setTimeout(sync, 120); }, { passive: true });
+    if ("IntersectionObserver" in window && tile) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(slides[0]); io.disconnect(); } }); }, { threshold: 0.2 });
+      io.observe(tile);
+    } else { load(slides[0]); }
   }
 
   function games() {
@@ -960,7 +1010,7 @@ var RT_HOME = {
     if (home && !home.getAttribute("data-rt")) {
       home.setAttribute("data-rt", "1"); home.className += " rt-root";
       home.innerHTML = nav(true) + hero() + ticker() + tiles() + games() + articles() + gear() + follow();
-      tilesLoad(home);
+      tilesLoad(home); vswipe(home);
       vote(home); observe(home); progress(home); smooth(home);
       var sa = home.querySelector(".rt-showall");
       if (sa) sa.addEventListener("click", function () {
