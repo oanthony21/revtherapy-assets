@@ -1,0 +1,240 @@
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet" />
+
+<style>
+.rt-blog-page *, .rt-blog-page *::before, .rt-blog-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.rt-blog-page { font-family: 'Barlow', sans-serif; background: #0d0d0d; color: #f0f0ee; width: 100%; -webkit-font-smoothing: antialiased; }
+.rt-blog-page a { color: #E03E2D; text-decoration: none; }
+.rt-blog-page a:hover { text-decoration: underline; }
+.rt-nav { background: #111111; border-bottom: 1px solid #2a2a2a; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+.rt-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; color: #f0f0ee; }
+.rt-logo .dot { color: #E03E2D; }
+.rt-back { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888884; }
+.rt-back:hover { color: #E03E2D; }
+.rt-post-hero { background: #151515; border-bottom: 3px solid #E03E2D; padding: 44px 20px 36px; }
+.rt-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #E03E2D; margin-bottom: 12px; }
+.rt-post-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.95; letter-spacing: 1px; color: #f0f0ee; margin-bottom: 16px; }
+.rt-post-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+.rt-post-meta span { font-size: 12px; color: #888884; font-weight: 600; letter-spacing: 1px; }
+.rt-post-body { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+.rt-post-intro { font-size: 16px; color: #ccc; line-height: 1.8; margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid #2a2a2a; }
+.rt-post-body h2 { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 1px; color: #f0f0ee; margin: 36px 0 14px; }
+.rt-post-body p { font-size: 15px; color: #aaa; line-height: 1.85; margin-bottom: 16px; }
+.rt-post-body ul { list-style: none; padding: 0; margin-bottom: 20px; }
+.rt-post-body ul li { font-size: 15px; color: #aaa; line-height: 1.8; padding-left: 22px; position: relative; margin-bottom: 8px; }
+.rt-post-body ul li::before { content: '—'; color: #E03E2D; position: absolute; left: 0; }
+.rt-product-card { background: #151515; border: 1px solid #2a2a2a; border-top: 3px solid #E03E2D; border-radius: 8px; overflow: hidden; margin: 28px 0; }
+.rt-product-header { display: flex; gap: 20px; padding: 20px; align-items: flex-start; }
+.rt-product-img { width: 130px; height: 130px; object-fit: contain; background: #1c1c1c; border-radius: 6px; padding: 10px; flex-shrink: 0; }
+.rt-product-info { flex: 1; }
+.rt-product-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #E03E2D; background: rgba(224,62,45,0.1); border: 1px solid rgba(224,62,45,0.25); border-radius: 3px; padding: 2px 7px; margin-bottom: 8px; }
+.rt-product-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; color: #f0f0ee; margin-bottom: 6px; line-height: 1.1; }
+.rt-product-stars { font-size: 13px; color: #f0b429; margin-bottom: 6px; }
+.rt-product-stars span { color: #888884; font-size: 12px; }
+.rt-product-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #f0f0ee; letter-spacing: 1px; }
+.rt-product-price small { font-size: 12px; color: #666; font-family: 'Barlow', sans-serif; font-weight: 400; }
+.rt-product-body { padding: 16px 20px 20px; border-top: 1px solid #2a2a2a; }
+.rt-product-body p { font-size: 14px; color: #888884; line-height: 1.7; margin-bottom: 16px; }
+.rt-product-btn { display: inline-block; background: #E03E2D; color: #ffffff !important; font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 12px 24px; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
+.rt-product-btn:hover { background: #c0392b; color: #ffffff !important; text-decoration: none; }
+.rt-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+@media (max-width: 600px) { .rt-features-grid { grid-template-columns: 1fr; } }
+.rt-feature-card { background: #151515; border: 1px solid #2a2a2a; border-top: 3px solid #E03E2D; border-radius: 8px; padding: 18px; }
+.rt-feature-icon { font-size: 28px; margin-bottom: 8px; }
+.rt-feature-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; color: #f0f0ee; margin-bottom: 6px; }
+.rt-feature-desc { font-size: 13px; color: #888884; line-height: 1.6; }
+.rt-step-card { background: #151515; border: 1px solid #2a2a2a; border-left: 3px solid #E03E2D; border-radius: 8px; padding: 20px; margin: 14px 0; display: flex; gap: 16px; align-items: flex-start; }
+.rt-step-num { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: #E03E2D; line-height: 1; flex-shrink: 0; width: 40px; }
+.rt-step-content { flex: 1; }
+.rt-step-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; color: #f0f0ee; margin-bottom: 6px; }
+.rt-step-desc { font-size: 14px; color: #888884; line-height: 1.65; margin: 0; }
+.rt-compatible { background: #151515; border: 1px solid #2a2a2a; border-radius: 8px; padding: 20px; margin: 24px 0; }
+.rt-compatible-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #E03E2D; margin-bottom: 12px; }
+.rt-compatible-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (max-width: 500px) { .rt-compatible-grid { grid-template-columns: 1fr; } }
+.rt-compatible-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888884; }
+.rt-compatible-item .check { color: #27AE60; font-weight: 700; }
+.rt-compatible-item .cross { color: #E03E2D; font-weight: 700; }
+.rt-tip { background: #151515; border-left: 3px solid #f0b429; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: #ccc; line-height: 1.7; }
+.rt-tip::before { content: '💡 Pro Tip: '; font-weight: 700; color: #f0b429; }
+.rt-divider { width: 40px; height: 3px; background: #E03E2D; margin: 36px 0; border-radius: 2px; }
+.rt-cover-img { width: 100%; border-radius: 8px; margin-bottom: 32px; object-fit: cover; max-height: 380px; background: #151515; display: block; }
+.rt-post-footer { background: #151515; border-top: 3px solid #E03E2D; padding: 36px 20px; text-align: center; }
+.rt-post-footer h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; color: #f0f0ee; margin-bottom: 10px; }
+.rt-post-footer p { font-size: 14px; color: #888884; margin-bottom: 20px; }
+.rt-post-footer a { display: inline-block; background: #E03E2D; color: #fff; font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 28px; border-radius: 3px; text-decoration: none; }
+.rt-affiliate-note { font-size: 11px; color: #444; text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #2a2a2a; }
+@media (max-width: 600px) { .rt-product-header { flex-direction: column; } .rt-product-img { width: 100%; height: 200px; } .rt-post-hero h1 { font-size: 40px; } }
+</style>
+
+<div class="rt-blog-page">
+
+  <nav class="rt-nav">
+    <div class="rt-logo">REV<span class="dot">.</span>THERAPY</div>
+    <a href="/" class="rt-back">← Back to Home</a>
+  </nav>
+
+  <div class="rt-post-hero">
+    <div class="rt-post-cat">Maintenance</div>
+    <h1>The Spray That Beat WD-40 in Every Test</h1>
+    <div class="rt-post-meta">
+      <span>📅 December 2026</span>
+      <span>⏱ 5 min read</span>
+      <span>✍️ Rev.Therapy</span>
+    </div>
+  </div>
+
+  <div class="rt-post-body">
+
+    <img class="rt-cover-img" src="https://m.media-amazon.com/images/I/81sx700b5yL._SL1500_.jpg" alt="Rocket TT Multi-Use Super Lubricant spray can" loading="lazy" style="object-fit:contain;padding:20px;" />
+
+    <p class="rt-post-intro">A bolt that won't move. A door hinge that screams every time you open it. A seat runner that sticks halfway. Everyone has a can of something on the shelf for these jobs, and most of the time it runs straight off the part and onto the floor before it does anything. Rocket TT is the spray that changed the result in a real test: it beat WD-40 in every test Auto Express ran, then took their Product of the Year award for 2026.</p>
+
+    <h2>Why Your Usual Spray Doesn't Last</h2>
+    <p>Classic maintenance sprays are thin, which helps them creep into tight gaps. That same thin liquid also runs off anything vertical, drips onto everything below it, and washes away the first time the car meets rain or road spray. A door latch or a suspension part treated in October can be bone dry again by December.</p>
+    <p>Rocket TT works differently. It goes on as a light gel with a crystalline wax film, so it clings where you spray it instead of running off. It still gets into rusted threads, and what stays behind keeps protecting the metal after the job is done.</p>
+
+    <div class="rt-divider"></div>
+
+    <h2>The Product — Rocket TT Multi-Use Super Lubricant</h2>
+
+    <div class="rt-product-card">
+      <div class="rt-product-header">
+        <img class="rt-product-img" src="https://m.media-amazon.com/images/I/81sx700b5yL._SL1500_.jpg" alt="Rocket TT Multi-Use Super Lubricant" loading="lazy" />
+        <div class="rt-product-info">
+          <span class="rt-product-badge">Best Maintenance Spray</span>
+          <div class="rt-product-name">Rocket TT Multi-Use Super Lubricant</div>
+          <div class="rt-product-stars">🏆 <span>Auto Express Product of the Year 2026</span></div>
+          <div class="rt-product-price">Check price <small>on Amazon</small></div>
+        </div>
+      </div>
+      <div class="rt-product-body">
+        <p>A multi-use spray from Tetrosyl, a British maker of car-care products. It does four jobs: lubricates, pushes out water, gets into rusted parts and protects against corrosion. The cap has a straw built in for tight spots, or you can spray it wide.</p>
+        <p>Auto Express put it up against WD-40 and the other big names. It won their 2026 penetrating fluids group test, even though it isn't sold as a specialist penetrating fluid, and then won their overall Product of the Year.</p>
+        <a href="https://link.amazon/B01hr75wW" target="_blank" rel="nofollow sponsored" class="rt-product-btn">View on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="rt-divider"></div>
+
+    <h2>What It Does — Every Feature Explained</h2>
+
+    <div class="rt-features-grid">
+      <div class="rt-feature-card">
+        <div class="rt-feature-icon">🔩</div>
+        <div class="rt-feature-title">Frees Seized Parts</div>
+        <div class="rt-feature-desc">Gets into rusted threads and stuck mechanisms. This is the test where it surprised the reviewers: an all-purpose spray that beat the specialist penetrating fluids.</div>
+      </div>
+      <div class="rt-feature-card">
+        <div class="rt-feature-icon">🧲</div>
+        <div class="rt-feature-title">Stays Where You Spray It</div>
+        <div class="rt-feature-desc">The gel formula clings to vertical surfaces like door latches and seat runners instead of running off. More time on the part, less mess on the floor.</div>
+      </div>
+      <div class="rt-feature-card">
+        <div class="rt-feature-icon">💧</div>
+        <div class="rt-feature-title">Pushes Out Water</div>
+        <div class="rt-feature-desc">Displaces moisture, including from damp electrical contacts, and resists wash-off better than thin sprays. Useful after a wet winter drive.</div>
+      </div>
+      <div class="rt-feature-card">
+        <div class="rt-feature-icon">🛡️</div>
+        <div class="rt-feature-title">Keeps Rust Off</div>
+        <div class="rt-feature-desc">The wax film left behind protects bare metal against corrosion. Tools, hinges and bolts stay usable instead of fusing together.</div>
+      </div>
+    </div>
+
+    <div class="rt-divider"></div>
+
+    <h2>How to Free a Seized Bolt — 4 Steps</h2>
+
+    <div class="rt-step-card">
+      <div class="rt-step-num">01</div>
+      <div class="rt-step-content">
+        <div class="rt-step-title">Clean It Up</div>
+        <p class="rt-step-desc">Knock off loose rust and dirt with a wire brush. The spray has to reach the threads, and a crust of scale in the way slows it down.</p>
+      </div>
+    </div>
+
+    <div class="rt-step-card">
+      <div class="rt-step-num">02</div>
+      <div class="rt-step-content">
+        <div class="rt-step-title">Spray It With the Straw</div>
+        <p class="rt-step-desc">Flip the straw up and aim right at the joint between the bolt head or nut and the surface. That gap is where the spray needs to get in.</p>
+      </div>
+    </div>
+
+    <div class="rt-step-card">
+      <div class="rt-step-num">03</div>
+      <div class="rt-step-content">
+        <div class="rt-step-title">Give It Time</div>
+        <p class="rt-step-desc">Let it soak for 10 to 15 minutes. For heavy rust, spray again and leave it longer, even overnight. Patience beats force here.</p>
+      </div>
+    </div>
+
+    <div class="rt-step-card">
+      <div class="rt-step-num">04</div>
+      <div class="rt-step-content">
+        <div class="rt-step-title">Work It Loose</div>
+        <p class="rt-step-desc">Use a good six-point socket, not a worn spanner. Try a small turn tighter first, then loosen. Rocking it back and forth lets the spray travel further down the thread.</p>
+      </div>
+    </div>
+
+    <div class="rt-tip">Keep it well away from your brakes. Never spray it on discs, pads or anywhere it can drip onto them: lubricant on a brake surface means less grip when you need it most. If you overspray near the wheels, clean it off with brake cleaner before you drive.</div>
+
+    <div class="rt-divider"></div>
+
+    <h2>Is It Right for You?</h2>
+    <p>This is the one can to keep on the garage shelf for everyday jobs. It's not the answer for every part of a car, though, and Tetrosyl makes separate greases and a silicone spray for the jobs it doesn't cover. Here's where it fits:</p>
+
+    <div class="rt-compatible">
+      <div class="rt-compatible-title">Should You Use It Here?</div>
+      <div class="rt-compatible-grid">
+        <div class="rt-compatible-item"><span class="check">✓</span> Rusted, seized nuts and bolts</div>
+        <div class="rt-compatible-item"><span class="check">✓</span> Squeaky door hinges</div>
+        <div class="rt-compatible-item"><span class="check">✓</span> Sticky locks, latches and seat runners</div>
+        <div class="rt-compatible-item"><span class="check">✓</span> Tools and bare metal you want rust-free</div>
+        <div class="rt-compatible-item"><span class="cross">✗</span> Brake discs, pads or anywhere near them</div>
+        <div class="rt-compatible-item"><span class="cross">✗</span> Rubber seals: use a silicone spray</div>
+        <div class="rt-compatible-item"><span class="cross">✗</span> Heavy-load bearings: use grease</div>
+        <div class="rt-compatible-item"><span class="cross">✗</span> Hot engine or exhaust parts</div>
+      </div>
+    </div>
+
+    <p>The honest limits: it's a flammable aerosol, so use it in a ventilated space, away from sparks and hot parts. It's also a multi-use spray, not a grease: on parts that carry heavy loads, a thin film gets squeezed out, and a proper grease is the better tool.</p>
+
+    <div class="rt-divider"></div>
+
+    <h2>Why It Earns a Spot on Your Shelf</h2>
+    <p>You were going to buy a can of maintenance spray anyway. Everyone does. The only question is which one, and here the test results make it easy: Auto Express put Rocket TT against the biggest name in the category and it won every test they ran.</p>
+    <p>The real difference shows up weeks later. Thin sprays fix a squeak for a few days and then it's back. A gel that stays on the part keeps working, which means fewer re-dos and less spray wasted on the floor.</p>
+    <p>It's not glamorous. Nobody posts their lubricant on Instagram. But the day a rusted bolt turns on the first try instead of snapping off, you'll be glad it was the can on the shelf.</p>
+
+    <div class="rt-product-card">
+      <div class="rt-product-header">
+        <img class="rt-product-img" src="https://m.media-amazon.com/images/I/81sx700b5yL._SL1500_.jpg" alt="Rocket TT Multi-Use Super Lubricant" loading="lazy" />
+        <div class="rt-product-info">
+          <span class="rt-product-badge">Editor's Pick</span>
+          <div class="rt-product-name">Rocket TT Multi-Use Super Lubricant</div>
+          <div class="rt-product-stars">🏆 <span>Beat WD-40 in every Auto Express test</span></div>
+          <div class="rt-product-price">Check price <small>on Amazon</small></div>
+        </div>
+      </div>
+      <div class="rt-product-body">
+        <p>One can for seized bolts, squeaky hinges, sticky locks and rust protection. The gel stays where you spray it, so it keeps working long after a thin spray has dripped away.</p>
+        <a href="https://link.amazon/B01hr75wW" target="_blank" rel="nofollow sponsored" class="rt-product-btn">View on Amazon →</a>
+      </div>
+    </div>
+
+    <p class="rt-affiliate-note">* This article contains affiliate links. If you click and buy, I may earn a small commission at no extra cost to you. I only recommend products I genuinely believe in.</p>
+
+  </div>
+
+  <div class="rt-post-footer">
+    <h3>More Car Gear Worth Buying</h3>
+    <p>Check out the full Rev.Therapy gear page — car accessories, tech and men's lifestyle picks.</p>
+    <a href="https://www.revtherapy.co/gear">Shop All Gear →</a>
+  </div>
+
+</div>
+
+<div id="rt-article"></div>
+<script src="https://oanthony21.github.io/revtherapy-assets/products.js"></script>
+<script src="https://oanthony21.github.io/revtherapy-assets/home.js"></script>
