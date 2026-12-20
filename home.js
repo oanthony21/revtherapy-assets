@@ -138,6 +138,9 @@ var RT_HOME = {
   // Newest first. The homepage shows the first 6; the blog page shows all of them.
   // img = the article's cover image (right-click the cover on the blog > Copy image address).
   articles: [
+    { title: "The Spray That Beat WD-40 in Every Test", tag: "Maintenance", url: "https://www.revtherapy.co/blog/rocket-tt-lubricant-review",
+      img: "https://m.media-amazon.com/images/I/81sx700b5yL._SL1500_.jpg",
+      ex: "Rocket TT is a gel lubricant that stays where you spray it. Frees seized bolts, kills squeaks, keeps rust off." },
     { title: "The $40 Tool That Reads Your Check Engine Light", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/ancel-obd2-scanner",
       img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6ae8a76acbbcf9.97046811_images_1.43_1.png",
       ex: "The $40 ANCEL AD410 reads your check engine light, clears codes and shows live data. No app, no garage fee." },
@@ -602,6 +605,71 @@ var RT_HOME = {
       '</div></div></section><footer class="rt-foot"><div class="rt-wrap"><span>&copy; ' + new Date().getFullYear() + ' Rev.Therapy</span><a href="mailto:contact.revtherapy@gmail.com">contact.revtherapy@gmail.com</a></div></footer>';
   }
 
+  /* ---------- article pages ----------
+     Paste at the very END of an article's Raw HTML block (or in a block below it):
+       <div id="rt-article"></div>
+       <script src="https://oanthony21.github.io/revtherapy-assets/products.js"></script>
+       <script src="https://oanthony21.github.io/revtherapy-assets/home.js"></script>
+     It swaps the old "Back to Home" bar for the full site menu, and adds "Keep reading"
+     (3 related articles from the `articles` list), an email signup box and the footer.
+     Optional: <div id="rt-article" data-tag="Detailing"> to choose which articles count as related. */
+  var ART_CSS = [
+    // Written to beat the article's own stylesheet (.rt-blog-page * reset, .rt-nav, .rt-blog-page a).
+    ".rt-nav.rt-anav{display:block;padding:0;position:sticky;top:0;z-index:100;overflow:visible;background:rgba(13,13,13,.92);border-bottom:1px solid rgba(255,255,255,.1);font-size:17px;line-height:1.55;justify-content:normal}",
+    ".rt-anav.rt-static{position:relative}",
+    ".rt-anav .rt-wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}",
+    ".rt-anav a,.rt-anav a:hover{color:#fff;text-decoration:none}",
+    ".rt-anav .rt-logo{font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:.04em;color:#fff}.rt-anav .rt-logo b{color:#E03E2D;font-weight:400}",
+    ".rt-anav .rt-menu a{padding:6px 0}.rt-anav .rt-btn{padding:10px 18px;font-size:12px;color:#fff}",
+    ".rt-anav .rt-burger span{margin:0 auto}",
+    "@media(max-width:900px){.rt-anav .rt-menu{padding:6px 18px 16px}.rt-anav .rt-menu a,.rt-anav .rt-menu-sub{padding:15px 2px}}",
+    "@media(max-width:600px){.rt-anav .rt-wrap{padding:0 18px}}",
+    ".rt-blog-page>nav.rt-nav:not(.rt-anav),.rt-post-footer{display:none!important}",
+    ".rt-arel .rt-arts{margin-top:4px}",
+    ".rt-asub{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:#121212;border:1px solid var(--l);border-left:4px solid var(--r);padding:34px 36px}",
+    ".rt-asub .rt-h{font-size:clamp(38px,5vw,60px)}.rt-asub .rt-h span{color:var(--r)}.rt-asub p{color:var(--m);margin:10px 0 0;max-width:520px}",
+    ".rt-asub-btns{display:flex;gap:12px;flex-wrap:wrap}",
+    "@media(max-width:600px){.rt-asub{padding:26px 22px}.rt-asub-btns,.rt-asub-btns .rt-btn{width:100%;justify-content:center}}"
+  ].join("");
+
+  function slugOf(u) { return String(u || "").replace(/^https?:\/\/[^\/]+/, "").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase(); }
+
+  function related(tag) {
+    var here = slugOf(location.pathname), A = C.articles, cur = null;
+    A.forEach(function (a) { if (slugOf(a.url) === here) cur = a; });
+    tag = tag || (cur && cur.tag);
+    var others = A.filter(function (a) { return a !== cur && slugOf(a.url) !== here; });
+    var same = others.filter(function (a) { return tag && a.tag === tag; });
+    var rest = others.filter(function (a) { return same.indexOf(a) < 0; });
+    return same.concat(rest).slice(0, 3);
+  }
+
+  function articleEnd(tag) {
+    var R = related(tag), cards = R.map(function (a, i) { return acard(a, i, false); }).join("");
+    return (cards ? '<section class="rt-sec rt-arel"><div class="rt-wrap">' + head("Keep reading", "More from the <span>garage</span>", "All articles", C.blogUrl) + '<div class="rt-arts">' + cards + "</div></div></section>" : "") +
+      '<section class="rt-sec"><div class="rt-wrap"><div class="rt-asub rt-rv"><div><div class="rt-kicker">Join the garage</div><h2 class="rt-h">Get the <span>next one</span> first</h2>' +
+      "<p>New articles, car facts worth knowing and the gear we actually rate. No spam, unsubscribe any time.</p></div>" +
+      '<div class="rt-asub-btns">' + (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe by email</button>' : "") +
+      (C.gearUrl ? '<a class="rt-btn rt-ghost" href="' + esc(C.gearUrl) + '">Browse all gear</a>' : "") + "</div></div></div></section>" +
+      '<footer class="rt-foot"><div class="rt-wrap"><span>&copy; ' + new Date().getFullYear() + ' Rev.Therapy</span><a href="mailto:contact.revtherapy@gmail.com">contact.revtherapy@gmail.com</a></div></footer>';
+  }
+
+  function articlePage(mount) {
+    if (!document.getElementById("rt-art-style")) { var s = document.createElement("style"); s.id = "rt-art-style"; s.textContent = ART_CSS; document.body.appendChild(s); }
+    // The end section must sit outside the article wrapper, or the article's CSS reset flattens it.
+    var wrap = mount.closest(".rt-blog-page, .rt-ek");
+    if (wrap) wrap.parentNode.insertBefore(mount, wrap.nextSibling);
+    mount.className += " rt-root";
+    mount.innerHTML = articleEnd(mount.getAttribute("data-tag"));
+    // Site menu: replaces the old bar inside the article (so it stays sticky), else goes above the article.
+    var holder = document.createElement("div"); holder.innerHTML = nav(false);
+    var n = holder.querySelector(".rt-nav"); n.className += " rt-root rt-anav";
+    var art = document.querySelector(".rt-blog-page"), old = art && art.querySelector(":scope > nav.rt-nav");
+    if (old) art.insertBefore(n, old);
+    else { var top = document.querySelector(".rt-ek") || mount; n.className += " rt-static"; top.parentNode.insertBefore(n, top); }
+    observe(mount);
+  }
+
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
@@ -720,7 +788,14 @@ var RT_HOME = {
       var sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
       sc.setAttribute("data-website-id", C.umamiId); document.head.appendChild(sc);
     }
-    var page = document.getElementById("rt-home") ? "home" : document.getElementById("rt-gear-page") ? "gear" : document.getElementById("rt-blog-page") ? "blog" : "other";
+    var page = document.getElementById("rt-home") ? "home" : document.getElementById("rt-gear-page") ? "gear" : document.getElementById("rt-blog-page") ? "blog" : document.getElementById("rt-article") ? "article" : "other";
+    // On articles, the Amazon buttons live in the article's own HTML (outside .rt-root).
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[rel~="sponsored"], a[href*="link.amazon"], a[href*="amzn.to"], a[href*="amazon.com"]');
+      if (!a || a.closest(".rt-root")) return;
+      var card = a.closest(".rt-product-card, [id]"), nm = card && card.querySelector(".rt-product-name, h2, h3");
+      track("amazon-click", { product: nm ? nm.textContent.trim().slice(0, 80) : (a.textContent || "").trim().slice(0, 80), page: page, article: location.pathname });
+    }, true);
     function txt(el, sel) { var x = el && el.querySelector(sel); return x ? (x.textContent || x.getAttribute("alt") || "").trim().slice(0, 80) : ""; }
     // One listener classifies every click we care about.
     document.addEventListener("click", function (e) {
@@ -780,7 +855,8 @@ var RT_HOME = {
 
   function render() {
     var home = document.getElementById("rt-home"), gp = document.getElementById("rt-gear-page");
-    if ((!home || home.getAttribute("data-rt")) && (!gp || gp.getAttribute("data-rt")) && (!document.getElementById("rt-blog-page") || document.getElementById("rt-blog-page").getAttribute("data-rt"))) return;
+    var done = function (id) { var e = document.getElementById(id); return !e || e.getAttribute("data-rt"); };
+    if (done("rt-home") && done("rt-gear-page") && done("rt-blog-page") && done("rt-article")) return;
     if (!document.getElementById("rt-style")) { var st = document.createElement("style"); st.id = "rt-style"; st.textContent = CSS; document.head.appendChild(st); }
     if (home && !home.getAttribute("data-rt")) {
       home.setAttribute("data-rt", "1"); home.className += " rt-root";
@@ -800,6 +876,8 @@ var RT_HOME = {
       bp.innerHTML = nav(false) + blogPage() + follow();
       chipsBehaviour(bp); observe(bp); progress(bp); smooth(bp);
     }
+    var ap = document.getElementById("rt-article");
+    if (ap && !ap.getAttribute("data-rt")) { ap.setAttribute("data-rt", "1"); articlePage(ap); }
     if (!window.__rtSub) { window.__rtSub = 1; subscribe(); stats(); menuInit(); }
     if (gp && !gp.getAttribute("data-rt")) {
       gp.setAttribute("data-rt", "1"); gp.className += " rt-root";
