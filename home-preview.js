@@ -411,12 +411,14 @@ var RT_HOME = {
     ".rt-tile:hover{border-color:var(--r);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(224,62,45,.55)}",
     ".rt-tile .rt-tk{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:30px;line-height:.95;position:relative;z-index:2}",
     ".rt-tile .rt-ts{font-size:14px;color:var(--m);margin-top:5px;position:relative;z-index:2}",
-    ".rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-tile.rt-w{grid-column:span 2}",
+    ".rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-tile.rt-w{grid-column:span 2}.rt-tile.rt-tall{grid-column:span 2;grid-row:span 3}.rt-tile.rt-full{grid-column:span 4}",
     ".rt-tile.rt-big .rt-tk{font-size:clamp(40px,4.4vw,58px)}.rt-tile.rt-big .rt-ts{font-size:16px}",
     ".rt-tile-img{position:absolute;inset:0;z-index:0;background:#1a1a1a}.rt-tile-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.82);transition:transform .8s cubic-bezier(.2,.8,.2,1)}",
     ".rt-tile:hover .rt-tile-img img{transform:scale(1.06)}",
     ".rt-tile-img:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 32%,rgba(13,13,13,.92))}",
     ".rt-tile.rt-ph .rt-ts{color:#dcdcda}",
+    ".rt-tile.rt-fact-t .rt-tile-img:after{background:linear-gradient(rgba(11,11,11,.74),rgba(11,11,11,.52))}",
+    ".rt-tile.rt-fact-t .rt-fk{font-size:13px;letter-spacing:.2em}",
     ".rt-soon{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--r);border:1px solid rgba(224,62,45,.55);border-radius:20px;padding:3px 11px;z-index:3}",
     ".rt-tile.rt-fact-t{justify-content:space-between}",
     ".rt-fk{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--r);position:relative;z-index:2}",
@@ -432,7 +434,7 @@ var RT_HOME = {
     ".rt-gm .rt-h{position:relative;z-index:2;font-size:clamp(34px,4vw,44px)}",
     ".rt-gm p{position:relative;z-index:2;color:#cfcfca;font-size:15px;margin:8px 0 0;max-width:430px}",
     ".rt-gplay{position:relative;z-index:2;margin-top:16px;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;display:inline-flex;gap:8px;transition:gap .3s}.rt-gm:hover .rt-gplay{gap:14px}",
-    "@media(max-width:900px){.rt-tiles{grid-template-columns:repeat(2,1fr)}.rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-gms{grid-template-columns:1fr}}",
+    "@media(max-width:900px){.rt-tiles{grid-template-columns:repeat(2,1fr)}.rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-tile.rt-tall{grid-column:span 2;grid-row:span 2}.rt-tile.rt-full{grid-column:span 2}.rt-gms{grid-template-columns:1fr}}",
     "@media(max-width:600px){.rt-tiles{grid-auto-rows:132px;gap:12px}.rt-tile{padding:16px 18px}.rt-tile .rt-tk{font-size:24px}.rt-tile.rt-big .rt-tk{font-size:38px}.rt-ft{font-size:16px}.rt-vtile .rt-tk{font-size:28px}}",
     /* video swiper tile */
     ".rt-vtile{padding:0;background:#0b0b0b}",
@@ -604,7 +606,7 @@ var RT_HOME = {
       return '<div class="rt-vslide" data-fb="' + esc(v.url) + '"><div class="rt-vph"><span class="rt-play"></span></div>' +
         (v.title ? '<span class="rt-vcap">' + esc(v.title) + "</span>" : "") + "</div>";
     }).join("");
-    s += '<div class="rt-tile rt-big rt-vtile rt-rv" id="rt-tile-videos" style="--i:1"><span class="rt-vlabel">Videos</span>' +
+    s += '<div class="rt-tile rt-tall rt-vtile rt-rv" id="rt-tile-videos" style="--i:1"><span class="rt-vlabel">Videos</span>' +
       '<div class="rt-vswipe">' + vslides +
       '<a class="rt-vslide rt-vmore" href="' + moreV + '" target="_blank" rel="noopener"><div class="rt-tk">More videos</div><div class="rt-ts">Watch them all on Instagram &rarr;</div></a></div>' +
       '<button class="rt-varr rt-vprev" type="button" aria-label="Previous video">&#8249;</button>' +
@@ -621,7 +623,7 @@ var RT_HOME = {
       (fx && fx.img ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(fx.img) + '" alt=""></span>' : "") +
       '<div class="rt-fk">Car fact</div>' + (fx ? '<div class="rt-ft">' + esc(fx.text) + "</div>" : "") +
       '<div class="rt-fm">Changes every few days</div></div>';
-    s += '<div class="rt-tile rt-w rt-rv" style="--i:5"><span class="rt-soon">Soon</span>' +
+    s += '<div class="rt-tile rt-full rt-rv" style="--i:5"><span class="rt-soon">Soon</span>' +
       '<div class="rt-tk">Dream Garage</div><div class="rt-ts">Build your fantasy garage on a budget</div></div>';
     return '<section class="rt-sec" id="rt-tiles"><div class="rt-wrap">' + head("Explore", "Pick your <span>lane</span>") +
       '<div class="rt-tiles">' + s + "</div></div></section>";
@@ -696,7 +698,7 @@ var RT_HOME = {
 
   function articles() {
     var c = "";
-    C.articles.slice(0, 6).forEach(function (a, i) { c += acard(a, i, false); });
+    C.articles.slice(0, 3).forEach(function (a, i) { c += acard(a, i, false); });
     return '<section class="rt-sec" id="rt-blog"><div class="rt-wrap">' + head("From the blog", "Articles", "All articles (" + C.articles.length + ")", C.blogUrl) + '<div class="rt-arts">' + c + "</div></div></section>";
   }
 
