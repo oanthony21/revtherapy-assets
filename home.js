@@ -205,7 +205,8 @@ var RT_HOME = {
   tileImg: {
     vault: "https://oanthony21.github.io/revtherapy-assets/img/tiles/vault.jpg",
     wallpapers: "https://oanthony21.github.io/revtherapy-assets/img/tiles/wallpapers.jpg",
-    quiz: "https://oanthony21.github.io/revtherapy-assets/img/tiles/quiz.jpg"
+    quiz: "https://oanthony21.github.io/revtherapy-assets/img/tiles/quiz.jpg",
+    lab: "https://oanthony21.github.io/revtherapy-assets/img/tiles/lab.jpg"
   },
 
   // ---------- GAMES (games.revtherapy.co) ----------
@@ -630,7 +631,7 @@ var RT_HOME = {
       bg(TI.quiz) +
       '<div class="rt-tk">What car are you?</div><div class="rt-ts">1-min quiz</div></a>';
     s += C.labUrl
-      ? '<a class="rt-tile rt-rv" style="--i:3" href="' + esc(C.labUrl) + '" data-umami-event="lab-open">' +
+      ? '<a class="rt-tile rt-ph rt-rv" style="--i:3" href="' + esc(C.labUrl) + '" data-umami-event="lab-open">' + bg(TI.lab) +
         '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></a>'
       : '<div class="rt-tile rt-rv" style="--i:3"><span class="rt-soon">Soon</span>' +
         '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></div>';
