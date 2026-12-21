@@ -198,6 +198,9 @@ var RT_HOME = {
   // Quiz page (homepage tile + facts CTA point here).
   quizUrl: "https://www.revtherapy.co/quiz",
 
+  // Garage Lab (explainers): homepage tile. Leave "" to show the tile as "Soon".
+  labUrl: "https://lab.revtherapy.co/",
+
   // Fixed artwork for the Car Vault / Wallpapers / Quiz tiles (text stripped; the tile writes its own title).
   tileImg: {
     vault: "https://oanthony21.github.io/revtherapy-assets/img/tiles/vault.jpg",
@@ -626,8 +629,11 @@ var RT_HOME = {
     s += '<a class="rt-tile rt-ph rt-rv" style="--i:2" href="' + quiz + '" data-umami-event="quiz-open">' +
       bg(TI.quiz) +
       '<div class="rt-tk">What car are you?</div><div class="rt-ts">1-min quiz</div></a>';
-    s += '<div class="rt-tile rt-rv" style="--i:3"><span class="rt-soon">Soon</span>' +
-      '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></div>';
+    s += C.labUrl
+      ? '<a class="rt-tile rt-rv" style="--i:3" href="' + esc(C.labUrl) + '" data-umami-event="lab-open">' +
+        '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></a>'
+      : '<div class="rt-tile rt-rv" style="--i:3"><span class="rt-soon">Soon</span>' +
+        '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></div>';
     s += '<div class="rt-tile rt-w rt-ph rt-fact-t rt-rv" style="--i:4">' +
       (fx && fx.img ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(fx.img) + '" alt=""></span>' : "") +
       '<div class="rt-fk">Car fact</div>' + (fx ? '<div class="rt-ft">' + esc(fx.text) + "</div>" : "") +
