@@ -195,6 +195,26 @@ var RT_HOME = {
   vaultCars: ["lamborghini-revuelto", "nissan-gt-r-r35", "porsche-911-gt3-rs"],
   homeUrl: "https://www.revtherapy.co/",
 
+  // Quiz page (homepage tile + facts CTA point here).
+  quizUrl: "https://www.revtherapy.co/quiz",
+
+  // Fixed artwork for the Car Vault / Wallpapers / Quiz tiles (text stripped; the tile writes its own title).
+  tileImg: {
+    vault: "https://oanthony21.github.io/revtherapy-assets/img/tiles/vault.jpg",
+    wallpapers: "https://oanthony21.github.io/revtherapy-assets/img/tiles/wallpapers.jpg",
+    quiz: "https://oanthony21.github.io/revtherapy-assets/img/tiles/quiz.jpg"
+  },
+
+  // ---------- GAMES (games.revtherapy.co) ----------
+  // The homepage "Games" section. Add a game: title, one-line tag, its page URL and cover image.
+  gamesUrl: "https://games.revtherapy.co/",   // "All games" button
+  games: [
+    { title: "Strada: Passo Sera", tag: "24 km of wet Alpine road, from a mountain lake down to the Italian coast.",
+      url: "https://games.revtherapy.co/strada-passo-sera/", img: "https://games.revtherapy.co/img/strada-passo-sera/cover.webp" },
+    { title: "Sete Colinas", tag: "Free-roam a full-size Lisbon, from the red bridge to the tram lines of the old town.",
+      url: "https://games.revtherapy.co/sete-colinas/", img: "https://games.revtherapy.co/img/sete-colinas/cover.webp" }
+  ],
+
   // ---------- GEAR STRIP ----------
   // Exact names from products.js. Hidden if products.js doesn't load.
   gearUrl: "https://www.revtherapy.co/gear",   // "All gear" button (the page with <div id="rt-gear-page">)
@@ -392,6 +412,50 @@ var RT_HOME = {
     ".rt-socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}",
     ".rt-foot{border-top:1px solid var(--l);padding:28px 0;color:rgba(255,255,255,.45);font-size:13px}",
     ".rt-foot .rt-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.rt-foot a:hover{color:var(--r)}",
+    /* tiles (bento launcher) */
+    ".rt-tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px;grid-auto-flow:dense}",
+    ".rt-tile{position:relative;border:1px solid var(--l);background:#151515;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:var(--w);transition:border-color .3s,transform .3s,box-shadow .3s}",
+    ".rt-tile:hover{border-color:var(--r);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(224,62,45,.55)}",
+    ".rt-tile .rt-tk{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:30px;line-height:.95;position:relative;z-index:2}",
+    ".rt-tile .rt-ts{font-size:14px;color:var(--m);margin-top:5px;position:relative;z-index:2}",
+    ".rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-tile.rt-w{grid-column:span 2}.rt-tile.rt-tall{grid-column:span 2;grid-row:span 3}.rt-tile.rt-full{grid-column:span 4}",
+    ".rt-tile.rt-big .rt-tk{font-size:clamp(40px,4.4vw,58px)}.rt-tile.rt-big .rt-ts{font-size:16px}",
+    ".rt-tile-img{position:absolute;inset:0;z-index:0;background:#1a1a1a}.rt-tile-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.82);transition:transform .8s cubic-bezier(.2,.8,.2,1)}",
+    ".rt-tile:hover .rt-tile-img img{transform:scale(1.06)}",
+    ".rt-tile-img:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 32%,rgba(13,13,13,.92))}",
+    ".rt-tile.rt-ph .rt-ts{color:#dcdcda}",
+    ".rt-tile.rt-fact-t .rt-tile-img:after{background:linear-gradient(rgba(11,11,11,.74),rgba(11,11,11,.52))}",
+    ".rt-tile.rt-fact-t .rt-fk{font-size:13px;letter-spacing:.2em}",
+    ".rt-soon{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--r);border:1px solid rgba(224,62,45,.55);border-radius:20px;padding:3px 11px;z-index:3}",
+    ".rt-tile.rt-fact-t{justify-content:space-between}",
+    ".rt-fk{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--r);position:relative;z-index:2}",
+    ".rt-ft{font-weight:500;font-size:18px;line-height:1.32;color:#fff;position:relative;z-index:2;margin:6px 0}",
+    ".rt-fm{font-size:12px;color:var(--m);position:relative;z-index:2}",
+    /* games */
+    ".rt-gms{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}",
+    ".rt-gm{position:relative;border:1px solid var(--l);border-radius:14px;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:var(--w);background:#151515;transition:border-color .3s,transform .3s,box-shadow .3s}",
+    ".rt-gm:hover{border-color:var(--r);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(224,62,45,.55)}",
+    ".rt-gm-img{position:absolute;inset:0;z-index:0;background:#1a1a1a}.rt-gm-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.72);transition:transform .8s cubic-bezier(.2,.8,.2,1)}.rt-gm:hover .rt-gm-img img{transform:scale(1.05)}",
+    ".rt-gm-img:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(13,13,13,.92))}",
+    ".rt-gk{position:relative;z-index:2;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--r);margin-bottom:10px}",
+    ".rt-gm .rt-h{position:relative;z-index:2;font-size:clamp(34px,4vw,44px)}",
+    ".rt-gm p{position:relative;z-index:2;color:#cfcfca;font-size:15px;margin:8px 0 0;max-width:430px}",
+    ".rt-gplay{position:relative;z-index:2;margin-top:16px;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;display:inline-flex;gap:8px;transition:gap .3s}.rt-gm:hover .rt-gplay{gap:14px}",
+    "@media(max-width:900px){.rt-tiles{grid-template-columns:repeat(2,1fr)}.rt-tile.rt-big{grid-column:span 2;grid-row:span 2}.rt-tile.rt-tall{grid-column:span 2;grid-row:span 2}.rt-tile.rt-full{grid-column:span 2}.rt-gms{grid-template-columns:1fr}}",
+    "@media(max-width:600px){.rt-tiles{grid-auto-rows:132px;gap:12px}.rt-tile{padding:16px 18px}.rt-tile .rt-tk{font-size:24px}.rt-tile.rt-big .rt-tk{font-size:38px}.rt-ft{font-size:16px}.rt-vtile .rt-tk{font-size:28px}}",
+    /* video swiper tile */
+    ".rt-vtile{padding:0;background:#0b0b0b}",
+    ".rt-vswipe{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rt-vswipe::-webkit-scrollbar{display:none}",
+    ".rt-vslide{position:relative;flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:#0b0b0b;overflow:hidden}",
+    ".rt-vslide iframe{width:100%;height:100%;border:0;background:#000;z-index:2}",
+    ".rt-vph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(-24deg,transparent 0 22px,rgba(255,255,255,.03) 22px 23px)}",
+    ".rt-vcap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Bebas Neue';font-size:22px;pointer-events:none;z-index:1}",
+    ".rt-vmore{flex-direction:column;gap:8px;text-decoration:none;color:var(--w);background:#151515}.rt-vmore .rt-tk{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px}.rt-vmore .rt-ts{color:var(--r);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}",
+    ".rt-varr{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(11,11,11,.72);color:#fff;font-size:24px;line-height:38px;text-align:center;padding:0;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}.rt-varr:hover{opacity:1;background:var(--r)}",
+    ".rt-vprev{left:10px}.rt-vnext{right:10px}",
+    ".rt-vlabel{position:absolute;top:12px;left:14px;z-index:5;font-family:'Bebas Neue';font-size:20px;color:#fff;background:rgba(11,11,11,.6);padding:3px 11px;border-radius:6px;pointer-events:none}",
+    ".rt-vdots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:7px;justify-content:center;z-index:5;pointer-events:auto}",
+    ".rt-vdot{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}.rt-vdot.rt-on{background:var(--r)}",
     /* reveal */
     ".rt-rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}",
     ".rt-rv.rt-in{opacity:1;transform:none}",
@@ -425,7 +489,7 @@ var RT_HOME = {
       (src ? '<div class="rt-hero-vid rt-rv" style="--i:2"><div class="rt-phone rt-pv"><iframe src="' + esc(src) + '" title="Sound Battle #' + esc(b.number) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>' : "") +
       '<div class="rt-hero-side"><div class="rt-battle">' + car("a", b.a) + '<div class="rt-vs rt-rv" style="--i:3"><span>VS</span></div>' + car("b", b.b) + "</div>" +
       '<div class="rt-hero-note" aria-live="polite"></div>' +
-      '<div class="rt-hero-cta rt-rv" style="--i:5"><a class="rt-btn rt-ghost" href="#rt-videos">More videos</a><a class="rt-btn rt-ghost" href="' + esc(C.wallsUrl || "#rt-walls") + '">Free wallpapers</a></div></div>' +
+      '<div class="rt-hero-cta rt-rv" style="--i:5"><a class="rt-btn rt-ghost" href="#rt-tiles">Explore the garage</a><a class="rt-btn rt-ghost" href="' + esc(C.wallsUrl || "#rt-tiles") + '">Free wallpapers</a></div></div>' +
       "</div></div></section>";
   }
 
@@ -527,6 +591,102 @@ var RT_HOME = {
       "</div></section>";
   }
 
+  // One car fact for the tile, rotating every couple of days.
+  function factOfNow() {
+    var all = C.facts; if (!all || !all.length) return null;
+    var start = new Date((C.factsStart || "2026-12-14") + "T00:00:00").getTime();
+    var i = Math.max(0, Math.floor((Date.now() - start) / (2 * 864e5))) % all.length;
+    return all[i];
+  }
+
+  // Bento launcher. Replaces the old Videos / Vault / Wallpapers / Facts sections.
+  function tiles() {
+    var wp = (C.wallpapers && C.wallpapers[0]) || {}, fx = factOfNow(), TI = C.tileImg || {};
+    var vault = esc(C.vaultUrl || "#"), walls = esc(C.wallsUrl || "#"), quiz = esc(C.quizUrl || "/quiz");
+    var wTarget = C.wallsUrl ? ' target="_blank" rel="noopener"' : "";
+    function bg(u) { return u ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(u) + '" alt=""></span>' : ""; }
+    var s = "";
+    s += '<a class="rt-tile rt-big rt-ph rt-rv" id="rt-tile-vault" style="--i:0" href="' + vault + '">' + bg(TI.vault) +
+      '<div class="rt-tk">The Car Vault</div><div class="rt-ts">Specs, stories &amp; head-to-head battles</div></a>';
+    var vids = (C.videos || []).slice(0, 3);
+    var moreV = esc(C.videosLink || C.socials.instagram || C.socials.tiktok || "#");
+    var vslides = vids.map(function (v) {
+      return '<div class="rt-vslide" data-fb="' + esc(v.url) + '"><div class="rt-vph"><span class="rt-play"></span></div>' +
+        (v.title ? '<span class="rt-vcap">' + esc(v.title) + "</span>" : "") + "</div>";
+    }).join("");
+    s += '<div class="rt-tile rt-tall rt-vtile rt-rv" id="rt-tile-videos" style="--i:1"><span class="rt-vlabel">Videos</span>' +
+      '<div class="rt-vswipe">' + vslides +
+      '<a class="rt-vslide rt-vmore" href="' + moreV + '" target="_blank" rel="noopener"><div class="rt-tk">More videos</div><div class="rt-ts">Watch them all on Instagram &rarr;</div></a></div>' +
+      '<button class="rt-varr rt-vprev" type="button" aria-label="Previous video">&#8249;</button>' +
+      '<button class="rt-varr rt-vnext" type="button" aria-label="Next video">&#8250;</button>' +
+      '<div class="rt-vdots"></div></div>';
+    s += '<a class="rt-tile rt-w rt-ph rt-rv" style="--i:2" href="' + walls + '"' + wTarget + '>' +
+      bg(TI.wallpapers || wp.img) +
+      '<div class="rt-tk">Wallpapers</div><div class="rt-ts">Free 4K phone downloads</div></a>';
+    s += '<a class="rt-tile rt-ph rt-rv" style="--i:2" href="' + quiz + '" data-umami-event="quiz-open">' +
+      bg(TI.quiz) +
+      '<div class="rt-tk">What car are you?</div><div class="rt-ts">1-min quiz</div></a>';
+    s += '<div class="rt-tile rt-rv" style="--i:3"><span class="rt-soon">Soon</span>' +
+      '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></div>';
+    s += '<div class="rt-tile rt-w rt-ph rt-fact-t rt-rv" style="--i:4">' +
+      (fx && fx.img ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(fx.img) + '" alt=""></span>' : "") +
+      '<div class="rt-fk">Car fact</div>' + (fx ? '<div class="rt-ft">' + esc(fx.text) + "</div>" : "") +
+      '<div class="rt-fm">Changes every few days</div></div>';
+    s += '<div class="rt-tile rt-full rt-rv" style="--i:5"><span class="rt-soon">Soon</span>' +
+      '<div class="rt-tk">Dream Garage</div><div class="rt-ts">Build your fantasy garage on a budget</div></div>';
+    return '<section class="rt-sec" id="rt-tiles"><div class="rt-wrap">' + head("Explore", "Pick your <span>lane</span>") +
+      '<div class="rt-tiles">' + s + "</div></div></section>";
+  }
+
+  // Fills the Car Vault tile's photo from the live Vault (newest featured car).
+  function tilesLoad(root) {
+    var holder = root.querySelector("#rt-tile-vault .rt-tile-img"); if (!holder || !C.vaultUrl) return;
+    var u = C.vaultUrl.replace(/\/?$/, "/");
+    fetch(u + "cars.json").then(function (r) { return r.json(); }).then(function (D) {
+      var all = D.cars || [], by = {}; all.forEach(function (c) { by[c.id] = c; });
+      var pick = (C.vaultCars || []).map(function (id) { return by[id]; }).filter(Boolean)[0] || all[0];
+      if (pick && pick.img) { var im = new Image(); im.alt = ""; im.loading = "lazy"; im.src = pick.img; holder.appendChild(im); }
+    }).catch(function () {});
+  }
+
+  // Swipeable TikTok videos inside the Videos tile (3 videos + a "more" panel).
+  function vswipe(root) {
+    var strip = root.querySelector(".rt-vswipe"); if (!strip) return;
+    var slides = strip.querySelectorAll(".rt-vslide"), dots = root.querySelector(".rt-vdots"), tile = root.querySelector("#rt-tile-videos");
+    function load(sl) {
+      if (!sl || sl.querySelector("iframe") || !sl.getAttribute("data-fb")) return;
+      var src = embedSrc(sl.getAttribute("data-fb")); if (!src) return;
+      var f = document.createElement("iframe"); f.src = src; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Rev.Therapy video";
+      var ph = sl.querySelector(".rt-vph"); if (ph) ph.parentNode.removeChild(ph);
+      sl.appendChild(f); sl.appendChild(retryBtn(f));
+    }
+    function at() { var c = strip.scrollLeft + strip.clientWidth / 2, idx = 0; Array.prototype.forEach.call(slides, function (s, i) { if (s.offsetLeft <= c) idx = i; }); return idx; }
+    function to(i) { i = Math.max(0, Math.min(slides.length - 1, i)); var s = slides[i]; strip.scrollTo({ left: s.offsetLeft - (strip.clientWidth - s.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" }); }
+    function sync() { var i = at(); if (dots) Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle("rt-on", j === i); }); load(slides[i]); load(slides[i + 1]); }
+    if (dots) Array.prototype.forEach.call(slides, function (s, i) { var d = document.createElement("button"); d.type = "button"; d.className = "rt-vdot" + (i === 0 ? " rt-on" : ""); d.setAttribute("aria-label", "Video " + (i + 1)); d.addEventListener("click", function () { to(i); }); dots.appendChild(d); });
+    var pv = root.querySelector(".rt-vprev"), nx = root.querySelector(".rt-vnext");
+    if (pv) pv.addEventListener("click", function () { to(at() - 1); });
+    if (nx) nx.addEventListener("click", function () { to(at() + 1); });
+    strip.addEventListener("scroll", function () { clearTimeout(strip._t); strip._t = setTimeout(sync, 120); }, { passive: true });
+    if ("IntersectionObserver" in window && tile) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(slides[0]); io.disconnect(); } }); }, { threshold: 0.2 });
+      io.observe(tile);
+    } else { load(slides[0]); }
+  }
+
+  function games() {
+    var G = C.games; if (!G || !G.length) return "";
+    var cards = G.map(function (g, i) {
+      return '<a class="rt-gm rt-rv" style="--i:' + (i % 2) + '" href="' + esc(g.url) + '" target="_blank" rel="noopener" data-umami-event="game-play">' +
+        (g.img ? '<span class="rt-gm-img"><img loading="lazy" src="' + esc(g.img) + '" alt="' + esc(g.title) + '"></span>' : "") +
+        '<div class="rt-gk">Free &middot; plays in your browser</div><h3 class="rt-h">' + esc(g.title) + "</h3>" +
+        (g.tag ? "<p>" + esc(g.tag) + "</p>" : "") + '<span class="rt-gplay">Play now &rarr;</span></a>';
+    }).join("");
+    return '<section class="rt-sec" id="rt-games"><div class="rt-wrap">' +
+      head("Play", "Driving <span>games</span>", C.gamesUrl ? "All games" : "", C.gamesUrl || "#") +
+      '<div class="rt-gms">' + cards + "</div></div></section>";
+  }
+
   function acard(a, i, big) {
     return '<a class="rt-art rt-rv' + (big ? " rt-art-big" : "") + '" style="--i:' + (i % 3) + '" href="' + esc(a.url) + '"' + (a.tag ? ' data-g="' + esc(a.tag) + '"' : "") + '><div class="rt-art-img' + (a.img ? "" : " rt-noimg") + '">' +
       (a.img ? '<img loading="lazy" src="' + esc(a.img) + '" alt="">' : "") + (a.tag ? '<span class="rt-art-tag">' + esc(a.tag) + "</span>" : "") +
@@ -547,7 +707,7 @@ var RT_HOME = {
 
   function articles() {
     var c = "";
-    C.articles.slice(0, 6).forEach(function (a, i) { c += acard(a, i, false); });
+    C.articles.slice(0, 3).forEach(function (a, i) { c += acard(a, i, false); });
     return '<section class="rt-sec" id="rt-blog"><div class="rt-wrap">' + head("From the blog", "Articles", "All articles (" + C.articles.length + ")", C.blogUrl) + '<div class="rt-arts">' + c + "</div></div></section>";
   }
 
@@ -673,7 +833,7 @@ var RT_HOME = {
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
-      '<div class="rt-menu"><a href="' + h + '#rt-videos">Videos</a>' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + esc(C.wallsUrl || (h + "#rt-walls")) + '">Wallpapers</a><a href="' + h + '#rt-facts">Facts</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
+      '<div class="rt-menu">' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + h + '#rt-games">Games</a><a href="' + esc(C.wallsUrl || (h + "#rt-tiles")) + '"' + (C.wallsUrl ? ' target="_blank" rel="noopener"' : '') + '>Wallpapers</a><a href="' + esc(C.videosLink || C.socials.tiktok || (h + "#rt-tiles")) + '" target="_blank" rel="noopener">Videos</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
       (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") +
       (C.subscribeUrl ? '<button class="rt-sub rt-menu-sub" type="button">Subscribe by email</button>' : "") + "</div>" +
       (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe</button>' :
@@ -860,8 +1020,8 @@ var RT_HOME = {
     if (!document.getElementById("rt-style")) { var st = document.createElement("style"); st.id = "rt-style"; st.textContent = CSS; document.head.appendChild(st); }
     if (home && !home.getAttribute("data-rt")) {
       home.setAttribute("data-rt", "1"); home.className += " rt-root";
-      home.innerHTML = nav(true) + hero() + ticker() + videos() + vault() + walls() + facts() + articles() + gear() + follow();
-      vaultLoad(home);
+      home.innerHTML = nav(true) + hero() + ticker() + tiles() + games() + articles() + gear() + follow();
+      vswipe(home);
       vote(home); observe(home); progress(home); smooth(home);
       var sa = home.querySelector(".rt-showall");
       if (sa) sa.addEventListener("click", function () {

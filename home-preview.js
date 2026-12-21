@@ -198,6 +198,13 @@ var RT_HOME = {
   // Quiz page (homepage tile + facts CTA point here).
   quizUrl: "https://www.revtherapy.co/quiz",
 
+  // Fixed artwork for the Car Vault / Wallpapers / Quiz tiles (text stripped; the tile writes its own title).
+  tileImg: {
+    vault: "https://oanthony21.github.io/revtherapy-assets/img/tiles/vault.jpg",
+    wallpapers: "https://oanthony21.github.io/revtherapy-assets/img/tiles/wallpapers.jpg",
+    quiz: "https://oanthony21.github.io/revtherapy-assets/img/tiles/quiz.jpg"
+  },
+
   // ---------- GAMES (games.revtherapy.co) ----------
   // The homepage "Games" section. Add a game: title, one-line tag, its page URL and cover image.
   gamesUrl: "https://games.revtherapy.co/",   // "All games" button
@@ -594,11 +601,12 @@ var RT_HOME = {
 
   // Bento launcher. Replaces the old Videos / Vault / Wallpapers / Facts sections.
   function tiles() {
-    var wp = (C.wallpapers && C.wallpapers[0]) || {}, fx = factOfNow();
+    var wp = (C.wallpapers && C.wallpapers[0]) || {}, fx = factOfNow(), TI = C.tileImg || {};
     var vault = esc(C.vaultUrl || "#"), walls = esc(C.wallsUrl || "#"), quiz = esc(C.quizUrl || "/quiz");
     var wTarget = C.wallsUrl ? ' target="_blank" rel="noopener"' : "";
+    function bg(u) { return u ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(u) + '" alt=""></span>' : ""; }
     var s = "";
-    s += '<a class="rt-tile rt-big rt-ph rt-rv" id="rt-tile-vault" style="--i:0" href="' + vault + '"><span class="rt-tile-img"></span>' +
+    s += '<a class="rt-tile rt-big rt-ph rt-rv" id="rt-tile-vault" style="--i:0" href="' + vault + '">' + bg(TI.vault) +
       '<div class="rt-tk">The Car Vault</div><div class="rt-ts">Specs, stories &amp; head-to-head battles</div></a>';
     var vids = (C.videos || []).slice(0, 3);
     var moreV = esc(C.videosLink || C.socials.instagram || C.socials.tiktok || "#");
@@ -613,9 +621,10 @@ var RT_HOME = {
       '<button class="rt-varr rt-vnext" type="button" aria-label="Next video">&#8250;</button>' +
       '<div class="rt-vdots"></div></div>';
     s += '<a class="rt-tile rt-w rt-ph rt-rv" style="--i:2" href="' + walls + '"' + wTarget + '>' +
-      (wp.img ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(wp.img) + '" alt=""></span>' : "") +
+      bg(TI.wallpapers || wp.img) +
       '<div class="rt-tk">Wallpapers</div><div class="rt-ts">Free 4K phone downloads</div></a>';
-    s += '<a class="rt-tile rt-rv" style="--i:2" href="' + quiz + '" data-umami-event="quiz-open">' +
+    s += '<a class="rt-tile rt-ph rt-rv" style="--i:2" href="' + quiz + '" data-umami-event="quiz-open">' +
+      bg(TI.quiz) +
       '<div class="rt-tk">What car are you?</div><div class="rt-ts">1-min quiz</div></a>';
     s += '<div class="rt-tile rt-rv" style="--i:3"><span class="rt-soon">Soon</span>' +
       '<div class="rt-tk">Garage Lab</div><div class="rt-ts">How your machine works</div></div>';
@@ -1012,7 +1021,7 @@ var RT_HOME = {
     if (home && !home.getAttribute("data-rt")) {
       home.setAttribute("data-rt", "1"); home.className += " rt-root";
       home.innerHTML = nav(true) + hero() + ticker() + tiles() + games() + articles() + gear() + follow();
-      tilesLoad(home); vswipe(home);
+      vswipe(home);
       vote(home); observe(home); progress(home); smooth(home);
       var sa = home.querySelector(".rt-showall");
       if (sa) sa.addEventListener("click", function () {
