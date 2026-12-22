@@ -142,6 +142,9 @@ var RT_HOME = {
       img: "https://m.media-amazon.com/images/I/81VICVdMlSL._SL1500_.jpg",
       ex: "Rocket TT is a gel lubricant that stays where you spray it. Frees seized bolts, kills squeaks, keeps rust off." },
     { title: "The $40 Tool That Reads Your Check Engine Light", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/ancel-obd2-scanner",
+      go: [{ k: "Garage Lab", t: "Loss of power or smoke? Common turbo symptoms", u: "https://lab.revtherapy.co/how-does-a-turbocharger-work/#symptoms" },
+           { k: "Garage Lab", t: "How a turbocharger works, animated", u: "https://lab.revtherapy.co/how-does-a-turbocharger-work/" },
+           { k: "Car Vault", t: "Full specs and history, car by car", u: "https://cars.revtherapy.co/" }],
       img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/6ae8a76acbbcf9.97046811_images_1.43_1.png",
       ex: "The $40 ANCEL AD410 reads your check engine light, clears codes and shows live data. No app, no garage fee." },
     { title: "The Cleanest Way to Mount Your Phone in Any Car", tag: "Tech", url: "https://www.revtherapy.co/blog/lisen-car-mount",
@@ -175,6 +178,9 @@ var RT_HOME = {
       img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69fc92e4f0cfc9.05789383_pexels-gustavo-fring-6870296_1.43_1.png",
       ex: "Most small scratches can be fixed at home in under an hour. The exact steps, and the one product that works." },
     { title: "Top 10 Budget Cars For New Drivers in 2026", tag: "Buying guide", url: "https://www.revtherapy.co/blog/budget-cars-2026",
+      go: [{ k: "Car Vault", t: "Toyota Corolla: today's model, full specs", u: "https://cars.revtherapy.co/toyota/corolla/" },
+           { k: "Car Vault", t: "Honda Civic: today's model, full specs", u: "https://cars.revtherapy.co/honda/civic/" },
+           { k: "Car Vault", t: "Compare any two cars side by side", u: "https://cars.revtherapy.co/compare/" }],
       img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69f9e85df31cd4.58580219_pexels-freestockpro-9822745_1.43_1.png",
       ex: "The 10 best first cars under $15,000: reliability, insurance costs, fuel economy and what to watch for." },
     { title: "Best Budget Detailing Kit Under €50", tag: "Detailing", url: "https://www.revtherapy.co/blog/best-budget-detailing-kit",
@@ -186,6 +192,13 @@ var RT_HOME = {
     { title: "Best Car Accessories on Amazon 2026", tag: "Buying guide", url: "https://www.revtherapy.co/blog/best-car-accessories-amazon-2026",
       img: "https://d1yei2z3i6k35z.cloudfront.net/2567790/69f35ba6a30438.81840719_waldemar-brandt-c-xuKGftep4-unsplash_1.43_1.png",
       ex: "" }
+  ],
+  // End of every article: 3 links into the rest of the site. An article can have its own with
+  // go: [{ k: "label", t: "text", u: "link" }] in the list above, when a page really matches the topic.
+  goDefault: [
+    { k: "Car Vault",  t: "Specs, history and head-to-heads",  u: "https://cars.revtherapy.co/" },
+    { k: "Garage Lab", t: "How car parts really work, animated", u: "https://lab.revtherapy.co/" },
+    { k: "Wallpapers", t: "Free 4K car wallpapers",             u: "https://walls.revtherapy.co/" }
   ],
   blogUrl: "https://www.revtherapy.co/blog-index",
   vaultUrl: "https://cars.revtherapy.co/",   // Car Vault: menu link + homepage section (leave "" to hide both)
@@ -264,6 +277,7 @@ var RT_HOME = {
     ".rt-logo{font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:.04em}.rt-logo b{color:var(--r);font-weight:400}",
     ".rt-menu{display:flex;gap:28px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}",
     ".rt-menu a{position:relative;padding:6px 0}.rt-menu a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:right;transition:transform .3s}",
+    ".rt-menu a{white-space:nowrap}@media(min-width:901px) and (max-width:1060px){.rt-menu{gap:16px;font-size:12px;letter-spacing:.08em}}",
     ".rt-menu a:hover:after{transform:scaleX(1);transform-origin:left}",
     ".rt-nav .rt-btn{padding:10px 18px;font-size:12px}",
     ".rt-burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:46px;height:46px;padding:0;border:0;background:transparent;cursor:pointer}",
@@ -795,6 +809,10 @@ var RT_HOME = {
     ".rt-arel .rt-arts{margin-top:4px}",
     ".rt-asub{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:#121212;border:1px solid var(--l);border-left:4px solid var(--r);padding:34px 36px}",
     ".rt-asub .rt-h{font-size:clamp(38px,5vw,60px)}.rt-asub .rt-h span{color:var(--r)}.rt-asub p{color:var(--m);margin:10px 0 0;max-width:520px}",
+    ".rt-go{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}",
+    ".rt-go a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;align-content:center;padding:20px 22px;background:#121212;border:1px solid var(--l);border-left:4px solid var(--r);color:#fff;text-decoration:none;transition:border-color .2s}.rt-go a:hover{border-color:var(--r)}",
+    ".rt-go small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--r)}.rt-go b{grid-column:1;font-size:18px;line-height:1.3}.rt-go i{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--r)}",
+    "@media(max-width:900px){.rt-go{grid-template-columns:1fr}}",
     ".rt-asub-btns{display:flex;gap:12px;flex-wrap:wrap}",
     "@media(max-width:600px){.rt-asub{padding:26px 22px}.rt-asub-btns,.rt-asub-btns .rt-btn{width:100%;justify-content:center}}"
   ].join("");
@@ -811,9 +829,18 @@ var RT_HOME = {
     return same.concat(rest).slice(0, 3);
   }
 
+  // "Explore the garage": links from an article to the Vault, Lab and Wallpapers.
+  function goLinks() {
+    var here = slugOf(location.pathname), L = C.goDefault || [];
+    C.articles.forEach(function (a) { if (slugOf(a.url) === here && a.go) L = a.go; });
+    if (!L.length) return "";
+    return '<section class="rt-sec"><div class="rt-wrap">' + head("Explore the garage", "Go <span>deeper</span>") + '<div class="rt-go">' + L.map(function (g) {
+      return '<a href="' + esc(g.u) + '" data-umami-event="article-explore"><small>' + esc(g.k) + "</small><b>" + esc(g.t) + "</b><i>&rarr;</i></a>"; }).join("") + "</div></div></section>";
+  }
+
   function articleEnd(tag) {
     var R = related(tag), cards = R.map(function (a, i) { return acard(a, i, false); }).join("");
-    return (cards ? '<section class="rt-sec rt-arel"><div class="rt-wrap">' + head("Keep reading", "More from the <span>garage</span>", "All articles", C.blogUrl) + '<div class="rt-arts">' + cards + "</div></div></section>" : "") +
+    return (cards ? '<section class="rt-sec rt-arel"><div class="rt-wrap">' + head("Keep reading", "More from the <span>garage</span>", "All articles", C.blogUrl) + '<div class="rt-arts">' + cards + "</div></div></section>" : "") + goLinks() +
       '<section class="rt-sec"><div class="rt-wrap"><div class="rt-asub rt-rv"><div><div class="rt-kicker">Join the garage</div><h2 class="rt-h">Get the <span>next one</span> first</h2>' +
       "<p>New articles, car facts worth knowing and the gear we actually rate. No spam, unsubscribe any time.</p></div>" +
       '<div class="rt-asub-btns">' + (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe by email</button>' : "") +
@@ -840,7 +867,7 @@ var RT_HOME = {
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
     return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
-      '<div class="rt-menu">' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '<a href="' + h + '#rt-games">Games</a><a href="' + esc(C.wallsUrl || (h + "#rt-tiles")) + '"' + (C.wallsUrl ? ' target="_blank" rel="noopener"' : '') + '>Wallpapers</a><a href="' + esc(C.videosLink || C.socials.tiktok || (h + "#rt-tiles")) + '" target="_blank" rel="noopener">Videos</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
+      '<div class="rt-menu">' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '' + (C.labUrl ? '<a href="' + esc(C.labUrl) + '">Garage Lab</a>' : '') + '<a href="' + (home ? '#rt-games' : esc(C.gamesUrl || (h + '#rt-games'))) + '">Games</a><a href="' + esc(C.wallsUrl || (h + "#rt-tiles")) + '"' + (C.wallsUrl ? ' target="_blank" rel="noopener"' : '') + '>Wallpapers</a><a href="' + esc(C.videosLink || C.socials.tiktok || (h + "#rt-tiles")) + '" target="_blank" rel="noopener">Videos</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
       (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") +
       (C.subscribeUrl ? '<button class="rt-sub rt-menu-sub" type="button">Subscribe by email</button>' : "") + "</div>" +
       (C.subscribeUrl ? '<button class="rt-btn rt-sub" type="button">Subscribe</button>' :
