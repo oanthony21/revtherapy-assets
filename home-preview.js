@@ -214,12 +214,16 @@ var RT_HOME = {
   // Garage Lab (explainers): homepage tile. Leave "" to show the tile as "Soon".
   labUrl: "https://lab.revtherapy.co/",
 
+  // My Garage / Dream Garage (on the Vault): homepage tile. Leave "" to show the tile as "Soon".
+  garageUrl: "https://cars.revtherapy.co/garage/",
+
   // Fixed artwork for the Car Vault / Wallpapers / Quiz tiles (text stripped; the tile writes its own title).
   tileImg: {
     vault: "https://oanthony21.github.io/revtherapy-assets/img/tiles/vault.jpg",
     wallpapers: "https://oanthony21.github.io/revtherapy-assets/img/tiles/wallpapers.jpg",
     quiz: "https://oanthony21.github.io/revtherapy-assets/img/tiles/quiz.jpg",
-    lab: "https://oanthony21.github.io/revtherapy-assets/img/tiles/lab.jpg"
+    lab: "https://oanthony21.github.io/revtherapy-assets/img/tiles/lab.jpg",
+    garage: "https://oanthony21.github.io/revtherapy-assets/img/tiles/garage.jpg"
   },
 
   // ---------- GAMES (games.revtherapy.co) ----------
@@ -653,8 +657,11 @@ var RT_HOME = {
       (fx && fx.img ? '<span class="rt-tile-img"><img loading="lazy" src="' + esc(fx.img) + '" alt=""></span>' : "") +
       '<div class="rt-fk">Car fact</div>' + (fx ? '<div class="rt-ft">' + esc(fx.text) + "</div>" : "") +
       '<div class="rt-fm">Changes every few days</div></div>';
-    s += '<div class="rt-tile rt-full rt-rv" style="--i:5"><span class="rt-soon">Soon</span>' +
-      '<div class="rt-tk">Dream Garage</div><div class="rt-ts">Build your fantasy garage on a budget</div></div>';
+    s += C.garageUrl
+      ? '<a class="rt-tile rt-full rt-ph rt-rv" style="--i:5" href="' + esc(C.garageUrl) + '" data-umami-event="garage-open">' + bg(TI.garage) +
+        '<div class="rt-tk">Dream Garage</div><div class="rt-ts">You have $1M. Which cars do you buy?</div></a>'
+      : '<div class="rt-tile rt-full rt-rv" style="--i:5"><span class="rt-soon">Soon</span>' +
+        '<div class="rt-tk">Dream Garage</div><div class="rt-ts">Build your fantasy garage on a budget</div></div>';
     return '<section class="rt-sec" id="rt-tiles"><div class="rt-wrap">' + head("Explore", "Pick your <span>lane</span>") +
       '<div class="rt-tiles">' + s + "</div></div></section>";
   }
