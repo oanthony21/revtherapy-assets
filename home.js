@@ -30,10 +30,10 @@ var RT_HOME = {
 
   // ---------- SOUND BATTLE (hero) ----------
   battle: {
-    number: 1,
-    a: { name: "Ferrari 812 Superfast",  spec: "6.5L V12 · 800 CV" },
-    b: { name: "Lamborghini Aventador",  spec: "6.5L V12 · 700 CV" },
-    video: "https://www.tiktok.com/@rev.therapy/video/7718430390934867202"   // the battle video (button "Watch the battle")
+    number: 2,
+    a: { name: "BMW M3 E92",       spec: "4.0L V8 · No turbo" },
+    b: { name: "Mercedes C63 AMG", spec: "6.2L V8 · No turbo" },
+    video: "https://www.tiktok.com/@rev.therapy/video/7722185666888600854"   // the battle video (button "Watch the battle")
   },
   // Stats: Umami website ID (cloud.umami.is > Settings > Websites > your site > Website ID).
   // Leave "" for no stats. If the Umami script is already on the page, this is ignored.
