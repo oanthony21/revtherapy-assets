@@ -153,6 +153,12 @@ var RT_HOME = {
   // Newest first. The homepage shows the first 6; the blog page shows all of them.
   // img = the article's cover image (right-click the cover on the blog > Copy image address).
   articles: [
+    { title: "Check Engine Light On But Car Runs Fine? 7 Causes, Ranked by Cost", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/check-engine-light-on-car-runs-fine",
+      go: [{ k: "Garage Lab", t: "Loss of power or smoke? Common turbo symptoms", u: "https://lab.revtherapy.co/how-does-a-turbocharger-work/#symptoms" },
+           { k: "Garage Lab", t: "How car parts really work, animated", u: "https://lab.revtherapy.co/" },
+           { k: "Car Vault", t: "Full specs and history, car by car", u: "https://cars.revtherapy.co/" }],
+      img: "https://oanthony21.github.io/revtherapy-assets/img/blog/check-engine-light.jpg",
+      ex: "Steady light, car feels normal? The 7 usual causes, from a free fix to a $2,000 one, with the dash lights and code for each." },
     { title: "The Spray That Beat WD-40 in Every Test", tag: "Maintenance", url: "https://www.revtherapy.co/blog/rocket-tt-lubricant-review",
       img: "https://m.media-amazon.com/images/I/81VICVdMlSL._SL1500_.jpg",
       ex: "Rocket TT is a gel lubricant that stays where you spray it. Frees seized bolts, kills squeaks, keeps rust off." },
@@ -882,6 +888,8 @@ var RT_HOME = {
     "@media(max-width:900px){.rt-anav .rt-menu{padding:6px 18px 16px}.rt-anav .rt-menu a,.rt-anav .rt-menu-sub{padding:15px 2px}}",
     "@media(max-width:600px){.rt-anav .rt-wrap{padding:0 18px}}",
     ".rt-blog-page>nav.rt-nav:not(.rt-anav),.rt-post-footer{display:none!important}",
+    // Systeme.io blocks set to "center" would center the whole article: keep it left-aligned.
+    ".rt-blog-page,#rt-article{text-align:left}",
     ".rt-arel .rt-arts{margin-top:4px}",
     ".rt-asub{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:#121212;border:1px solid var(--l);border-left:4px solid var(--r);padding:34px 36px}",
     ".rt-asub .rt-h{font-size:clamp(38px,5vw,60px)}.rt-asub .rt-h span{color:var(--r)}.rt-asub p{color:var(--m);margin:10px 0 0;max-width:520px}",
