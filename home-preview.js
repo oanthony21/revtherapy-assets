@@ -29,7 +29,7 @@ var RT_HOME = {
   },
 
   // ---------- HERO: the dark car ----------
-  // Layers live in img/hero/ (built from Anthony's quiz artwork). "lights" are the headlight colours to pick from; the first one is on at load.
+  // Real-time 3D: img/hero/hero3d.js draws our own muscle car design (car.bin); smoke.webp is the smoke, car.webp the still for browsers without 3D. "lights" are the headlight colours to pick from; the first one is on at load.
   hero: {
     art: "https://oanthony21.github.io/revtherapy-assets/img/hero/",
     word: ["REV.", "THERAPY"],
@@ -305,29 +305,19 @@ var RT_HOME = {
     ".rt-nav.rt-open .rt-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}",
     ".rt-menu-sub{display:none;color:var(--r);background:transparent;border:0;font:inherit;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}",
     /* hero */
-    ".rt-hero{--beam:#cfe2ff;--pw:1;position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;max-height:980px;overflow:hidden;isolation:isolate;background:radial-gradient(62% 74% at 50% 46%,#a31a10 0,#6b0f0a 34%,#2a0806 66%,#0d0d0d 100%);touch-action:pan-y}",
+    ".rt-hero{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;max-height:980px;overflow:hidden;isolation:isolate;background:radial-gradient(62% 74% at 50% 46%,#a31a10 0,#6b0f0a 34%,#2a0806 66%,#0d0d0d 100%);touch-action:pan-y}",
     ".rt-hz{position:absolute;inset:0;pointer-events:none}",
     ".rt-smoke{position:absolute;inset:-6% -14%;background-size:cover;background-position:50% 50%;opacity:.8;will-change:transform}.rt-smoke i{position:absolute;inset:0;background:inherit;animation:rt-drift 38s ease-in-out infinite alternate}",
     ".rt-smoke.rt-s2{opacity:.55;transform:scaleX(-1)}.rt-smoke.rt-s2 i{animation-duration:27s;animation-direction:alternate-reverse}@keyframes rt-drift{from{transform:translate3d(-5%,2%,0) scale(1.02)}to{transform:translate3d(5%,-3%,0) scale(1.16)}}",
     ".rt-word{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:min(24.2vw,56vh);line-height:.86;letter-spacing:-.005em;color:#f6efe9;white-space:nowrap;will-change:transform}",
-    ".rt-rig{position:absolute;left:50%;bottom:9%;width:min(76vw,122vh,1320px);aspect-ratio:560/342;margin-left:calc(min(76vw,122vh,1320px)/-2);transform-style:preserve-3d;will-change:transform}",
-    ".rt-lay{position:absolute;inset:0;will-change:transform}.rt-lay img{position:absolute;inset:0;width:100%;height:100%;display:block}",
-    ".rt-floor{position:absolute;left:-30%;right:-30%;bottom:-24%;height:34%;background:radial-gradient(46% 60% at 50% 30%,#000 0,rgba(0,0,0,.92) 45%,transparent 100%)}",
-    ".rt-lamp{position:absolute;left:0;top:0;height:100%;width:60.714%;background:var(--beam);-webkit-mask:var(--halo) 0 0/100% 100% no-repeat;mask:var(--halo) 0 0/100% 100% no-repeat;opacity:calc(var(--la,1)*var(--pw));mix-blend-mode:screen;transition:background-color .35s}",
-    ".rt-lamp.rt-lb{left:auto;right:0;transform:scaleX(-1);opacity:calc(var(--lb,1)*var(--pw))}",
-    ".rt-flare{position:absolute;left:16.6%;top:47.5%;width:74%;aspect-ratio:1;margin:-37% 0 0 -37%;border-radius:50%;background:radial-gradient(circle,var(--beam) 0,transparent 58%);opacity:calc(var(--la,1)*var(--pw)*.17);mix-blend-mode:screen}",
-    ".rt-flare.rt-lb{left:83.4%;opacity:calc(var(--lb,1)*var(--pw)*.17)}",
-    ".rt-flare:after{content:'';position:absolute;left:-12%;right:-12%;top:50%;height:1.6%;margin-top:-.8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,#fff,var(--beam) 24%,transparent 100%)}",
-    ".rt-pool{position:absolute;left:3%;top:92%;width:28%;height:26%;background:radial-gradient(50% 50% at 50% 30%,var(--beam),transparent 100%);opacity:calc(var(--la,1)*var(--pw)*.3);mix-blend-mode:screen}.rt-pool.rt-lb{left:69%;opacity:calc(var(--lb,1)*var(--pw)*.3)}",
-    ".rt-led{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:var(--pw)}.rt-led path{fill:#fff;fill:color-mix(in srgb,var(--beam) var(--tint,26%),#fff);stroke:var(--beam);stroke-width:.9;stroke-linejoin:round;transition:fill .35s,stroke .35s}",
-    ".rt-hfade{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(13,13,13,.82) 62%,#0d0d0d);pointer-events:none}",
+    ".rt-3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.rt-3d.rt-on{opacity:1}.rt-3d-still{position:absolute;left:50%;bottom:4%;width:min(96vw,1100px);transform:translateX(-50%);-webkit-mask:radial-gradient(52% 56% at 50% 42%,#000 70%,transparent 100%);mask:radial-gradient(52% 56% at 50% 42%,#000 70%,transparent 100%)}",
+    ".rt-hfade{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(13,13,13,.8) 60%,#0d0d0d);pointer-events:none}",
     ".rt-hbar{position:absolute;left:0;right:0;bottom:30px;z-index:3}.rt-hbar .rt-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:end}",
     ".rt-hmid{text-align:center}.rt-hmid .rt-h{font-size:clamp(38px,4vw,58px)}.rt-hmid p{color:#d6d0cc;font-size:17px;margin-top:6px}",
     ".rt-lights{display:flex;flex-direction:column;gap:10px}.rt-lights>span{font-size:15px;font-weight:600;color:#d6d0cc}.rt-lights b{color:var(--w)}.rt-lights div{display:flex;gap:6px;margin-left:-6px}",
     ".rt-lights button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}.rt-lights button i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff 0,var(--c) 46%);box-shadow:0 0 14px -2px var(--c);transition:transform .25s}",
     ".rt-lights button:hover i{transform:scale(1.12)}.rt-lights button[aria-pressed=true]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}.rt-lights button:focus-visible{outline:2px solid #fff;outline-offset:2px}",
     ".rt-hero-cta{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}",
-    ".rt-start .rt-hz{animation:rt-ignite 1.5s linear both}@keyframes rt-ignite{0%,18%{--pw:0}20%{--pw:.7}24%{--pw:.05}34%{--pw:.05}37%{--pw:1}42%{--pw:.25}50%{--pw:.3}56%,100%{--pw:1}}",
     ".rt-hero-note{color:var(--m);font-size:14px;min-height:21px;margin-top:14px}.rt-hero-note a{color:var(--r);font-weight:700}",
     ".rt-glow{position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(224,62,45,.28),transparent 62%);left:50%;top:50%;transform:translate(-50%,-50%);animation:rt-breathe 6s ease-in-out infinite}",
     "@keyframes rt-breathe{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.08)}}",
@@ -506,7 +496,7 @@ var RT_HOME = {
     "@media(max-width:900px){.rt-burger{display:flex}.rt-menu{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#0d0d0d;border-bottom:1px solid var(--l);padding:6px 18px 16px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}.rt-nav.rt-open .rt-menu{opacity:1;transform:none;pointer-events:auto}.rt-menu a{padding:15px 2px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}.rt-menu a:after{display:none}.rt-menu-sub{display:block;text-align:left;width:100%;padding:15px 2px}.rt-vids,.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'vid' 'side'}.rt-hero-top{text-align:center}.rt-hero-top .rt-kicker{justify-content:center}.rt-hero-vid{margin-bottom:32px;max-width:300px}.rt-hero-note{text-align:center}.rt-hero-cta{justify-content:center}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
     "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:44px 0}.rt-follow .rt-h{white-space:normal}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr}.rt-art-big{display:flex}.rt-art-big .rt-art-img{aspect-ratio:16/10;min-height:0}.rt-art-big .rt-art-b{padding:22px}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rt-nav .rt-btn{display:none}.rt-bt .rt-car.rt-a{padding-bottom:42px}.rt-bt .rt-car.rt-b{padding-top:42px}.rt-bt .rt-vs{width:auto;height:0}}",
     "@media(max-width:900px){.rt-s2{display:none}.rt-hero{min-height:680px}.rt-tile.rt-bt{height:auto;flex-direction:column;align-items:stretch}.rt-bt-l{padding:28px 20px 24px}.rt-bt .rt-bt-v{order:-1;flex:none;height:min(560px,72vh);aspect-ratio:9/16;align-self:center;border-width:0}" +
-    ".rt-word{font-size:min(36vw,24vh);line-height:.82;top:2.5%;white-space:normal}.rt-word span{display:block}.rt-rig{width:min(108vw,72vh);margin-left:calc(min(108vw,72vh)/-2);bottom:auto;top:calc(2.5% + min(36vw,24vh)*1.3)}.rt-hfade{height:46%;background:linear-gradient(transparent,#0d0d0d 58%)}" +
+    ".rt-word{font-size:min(36vw,24vh);line-height:.82;top:2.5%;white-space:normal}.rt-word span{display:block}.rt-hfade{height:44%;background:linear-gradient(transparent,rgba(13,13,13,.86) 30%,#0d0d0d 62%)}" +
     ".rt-hbar{bottom:22px}.rt-hbar .rt-wrap{grid-template-columns:1fr;gap:16px;justify-items:center}.rt-hmid{order:-1}.rt-hero-cta{justify-content:center}.rt-lights{flex-direction:row;align-items:center;order:2}.rt-lights>span{min-width:112px}.rt-hero-cta .rt-btn{padding:14px 18px;font-size:13px;letter-spacing:.08em}}",
     "@media(max-width:380px){.rt-hero-cta .rt-ghost{display:none}}",
     "@media(prefers-reduced-motion:reduce){.rt-root *,.rt-root *:before,.rt-root *:after{animation:none!important;transition:none!important}.rt-rv{opacity:1;transform:none}.rt-lines{display:none}}"
@@ -514,62 +504,60 @@ var RT_HOME = {
 
   // The dark car. Everything decorative sits in .rt-hz (aria-hidden); the picker, title and buttons sit on top.
   function hero() {
-    var H = C.hero, A = H.art, blade = "M50 135.8L53.4 135.3L55.4 138L60 156.4L64.3 159.4L86.3 164L87 159L90.5 159L95.6 164.8L133.6 171.6L131 176.7L92 172.5L87 170.4L59.3 165.7L54.2 160.6L50 144.6Z";
-    function img(f) { return '<img src="' + esc(A + f) + '" alt="" draggable="false">'; }
-    var smoke = "background-image:url('" + esc(A) + "smoke.webp')";
-    return '<section class="rt-hero rt-start" id="rt-top" style="--halo:url(\'' + esc(A) + 'halo.webp\')"><div class="rt-hz" aria-hidden="true">' +
-      '<div class="rt-smoke" data-m="-26" style="' + smoke + '"><i></i></div>' +
-      '<div class="rt-word" data-m="-16"><span>' + H.word.map(esc).join("</span><span>") + "</span></div>" +
-      '<div class="rt-rig"><div class="rt-floor"></div>' +
-        '<div class="rt-lay" data-k="-1">' + img("cabin.webp") + img("cabin-rim.webp") + "</div>" +
-        '<div class="rt-lay" data-k="1">' + img("front.webp") + img("front-rim.webp") +
-          '<i class="rt-pool"></i><i class="rt-pool rt-lb"></i><i class="rt-lamp"></i><i class="rt-lamp rt-lb"></i>' +
-          '<svg class="rt-led" viewBox="0 0 560 342"><path d="' + blade + '"/><path transform="translate(560 0) scale(-1 1)" d="' + blade + '"/></svg>' +
-          '<i class="rt-flare"></i><i class="rt-flare rt-lb"></i></div></div>' +
-      '<div class="rt-smoke rt-s2" style="' + smoke + ';opacity:.16"><i></i></div><div class="rt-hfade"></div></div>' +
+    var H = C.hero, smoke = "background-image:url('" + esc(H.art) + "smoke.webp')";
+    return '<section class="rt-hero" id="rt-top"><div class="rt-hz" aria-hidden="true">' +
+      '<div class="rt-smoke" data-m="-30" style="' + smoke + '"><i></i></div>' +
+      '<div class="rt-word" data-m="-18"><span>' + H.word.map(esc).join("</span><span>") + "</span></div>" +
+      '<canvas class="rt-3d"></canvas>' +
+      '<div class="rt-smoke rt-s2" style="' + smoke + ';opacity:.12"><i></i></div><div class="rt-hfade"></div></div>' +
       '<div class="rt-hbar"><div class="rt-wrap">' +
         '<div class="rt-lights"><span>Headlights: <b>' + esc(H.lights[0].name) + '</b></span><div role="group" aria-label="Headlight colour">' + H.lights.map(function (l, i) {
-          return '<button type="button" style="--c:' + esc(l.color) + '" data-l="' + i + '" aria-label="' + esc(l.name) + '" aria-pressed="' + (i === 0) + '"><i></i></button>'; }).join("") + "</div></div>" +
+          return '<button type="button" style="--c:' + esc(l.color) + '" aria-label="' + esc(l.name) + '" aria-pressed="' + (i === 0) + '"><i></i></button>'; }).join("") + "</div></div>" +
         '<div class="rt-hmid"><h1 class="rt-h">' + esc(H.title) + "</h1><p>" + esc(H.text) + "</p></div>" +
         '<div class="rt-hero-cta"><a class="rt-btn" href="#rt-tiles">Explore the garage</a></div>' +
       "</div></div></section>";
   }
 
-  // Car turns towards the mouse (or sways by itself on touch screens), lights follow, colours change. Pauses when off screen.
+  // The car follows the mouse, or a finger dragged sideways, and sways by itself when left alone. Stops when off screen.
   function heroMotion(root) {
     var h = root.querySelector(".rt-hero"); if (!h) return;
-    var L = C.hero.lights, name = h.querySelector(".rt-lights b"), btns = h.querySelectorAll(".rt-lights button");
+    var L = C.hero.lights, name = h.querySelector(".rt-lights b"), btns = h.querySelectorAll(".rt-lights button"), cv = h.querySelector("canvas"), deep = h.querySelectorAll("[data-m]");
+    var car = null, pick = 0, tx = -.5, ty = 0, x = -.5, y = 0, last = -1e4, idle0 = 0, boost = 0, seen = true, raf = 0, born = 0, blink = 0, drag = null, slow = 0, prev = 0;
+    var START = [[0, 0], [260, .7], [330, .04], [560, 1], [640, .2], [860, .3], [960, 1]];   // lights stutter on: [ms, power]
     function light(i) {
-      h.style.setProperty("--beam", L[i].color); h.style.setProperty("--tint", i ? "46%" : "14%"); name.textContent = L[i].name;
+      pick = i; name.textContent = L[i].name; if (car) car.color(L[i].color, i ? .5 : .18);
       Array.prototype.forEach.call(btns, function (b, n) { b.setAttribute("aria-pressed", n === i); });
     }
-    light(0);
-    Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener("click", function () { light(i); flash(); track("hero-lights", { color: L[i].name }); }); });
-    var rig = h.querySelector(".rt-rig"), lays = h.querySelectorAll(".rt-lay"), deep = h.querySelectorAll("[data-m]"), hz = h.querySelector(".rt-hz");
-    var tx = 0, ty = 0, x = 0, y = 0, last = -1e4, boost = 0, seen = true, raf = 0, nextBlink = 6500;
-    function flash() { boost = 1; if (RM) boost = 0; }
-    setTimeout(function () { h.classList.remove("rt-start"); }, 1600);
-    if (RM) return;
+    function paint(p, sc) { car.draw({ yaw: x * .66, pitch: y, power: p, boost: boost, scroll: sc || 0 }); }
+    Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener("click", function () { light(i); boost = 1; if (RM && car) { boost = 0; paint(1); } track("hero-lights", { color: L[i].name }); }); });
     h.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var r = h.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; last = performance.now();
+      var r = h.getBoundingClientRect();
+      if (e.pointerType === "touch") { if (drag) { tx = Math.max(-1.15, Math.min(1.15, drag.x + (e.clientX - drag.at) / r.width * 2.6)); last = performance.now(); } return; }
+      tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * -2; last = performance.now();
     }, { passive: true });
-    h.addEventListener("pointerdown", function (e) { if (!e.target.closest("a,button")) flash(); });
+    h.addEventListener("pointerdown", function (e) { if (e.target.closest("a,button")) return; boost = 1; if (e.pointerType === "touch") drag = { x: x, at: e.clientX }; });
+    ["pointerup", "pointercancel"].forEach(function (n) { h.addEventListener(n, function () { drag = null; }); });
     function frame(t) {
-      raf = 0; if (!seen || document.hidden) return;
-      if (t - last > 2600) { tx = Math.sin(t / 2300) * .72; ty = Math.sin(t / 3100) * .4; }
-      x += (tx - x) * .07; y += (ty - y) * .07; boost *= .93;
-      if (t > nextBlink) { flash(); nextBlink = t + 7000 + Math.random() * 6000; }
-      var w = rig.offsetWidth / 1000, sc = Math.min(1, Math.max(0, scrollY / h.offsetHeight));
-      rig.style.transform = "perspective(1300px) translate3d(" + (x * 26 * w) + "px," + (y * 7 * w + sc * 40) + "px,0) rotateY(" + (x * 11) + "deg) rotateX(" + (-y * 2.2) + "deg) scale(" + (1 + sc * .16) + ")";
-      Array.prototype.forEach.call(lays, function (l) { var k = +l.getAttribute("data-k"); l.style.transform = "translate3d(" + (x * k * 13 * w) + "px," + (y * k * 3 * w) + "px,0)"; });
-      Array.prototype.forEach.call(deep, function (d) { d.style.transform = "translate3d(" + (x * d.getAttribute("data-m")) + "px," + (y * -6 + sc * -30) + "px,0)"; });
-      hz.style.setProperty("--la", (1 - x * .22 + boost * .9 + sc * .5).toFixed(3)); hz.style.setProperty("--lb", (1 + x * .22 + boost * .9 + sc * .5).toFixed(3));
-      go();
+      raf = 0; if (!car || !seen || document.hidden) { prev = 0; return; }
+      if (!born) { born = t; blink = t + 7000; cv.classList.add("rt-on"); }
+      if (t - last > 2600 && !drag) { if (!idle0) idle0 = t - Math.asin(Math.max(-1, Math.min(1, x / .8))) * 2600; tx = Math.sin((t - idle0) / 2600) * .8; ty = Math.sin(t / 3400) * .3; } else idle0 = 0;
+      x += (tx - x) * .075; y += (ty - y) * .075; boost *= .93;
+      if (t > blink) { boost = 1; blink = t + 8000 + Math.random() * 6000; }
+      var p = 1, sc = Math.min(1, Math.max(0, scrollY / h.offsetHeight)); START.forEach(function (k) { if (t - born >= k[0]) p = k[1]; });
+      paint(p, sc);
+      Array.prototype.forEach.call(deep, function (d) { d.style.transform = "translate3d(" + (x * d.getAttribute("data-m") * Math.min(1, h.offsetWidth / 1300)) + "px," + (y * 6 - sc * 30) + "px,0)"; });
+      if (prev && t - born > 1500 && slow < 40) { slow = t - prev > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow === 40) car.lighter(); }   // weak phone: fewer pixels
+      prev = t; go();
     }
-    function go() { if (!raf) raf = requestAnimationFrame(frame); }
+    function go() { if (!raf && !RM) raf = requestAnimationFrame(frame); }
+    function still() { var i = new Image(); i.className = "rt-3d-still"; i.alt = ""; i.src = C.hero.art + "car.webp"; cv.parentNode.replaceChild(i, cv); }
+    try {
+      import(new URL(C.hero.art + "hero3d.js", location.href).href).then(function (m) { return m.makeCar(cv, { bin: C.hero.art + "car.bin" }); }).then(function (c) {
+        car = c; light(pick); if (RM) { paint(1); cv.classList.add("rt-on"); addEventListener("resize", function () { paint(1); }); } else go();
+      }).catch(still);
+    } catch (e) { still(); }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) go(); }).observe(h);
-    document.addEventListener("visibilitychange", go); go();
+    document.addEventListener("visibilitychange", go);
   }
 
   // Sound Battle: full-width tile above the grid. vote() finds its buttons by class.
