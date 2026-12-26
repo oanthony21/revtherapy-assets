@@ -35,10 +35,11 @@ var RT_HOME = {
     word: ["REV.", "THERAPY"],
     title: "Every car has a soul",
     text: "Real specs, sound battles, driving games and free 4K wallpapers.",
+    // color = glow, lens = colour inside the lamp, tint = how coloured the lamp is; front / side / floor = strength of the reflections on the nose, the flanks and the ground; bg = [colour, strength] of the gentle change behind the car
     lights: [
-      { name: "Xenon",  color: "#cfe2ff" },
-      { name: "Demon",  color: "#ff2413" },
-      { name: "Amber",  color: "#ffa51f" }
+      { name: "Xenon",  color: "#cfe2ff", lens: "#bcd6ff", tint: .45, power: 1,    front: .032, side: 0,   floor: 1,    bg: ["#7f9dff", .07] },
+      { name: "Demon",  color: "#ff2413", lens: "#ff0a03", tint: .99, power: 1.15, front: .12, side: .32, floor: 2.1,  bg: ["#ff1608", .17] },
+      { name: "Amber",  color: "#ff9a1f", lens: "#ff8a0a", tint: .95, power: 1,    front: .042, side: .04, floor: 1.05, bg: ["#ff8a1c", .11] }
     ]
   },
 
@@ -309,6 +310,7 @@ var RT_HOME = {
     ".rt-hz{position:absolute;inset:0;pointer-events:none}",
     ".rt-smoke{position:absolute;inset:-6% -14%;background-size:cover;background-position:50% 50%;opacity:.8;will-change:transform}.rt-smoke i{position:absolute;inset:0;background:inherit;animation:rt-drift 38s ease-in-out infinite alternate}",
     ".rt-smoke.rt-s2{opacity:.55;transform:scaleX(-1)}.rt-smoke.rt-s2 i{animation-duration:27s;animation-direction:alternate-reverse}@keyframes rt-drift{from{transform:translate3d(-5%,2%,0) scale(1.02)}to{transform:translate3d(5%,-3%,0) scale(1.16)}}",
+    ".rt-amb{position:absolute;inset:0;background-color:transparent;opacity:0;mix-blend-mode:screen;-webkit-mask:radial-gradient(60% 62% at 50% 46%,#000 0,transparent 100%);mask:radial-gradient(60% 62% at 50% 46%,#000 0,transparent 100%);transition:background-color .65s ease-in-out,opacity .65s ease-in-out}",
     ".rt-word{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:min(24.2vw,56vh);line-height:.86;letter-spacing:-.005em;color:#f6efe9;white-space:nowrap;will-change:transform}",
     ".rt-3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.rt-3d.rt-on{opacity:1}.rt-3d-still{position:absolute;left:50%;bottom:4%;width:min(96vw,1100px);transform:translateX(-50%);-webkit-mask:radial-gradient(52% 56% at 50% 42%,#000 70%,transparent 100%);mask:radial-gradient(52% 56% at 50% 42%,#000 70%,transparent 100%)}",
     ".rt-hfade{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(13,13,13,.8) 60%,#0d0d0d);pointer-events:none}",
@@ -506,7 +508,7 @@ var RT_HOME = {
   function hero() {
     var H = C.hero, smoke = "background-image:url('" + esc(H.art) + "smoke.webp')";
     return '<section class="rt-hero" id="rt-top"><div class="rt-hz" aria-hidden="true">' +
-      '<div class="rt-smoke" data-m="-30" style="' + smoke + '"><i></i></div>' +
+      '<div class="rt-smoke" data-m="-30" style="' + smoke + '"><i></i></div><div class="rt-amb"></div>' +
       '<div class="rt-word" data-m="-18"><span>' + H.word.map(esc).join("</span><span>") + "</span></div>" +
       '<canvas class="rt-3d"></canvas>' +
       '<div class="rt-smoke rt-s2" style="' + smoke + ';opacity:.12"><i></i></div><div class="rt-hfade"></div></div>' +
@@ -521,15 +523,23 @@ var RT_HOME = {
   // The car follows the mouse, or a finger dragged sideways, and sways by itself when left alone. Stops when off screen.
   function heroMotion(root) {
     var h = root.querySelector(".rt-hero"); if (!h) return;
-    var L = C.hero.lights, name = h.querySelector(".rt-lights b"), btns = h.querySelectorAll(".rt-lights button"), cv = h.querySelector("canvas"), deep = h.querySelectorAll("[data-m]");
+    var L = C.hero.lights, name = h.querySelector(".rt-lights b"), btns = h.querySelectorAll(".rt-lights button"), cv = h.querySelector("canvas"), deep = h.querySelectorAll("[data-m]"), amb = h.querySelector(".rt-amb"), word = h.querySelector(".rt-word");
     var car = null, pick = 0, tx = -.5, ty = 0, x = -.5, y = 0, last = -1e4, idle0 = 0, boost = 0, seen = true, raf = 0, born = 0, blink = 0, drag = null, slow = 0, prev = 0;
     var START = [[0, 0], [260, .7], [330, .04], [560, 1], [640, .2], [860, .3], [960, 1]];   // lights stutter on: [ms, power]
-    function light(i) {
-      pick = i; name.textContent = L[i].name; if (car) car.color(L[i].color, i ? .5 : .18);
+    function light(i, first) {
+      pick = i; name.textContent = L[i].name; amb.style.backgroundColor = L[i].bg[0]; amb.style.opacity = L[i].bg[1]; if (car) car.light(L[i], first || RM ? 0 : 650);
       Array.prototype.forEach.call(btns, function (b, n) { b.setAttribute("aria-pressed", n === i); });
     }
-    function paint(p, sc) { car.draw({ yaw: x * .21, pitch: y, power: p, boost: boost, scroll: sc || 0 }); }
-    Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener("click", function () { light(i); boost = 1; if (RM && car) { boost = 0; paint(1); } track("hero-lights", { color: L[i].name }); }); });
+    // Phones and tablets: the two-line word ends just behind the roof, so THERAPY stays readable. Same camera sums as hero3d.js (dist, roof).
+    function fit() {
+      var w = h.offsetWidth, H = h.offsetHeight, a = w / H; if (innerWidth > 900) { word.style.top = word.style.fontSize = ""; return; }
+      var d = Math.max(a < 1 ? 0 : 8.8, 2.1 + 1.9 / ((a < 1 ? .80 : .50) * .3347 * a)), n = Math.tan(Math.atan(.53 / (d - .2)) + Math.atan(.12 / d)) / .16734;
+      var roof = H * (.455 - n / 2), fs = Math.min(w * .36, (roof - 10) / 1.42);
+      word.style.fontSize = fs + "px"; word.style.top = Math.max(0, roof - fs * 1.42) + "px";
+    }
+    fit(); addEventListener("resize", fit);
+    function paint(p, sc) { car.draw({ yaw: x * (cv.clientWidth < 700 ? .18 : .21), pitch: y, power: p, boost: boost, scroll: sc || 0 }); }
+    Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener("click", function () { light(i); if (RM && car) paint(1); track("hero-lights", { color: L[i].name }); }); });
     h.addEventListener("pointermove", function (e) {
       var r = h.getBoundingClientRect();
       if (e.pointerType === "touch") { if (drag) { tx = Math.max(-1, Math.min(1, drag.x + (e.clientX - drag.at) / r.width * 2.6)); last = performance.now(); } return; }
@@ -553,7 +563,7 @@ var RT_HOME = {
     function still() { var i = new Image(); i.className = "rt-3d-still"; i.alt = ""; i.src = C.hero.art + "car.webp"; cv.parentNode.replaceChild(i, cv); }
     try {
       import(new URL(C.hero.art + "hero3d.js", location.href).href).then(function (m) { return m.makeCar(cv, { bin: C.hero.art + "car.bin" }); }).then(function (c) {
-        car = c; light(pick); if (RM) { paint(1); cv.classList.add("rt-on"); addEventListener("resize", function () { paint(1); }); } else go();
+        car = c; light(pick, true); if (RM) { paint(1); cv.classList.add("rt-on"); addEventListener("resize", function () { paint(1); }); } else go();
       }).catch(still);
     } catch (e) { still(); }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) go(); }).observe(h);

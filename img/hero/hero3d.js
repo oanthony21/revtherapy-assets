@@ -57,11 +57,18 @@ const HEAD = `varying vec3 vP; varying float vL;
     float rear = max(max(ax - halfw(p.y) + .12, p.y - 1.205), max(1.045 - p.y, p.z + .55));
     float side = max(max(.45 - ax, 1.018 - p.y), max(p.y - 1.222, max(-.62 - p.z - (1.225 - p.y) * .9, p.z - .80 + (p.y - .985) * 1.75)));
     return min(wind, min(rear, side)); }`;
+// what the headlights throw back at the car from the wet floor: on the nose (front) and along the flanks (side)
+const FRONT = { value: new T.Color(0, 0, 0) }, SIDE = { value: new T.Color(0, 0, 0) };
+const WASH = `{ vec3 V = normalize(vViewPosition), rw = inverseTransformDirection(reflect(-V, normal), viewMatrix); float fr = .06 + .94 * pow(1. - clamp(dot(normal, V), 0., 1.), 4.);
+  float down = smoothstep(.02, -.16, rw.y); vec2 q = vP.xz + rw.xz * (vP.y / max(-rw.y, .05)), a = vec2(abs(q.x) - .62, q.y - 3.05);   // where the reflected ray lands on the floor
+  float pool = down * exp(-a.x * a.x / .22 - a.y * a.y / .75) * smoothstep(.7, 2.0, vP.z), wash = down * exp(-dot(a, a) / 5.) * smoothstep(.7, 2.0, vP.z);
+  outgoingLight += (uFront * (pool * .85 + wash * .10) * (.55 + 2. * fr) + uSide * smoothstep(.30, -.10, rw.y) * smoothstep(-.3, -.02, rw.y) * smoothstep(.15, .75, abs(rw.x)) * (.10 + fr)) * (.35 + .65 * vL); }`;
 // shared hook: position + baked shadow in every car material, extra code per material
 function hook(m, o) {
   m.onBeforeCompile = s => {
+    s.uniforms.uFront = FRONT; s.uniforms.uSide = SIDE;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float aLight; varying vec3 vP; varying float vL;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position * 2.6; vL = aLight;");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + HEAD).replace("#include <opaque_fragment>", "outgoingLight *= mix(" + (o.min || ".12") + ", 1., vL * vL);\n" + (o.end || "") + "\n#include <opaque_fragment>");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uFront, uSide;\n" + HEAD).replace("#include <opaque_fragment>", "outgoingLight *= mix(" + (o.min || ".12") + ", 1., vL * vL);\n" + WASH + "\n" + (o.end || "") + "\n#include <opaque_fragment>");
     for (const k in o.at || {}) s.fragmentShader = s.fragmentShader.replace("#include <" + k + ">", o.at[k]);
   };
   m.customProgramCacheKey = () => o.key; return m;
@@ -175,16 +182,16 @@ export async function makeCar(canvas, opt) {
 
   // wet floor: a mirrored copy under a dark sheet
   const mirror = shape.clone(true); mirror.scale.y = -1; car.add(mirror); mirror.traverse(o => { if (o.isSprite || o.material === glass) o.visible = false; });
-  const floor = new T.Mesh(new T.PlaneGeometry(16, 16), new T.ShaderMaterial({ transparent: true, uniforms: { c: { value: new T.Color() }, k: { value: 1 }, yaw: { value: 0 } },
+  const floor = new T.Mesh(new T.PlaneGeometry(16, 16), new T.ShaderMaterial({ transparent: true, uniforms: { c: { value: new T.Color() }, k: { value: 1 }, yaw: { value: 0 }, uf: { value: 1 } },
     vertexShader: "varying vec3 w; void main(){ vec4 q = modelMatrix * vec4(position,1.); w = q.xyz; gl_Position = projectionMatrix * viewMatrix * q; }",
-    fragmentShader: `varying vec3 w; uniform vec3 c; uniform float k, yaw;
+    fragmentShader: `varying vec3 w; uniform vec3 c; uniform float k, yaw, uf;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
       void main(){ float s = sin(yaw), o = cos(yaw); vec2 q = vec2(w.x*o - w.z*s, w.x*s + w.z*o);
         float under = exp(-pow(max(abs(q.x)-.66,0.)/.20,2.) - pow(max(abs(q.y+.05)-1.75,0.)/.26,2.));
         float l = 0.; for (int i=0;i<2;i++){ float x = i==0 ? -.6 : .6; vec2 d = vec2(q.x - x*(1.+.18*(q.y-2.3)), q.y-3.3); l += exp(-d.x*d.x/.18 - d.y*d.y/1.0); }
         float wet = n(w.xz*2.2)*.6 + n(w.xz*7.)*.3 + n(w.xz*90.)*.1;
-        float a = mix(mix(.86,.96,wet), .992, under); vec3 col = (c*l*k*.26 + vec3(.030,.010,.009)) * (.55 + .7*wet) * (1.-under*.95);
+        float a = mix(mix(.86,.96,wet), .992, under); vec3 col = (c*l*k*.26 + c*k*max(0., uf - 1.)*.05*exp(-dot(q,q)/9.) + vec3(.030,.010,.009)) * (.55 + .7*wet) * (1.-under*.95);
         a *= smoothstep(6.8, 3.0, length(w.xz)); gl_FragColor = vec4(col, a); }` }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = .001; floor.renderOrder = 2; S.add(floor);
 
@@ -192,25 +199,33 @@ export async function makeCar(canvas, opt) {
   const key = new T.DirectionalLight(0xdfe4ff, .9); key.position.set(-2, 7, 4); S.add(key);
   const spill = [-.6, .6].map(x => { const l = new T.PointLight(0xffffff, 1, 1.5, 2); l.position.set(x, .66, 2.55); shape.add(l); return l; });
 
-  const beam = new T.Color(), white = new T.Color(1, 1, 1); let tint = .25, W = 0, H = 0, ratio = 0;
+  const ZOOM = 1.10;   // size of the car on the page: 1 = first version
+  // one headlight look = colours + strengths; light() glides from what is on screen now to the new one
+  const look = o => ({ glow: new T.Color(o.color), lens: new T.Color(1, 1, 1).lerp(new T.Color(o.lens || o.color), o.tint), n: [o.power, o.front, o.side, o.floor] });
+  const mix = (a, b, u) => ({ glow: a.glow.clone().lerp(b.glow, u), lens: a.lens.clone().lerp(b.lens, u), n: a.n.map((v, i) => v + (b.n[i] - v) * u) });
+  let A = null, B = null, t0 = 0, ms = 0; const now = () => { const u = ms ? Math.min(1, (performance.now() - t0) / ms) : 1; return u < 1 ? mix(A, B, u * u * (3 - 2 * u)) : B; };
+  let W = 0, H = 0, ratio = 0;
+  const dist = () => { const tall = cam.aspect < 1; return Math.max(tall ? 0 : 8.8, 2.1 + 1.9 / ((tall ? .80 : .50) * .3347 * cam.aspect)); };
   const api = {
-    color(css, t) { beam.set(css); tint = t; },
+    light(o, time) { A = B ? now() : look(o); B = look(o); t0 = performance.now(); ms = time || 0; },
     size() {
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h;
-      R.setPixelRatio(ratio || Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.75)); R.setSize(W, H, false); cam.aspect = W / H;
-      cam.setViewOffset(W, H, 0, H * (W / H < 1 ? .045 : .045), W, H);   // the car sits a little above the middle
+      R.setPixelRatio(ratio || Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.75)); R.setSize(W, H, false); cam.aspect = W / H; cam.zoom = ZOOM;
+      const d = dist(), roof = Math.tan(Math.atan(.53 / (d - .2)) + Math.atan(.12 / d)) / Math.tan(cam.fov * Math.PI / 360);   // height of the roof line, -1..1
+      cam.setViewOffset(W, H, 0, H * (.045 - (ZOOM - 1) * roof / 2), W, H);   // the car sits a little above the middle; the roof line stays put whatever the ZOOM, so it covers the big word the same way
     },
     lighter() { ratio = 1; W = 0; api.size(); },   // for slow graphics chips
     draw(s) {
       api.size();
-      const tall = cam.aspect < 1, d = Math.max(tall ? 0 : 8.8, 2.1 + 1.9 / ((tall ? .80 : .50) * .3347 * cam.aspect)) * (1 - s.scroll * .14);
+      const d = dist() * (1 - s.scroll * .14);
       cam.position.set(0, .74 + s.pitch * .22, d); cam.lookAt(0, .62, 0);
       car.rotation.y = s.yaw; floor.material.uniforms.yaw.value = s.yaw; car.position.x = Math.sin(s.yaw) * -.8;
-      const p = s.power * (1 + s.boost * .8);
-      lens.uniforms.c.value.copy(white).lerp(beam, Math.min(1, tint * 1.9)); lens.uniforms.k.value = .46 * p;
+      const L = now(), p = s.power * (1 + s.boost * .8), beam = L.glow, n = L.n;
+      lens.uniforms.c.value.copy(L.lens); lens.uniforms.k.value = .46 * p * n[0];
+      FRONT.value.copy(beam).multiplyScalar(n[1] * p); SIDE.value.copy(beam).multiplyScalar(n[2] * p);
       glow.forEach(g => { g.material.color.copy(beam); g.material.opacity = Math.min(1, .46 * p); g.scale.setScalar(.70 + .35 * p); });
       spill.forEach(l => { l.color.copy(beam); l.intensity = .42 * p; });
-      floor.material.uniforms.c.value.copy(beam); floor.material.uniforms.k.value = p;
+      floor.material.uniforms.c.value.copy(beam); floor.material.uniforms.k.value = p * n[3]; floor.material.uniforms.uf.value = n[3];
       R.render(S, cam);
     }
   };
