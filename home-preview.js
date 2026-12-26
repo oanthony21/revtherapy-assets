@@ -528,11 +528,11 @@ var RT_HOME = {
       pick = i; name.textContent = L[i].name; if (car) car.color(L[i].color, i ? .5 : .18);
       Array.prototype.forEach.call(btns, function (b, n) { b.setAttribute("aria-pressed", n === i); });
     }
-    function paint(p, sc) { car.draw({ yaw: x * .66, pitch: y, power: p, boost: boost, scroll: sc || 0 }); }
+    function paint(p, sc) { car.draw({ yaw: x * .21, pitch: y, power: p, boost: boost, scroll: sc || 0 }); }
     Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener("click", function () { light(i); boost = 1; if (RM && car) { boost = 0; paint(1); } track("hero-lights", { color: L[i].name }); }); });
     h.addEventListener("pointermove", function (e) {
       var r = h.getBoundingClientRect();
-      if (e.pointerType === "touch") { if (drag) { tx = Math.max(-1.15, Math.min(1.15, drag.x + (e.clientX - drag.at) / r.width * 2.6)); last = performance.now(); } return; }
+      if (e.pointerType === "touch") { if (drag) { tx = Math.max(-1, Math.min(1, drag.x + (e.clientX - drag.at) / r.width * 2.6)); last = performance.now(); } return; }
       tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * -2; last = performance.now();
     }, { passive: true });
     h.addEventListener("pointerdown", function (e) { if (e.target.closest("a,button")) return; boost = 1; if (e.pointerType === "touch") drag = { x: x, at: e.clientX }; });
