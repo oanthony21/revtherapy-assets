@@ -28,7 +28,21 @@ var RT_HOME = {
     tiktok:    "https://www.tiktok.com/@rev.therapy"
   },
 
-  // ---------- SOUND BATTLE (hero) ----------
+  // ---------- HERO: the dark car ----------
+  // Layers live in img/hero/ (built from Anthony's quiz artwork). "lights" are the headlight colours to pick from; the first one is on at load.
+  hero: {
+    art: "https://oanthony21.github.io/revtherapy-assets/img/hero/",
+    word: ["REV.", "THERAPY"],
+    title: "Every car has a soul",
+    text: "Real specs, sound battles, driving games and free 4K wallpapers.",
+    lights: [
+      { name: "Xenon",  color: "#cfe2ff" },
+      { name: "Demon",  color: "#ff2413" },
+      { name: "Amber",  color: "#ffa51f" }
+    ]
+  },
+
+  // ---------- SOUND BATTLE (tile) ----------
   battle: {
     number: 2,
     a: { name: "BMW M3 E92",       spec: "4.0L V8 · No turbo" },
@@ -291,18 +305,37 @@ var RT_HOME = {
     ".rt-nav.rt-open .rt-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}",
     ".rt-menu-sub{display:none;color:var(--r);background:transparent;border:0;font:inherit;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}",
     /* hero */
-    ".rt-hero{position:relative;min-height:calc(100vh - 64px);min-height:min(900px,calc(100vh - 64px));display:flex;align-items:center;overflow:hidden;padding:70px 0}",
-    ".rt-lines{position:absolute;inset:-20%;transform:rotate(-24deg);pointer-events:none;opacity:.9}",
-    ".rt-lines i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:rt-zoom linear infinite}",
-    ".rt-lines i.rt-red{background:linear-gradient(90deg,transparent,var(--r),transparent)}",
-    "@keyframes rt-zoom{from{transform:translateX(-60vw)}to{transform:translateX(160vw)}}",
+    ".rt-hero{--beam:#cfe2ff;--pw:1;position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;max-height:980px;overflow:hidden;isolation:isolate;background:radial-gradient(62% 74% at 50% 46%,#a31a10 0,#6b0f0a 34%,#2a0806 66%,#0d0d0d 100%);touch-action:pan-y}",
+    ".rt-hz{position:absolute;inset:0;pointer-events:none}",
+    ".rt-smoke{position:absolute;inset:-6% -14%;background-size:cover;background-position:50% 50%;opacity:.8;will-change:transform}.rt-smoke i{position:absolute;inset:0;background:inherit;animation:rt-drift 38s ease-in-out infinite alternate}",
+    ".rt-smoke.rt-s2{opacity:.55;transform:scaleX(-1)}.rt-smoke.rt-s2 i{animation-duration:27s;animation-direction:alternate-reverse}@keyframes rt-drift{from{transform:translate3d(-5%,2%,0) scale(1.02)}to{transform:translate3d(5%,-3%,0) scale(1.16)}}",
+    ".rt-word{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:min(24.2vw,56vh);line-height:.86;letter-spacing:-.005em;color:#f6efe9;white-space:nowrap;will-change:transform}",
+    ".rt-rig{position:absolute;left:50%;bottom:9%;width:min(76vw,122vh,1320px);aspect-ratio:560/342;margin-left:calc(min(76vw,122vh,1320px)/-2);transform-style:preserve-3d;will-change:transform}",
+    ".rt-lay{position:absolute;inset:0;will-change:transform}.rt-lay img{position:absolute;inset:0;width:100%;height:100%;display:block}",
+    ".rt-floor{position:absolute;left:-30%;right:-30%;bottom:-24%;height:34%;background:radial-gradient(46% 60% at 50% 30%,#000 0,rgba(0,0,0,.92) 45%,transparent 100%)}",
+    ".rt-lamp{position:absolute;left:0;top:0;height:100%;width:60.714%;background:var(--beam);-webkit-mask:var(--halo) 0 0/100% 100% no-repeat;mask:var(--halo) 0 0/100% 100% no-repeat;opacity:calc(var(--la,1)*var(--pw));mix-blend-mode:screen;transition:background-color .35s}",
+    ".rt-lamp.rt-lb{left:auto;right:0;transform:scaleX(-1);opacity:calc(var(--lb,1)*var(--pw))}",
+    ".rt-flare{position:absolute;left:16.6%;top:47.5%;width:74%;aspect-ratio:1;margin:-37% 0 0 -37%;border-radius:50%;background:radial-gradient(circle,var(--beam) 0,transparent 58%);opacity:calc(var(--la,1)*var(--pw)*.17);mix-blend-mode:screen}",
+    ".rt-flare.rt-lb{left:83.4%;opacity:calc(var(--lb,1)*var(--pw)*.17)}",
+    ".rt-flare:after{content:'';position:absolute;left:-12%;right:-12%;top:50%;height:1.6%;margin-top:-.8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,#fff,var(--beam) 24%,transparent 100%)}",
+    ".rt-pool{position:absolute;left:3%;top:92%;width:28%;height:26%;background:radial-gradient(50% 50% at 50% 30%,var(--beam),transparent 100%);opacity:calc(var(--la,1)*var(--pw)*.3);mix-blend-mode:screen}.rt-pool.rt-lb{left:69%;opacity:calc(var(--lb,1)*var(--pw)*.3)}",
+    ".rt-led{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:var(--pw)}.rt-led path{fill:#fff;fill:color-mix(in srgb,var(--beam) var(--tint,26%),#fff);stroke:var(--beam);stroke-width:.9;stroke-linejoin:round;transition:fill .35s,stroke .35s}",
+    ".rt-hfade{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(13,13,13,.82) 62%,#0d0d0d);pointer-events:none}",
+    ".rt-hbar{position:absolute;left:0;right:0;bottom:30px;z-index:3}.rt-hbar .rt-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:end}",
+    ".rt-hmid{text-align:center}.rt-hmid .rt-h{font-size:clamp(38px,4vw,58px)}.rt-hmid p{color:#d6d0cc;font-size:17px;margin-top:6px}",
+    ".rt-lights{display:flex;flex-direction:column;gap:10px}.rt-lights>span{font-size:15px;font-weight:600;color:#d6d0cc}.rt-lights b{color:var(--w)}.rt-lights div{display:flex;gap:6px;margin-left:-6px}",
+    ".rt-lights button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}.rt-lights button i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff 0,var(--c) 46%);box-shadow:0 0 14px -2px var(--c);transition:transform .25s}",
+    ".rt-lights button:hover i{transform:scale(1.12)}.rt-lights button[aria-pressed=true]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}.rt-lights button:focus-visible{outline:2px solid #fff;outline-offset:2px}",
+    ".rt-hero-cta{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}",
+    ".rt-start .rt-hz{animation:rt-ignite 1.5s linear both}@keyframes rt-ignite{0%,18%{--pw:0}20%{--pw:.7}24%{--pw:.05}34%{--pw:.05}37%{--pw:1}42%{--pw:.25}50%{--pw:.3}56%,100%{--pw:1}}",
+    ".rt-hero-note{color:var(--m);font-size:14px;min-height:21px;margin-top:14px}.rt-hero-note a{color:var(--r);font-weight:700}",
     ".rt-glow{position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(224,62,45,.28),transparent 62%);left:50%;top:50%;transform:translate(-50%,-50%);animation:rt-breathe 6s ease-in-out infinite}",
     "@keyframes rt-breathe{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.08)}}",
-    ".rt-hero .rt-wrap{position:relative;width:100%}",
-    ".rt-hero-top{text-align:center;margin-bottom:46px}",
-    ".rt-hero-top .rt-kicker{justify-content:center}.rt-hero-top .rt-kicker:after{content:'';width:28px;height:2px;background:var(--r)}",
-    ".rt-hero-top .rt-h{font-size:clamp(64px,11vw,150px)}.rt-hero-top .rt-h span{color:var(--r)}",
-    ".rt-hero-top p{color:var(--m);max-width:560px;margin:14px auto 0;font-size:18px}",
+    /* sound battle tile */
+    ".rt-tile.rt-bt{height:482px;margin-bottom:16px;padding:0;flex-direction:row;justify-content:space-between;background:radial-gradient(90% 120% at 82% 50%,#3a0f0b 0,#151515 62%)}.rt-tile.rt-bt:hover{transform:none;box-shadow:none;border-color:var(--l)}",
+    ".rt-bt-l{flex:1;padding:34px 40px;display:flex;flex-direction:column;justify-content:center}.rt-bt-l .rt-h{font-size:clamp(44px,5vw,72px)}.rt-bt-l .rt-h span{color:var(--r)}.rt-bt-l>p{color:var(--m);margin:6px 0 24px}",
+    ".rt-bt-v{position:relative;height:100%;aspect-ratio:9/16;flex:none;background:#000}.rt-bt-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.rt-bt-v .rt-retry{top:12px;right:12px}",
+    ".rt-bt .rt-battle{max-width:none;margin:0;width:100%}.rt-bt .rt-car{padding:22px 24px;border-radius:10px}.rt-bt .rt-car .rt-h{font-size:clamp(26px,2.7vw,38px)}.rt-bt .rt-vs{width:56px}.rt-bt .rt-vs span{width:56px;height:56px;font-size:26px;flex:none}.rt-bt .rt-car .rt-pick{margin-top:14px}.rt-bt .rt-pct{font-size:32px;margin-top:8px}.rt-bt .rt-car .rt-tag{font-size:84px}",
     ".rt-battle{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0;max-width:980px;margin:0 auto}",
     ".rt-car{position:relative;border:1px solid var(--l);background:rgba(20,20,20,.82);backdrop-filter:blur(3px);padding:30px 28px;cursor:pointer;transition:border-color .3s,background .3s,transform .3s;text-align:left;color:var(--w);font-family:inherit;overflow:hidden}",
     ".rt-car.rt-b{text-align:right}.rt-car:hover{border-color:var(--r);background:rgba(224,62,45,.08);transform:translateY(-3px)}",
@@ -316,18 +349,6 @@ var RT_HOME = {
     ".rt-vs{width:96px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}",
     ".rt-vs span{width:84px;height:84px;border-radius:50%;background:var(--r);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:38px;box-shadow:0 0 0 0 rgba(224,62,45,.6);animation:rt-pulse 2.2s infinite}",
     "@keyframes rt-pulse{70%{box-shadow:0 0 0 22px rgba(224,62,45,0)}100%{box-shadow:0 0 0 0 rgba(224,62,45,0)}}",
-    ".rt-hero-cta{text-align:center;margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}",
-    ".rt-hero-note{text-align:center;color:var(--m);font-size:14px;margin-top:14px;min-height:22px}",
-    /* hero layout */
-    ".rt-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:'top vid' 'side vid';column-gap:64px;align-items:center}",
-    ".rt-novid .rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'side';max-width:820px;margin:0 auto}",
-    ".rt-hero-top{grid-area:top;text-align:left;margin-bottom:28px;align-self:end}.rt-hero-top .rt-kicker{justify-content:flex-start}.rt-hero-top .rt-kicker:after{display:none}",
-    ".rt-hero-top .rt-h{font-size:clamp(56px,7.4vw,118px)}.rt-hero-top p{margin:14px 0 0}",
-    ".rt-hero-side{grid-area:side;align-self:start}.rt-hero-vid{grid-area:vid;width:100%;max-width:340px;justify-self:center}",
-    ".rt-phone.rt-pv{animation:none;padding:10px}.rt-pv:before{display:none}.rt-pv iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:34px;background:#000}",
-    ".rt-hero .rt-battle{grid-template-columns:1fr;max-width:none}.rt-hero .rt-vs{width:auto;height:0;z-index:3;justify-content:flex-end;padding-right:28px}.rt-hero .rt-vs span{width:64px;height:64px;font-size:30px}",
-    ".rt-hero .rt-car{padding:22px 26px}.rt-hero .rt-car.rt-b{text-align:left}.rt-hero .rt-car.rt-b .rt-tag{left:auto;right:16px}.rt-hero .rt-car.rt-b .rt-bar{left:0;right:auto}",
-    ".rt-hero .rt-car .rt-pick{margin-top:14px}.rt-hero-cta{justify-content:flex-start}.rt-hero-note{text-align:left}.rt-hero-note a{color:var(--r);font-weight:700}",
     /* facts */
     ".rt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}",
     ".rt-fact{background:#121212;border:1px solid var(--l);position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}",
@@ -483,36 +504,86 @@ var RT_HOME = {
     ".rt-rv.rt-in{opacity:1;transform:none}",
     /* responsive */
     "@media(max-width:900px){.rt-burger{display:flex}.rt-menu{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#0d0d0d;border-bottom:1px solid var(--l);padding:6px 18px 16px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}.rt-nav.rt-open .rt-menu{opacity:1;transform:none;pointer-events:auto}.rt-menu a{padding:15px 2px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}.rt-menu a:after{display:none}.rt-menu-sub{display:block;text-align:left;width:100%;padding:15px 2px}.rt-vids,.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr 1fr}.rt-gear{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'top' 'vid' 'side'}.rt-hero-top{text-align:center}.rt-hero-top .rt-kicker{justify-content:center}.rt-hero-vid{margin-bottom:32px;max-width:300px}.rt-hero-note{text-align:center}.rt-hero-cta{justify-content:center}.rt-wp{grid-template-columns:1fr;gap:40px}.rt-wp-info{text-align:center}.rt-wp-info p{margin-left:auto;margin-right:auto}.rt-wp-info .rt-kicker{justify-content:center}}",
-    "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:44px 0}.rt-follow .rt-h{white-space:normal}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr}.rt-art-big{display:flex}.rt-art-big .rt-art-img{aspect-ratio:16/10;min-height:0}.rt-art-big .rt-art-b{padding:22px}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-hero .rt-vs{justify-content:center;padding:0}.rt-hero .rt-car,.rt-hero .rt-car.rt-b{text-align:center}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rt-nav .rt-btn{display:none}.rt-hero{padding:50px 0}}",
+    "@media(max-width:600px){.rt-root{font-size:16px}.rt-sec{padding:44px 0}.rt-follow .rt-h{white-space:normal}.rt-wrap{padding:0 18px}.rt-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rt-vid{flex:0 0 68%;scroll-snap-align:center}.rt-vid-t{font-size:18px;padding:30px 10px 10px}.rt-arts,.rt-facts,.rt-vcards{grid-template-columns:1fr}.rt-art-big{display:flex}.rt-art-big .rt-art-img{aspect-ratio:16/10;min-height:0}.rt-art-big .rt-art-b{padding:22px}.rt-gear{gap:12px}.rt-g-b{padding:12px 12px 14px}.rt-g-b h3{font-size:20px}.rt-g-b p{display:none}.rt-g-price{font-size:24px}.rt-g-rate{display:none}.rt-g-img img{padding:14px}.rt-g-btns .rt-btn{padding:10px 8px;font-size:10px;letter-spacing:.08em}.rt-battle{grid-template-columns:1fr;gap:0}.rt-car,.rt-car.rt-b{text-align:center;padding:24px 20px}.rt-car.rt-a{padding-bottom:46px}.rt-car.rt-b{padding-top:46px}.rt-car .rt-tag{display:none}.rt-vs{width:auto;height:0;z-index:3}.rt-vs span{width:64px;height:64px;font-size:30px}.rt-car.rt-b .rt-bar{left:0;right:auto}.rt-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rt-nav .rt-btn{display:none}.rt-bt .rt-car.rt-a{padding-bottom:42px}.rt-bt .rt-car.rt-b{padding-top:42px}.rt-bt .rt-vs{width:auto;height:0}}",
+    "@media(max-width:900px){.rt-s2{display:none}.rt-hero{min-height:680px}.rt-tile.rt-bt{height:auto;flex-direction:column;align-items:stretch}.rt-bt-l{padding:28px 20px 24px}.rt-bt .rt-bt-v{order:-1;flex:none;height:min(560px,72vh);aspect-ratio:9/16;align-self:center;border-width:0}" +
+    ".rt-word{font-size:min(36vw,24vh);line-height:.82;top:2.5%;white-space:normal}.rt-word span{display:block}.rt-rig{width:min(108vw,72vh);margin-left:calc(min(108vw,72vh)/-2);bottom:auto;top:calc(2.5% + min(36vw,24vh)*1.3)}.rt-hfade{height:46%;background:linear-gradient(transparent,#0d0d0d 58%)}" +
+    ".rt-hbar{bottom:22px}.rt-hbar .rt-wrap{grid-template-columns:1fr;gap:16px;justify-items:center}.rt-hmid{order:-1}.rt-hero-cta{justify-content:center}.rt-lights{flex-direction:row;align-items:center;order:2}.rt-lights>span{min-width:112px}.rt-hero-cta .rt-btn{padding:14px 18px;font-size:13px;letter-spacing:.08em}}",
+    "@media(max-width:380px){.rt-hero-cta .rt-ghost{display:none}}",
     "@media(prefers-reduced-motion:reduce){.rt-root *,.rt-root *:before,.rt-root *:after{animation:none!important;transition:none!important}.rt-rv{opacity:1;transform:none}.rt-lines{display:none}}"
   ].join("");
 
-  function lines() {
-    var s = "", n = RM ? 0 : 18;
-    for (var i = 0; i < n; i++) {
-      var top = (i * 53) % 100, w = 120 + (i * 97) % 380, dur = 2.2 + (i * 37 % 30) / 10, del = -((i * 71) % 50) / 10;
-      s += '<i class="' + (i % 4 === 0 ? "rt-red" : "") + '" style="top:' + top + "%;width:" + w + "px;animation-duration:" + dur + "s;animation-delay:" + del + 's"></i>';
-    }
-    return s;
+  // The dark car. Everything decorative sits in .rt-hz (aria-hidden); the picker, title and buttons sit on top.
+  function hero() {
+    var H = C.hero, A = H.art, blade = "M50 135.8L53.4 135.3L55.4 138L60 156.4L64.3 159.4L86.3 164L87 159L90.5 159L95.6 164.8L133.6 171.6L131 176.7L92 172.5L87 170.4L59.3 165.7L54.2 160.6L50 144.6Z";
+    function img(f) { return '<img src="' + esc(A + f) + '" alt="" draggable="false">'; }
+    var smoke = "background-image:url('" + esc(A) + "smoke.webp')";
+    return '<section class="rt-hero rt-start" id="rt-top" style="--halo:url(\'' + esc(A) + 'halo.webp\')"><div class="rt-hz" aria-hidden="true">' +
+      '<div class="rt-smoke" data-m="-26" style="' + smoke + '"><i></i></div>' +
+      '<div class="rt-word" data-m="-16"><span>' + H.word.map(esc).join("</span><span>") + "</span></div>" +
+      '<div class="rt-rig"><div class="rt-floor"></div>' +
+        '<div class="rt-lay" data-k="-1">' + img("cabin.webp") + img("cabin-rim.webp") + "</div>" +
+        '<div class="rt-lay" data-k="1">' + img("front.webp") + img("front-rim.webp") +
+          '<i class="rt-pool"></i><i class="rt-pool rt-lb"></i><i class="rt-lamp"></i><i class="rt-lamp rt-lb"></i>' +
+          '<svg class="rt-led" viewBox="0 0 560 342"><path d="' + blade + '"/><path transform="translate(560 0) scale(-1 1)" d="' + blade + '"/></svg>' +
+          '<i class="rt-flare"></i><i class="rt-flare rt-lb"></i></div></div>' +
+      '<div class="rt-smoke rt-s2" style="' + smoke + ';opacity:.16"><i></i></div><div class="rt-hfade"></div></div>' +
+      '<div class="rt-hbar"><div class="rt-wrap">' +
+        '<div class="rt-lights"><span>Headlights: <b>' + esc(H.lights[0].name) + '</b></span><div role="group" aria-label="Headlight colour">' + H.lights.map(function (l, i) {
+          return '<button type="button" style="--c:' + esc(l.color) + '" data-l="' + i + '" aria-label="' + esc(l.name) + '" aria-pressed="' + (i === 0) + '"><i></i></button>'; }).join("") + "</div></div>" +
+        '<div class="rt-hmid"><h1 class="rt-h">' + esc(H.title) + "</h1><p>" + esc(H.text) + "</p></div>" +
+        '<div class="rt-hero-cta"><a class="rt-btn" href="#rt-tiles">Explore the garage</a></div>' +
+      "</div></div></section>";
   }
 
-  function hero() {
-    var b = C.battle, src = b.video ? embedSrc(b.video) : "";
+  // Car turns towards the mouse (or sways by itself on touch screens), lights follow, colours change. Pauses when off screen.
+  function heroMotion(root) {
+    var h = root.querySelector(".rt-hero"); if (!h) return;
+    var L = C.hero.lights, name = h.querySelector(".rt-lights b"), btns = h.querySelectorAll(".rt-lights button");
+    function light(i) {
+      h.style.setProperty("--beam", L[i].color); h.style.setProperty("--tint", i ? "46%" : "14%"); name.textContent = L[i].name;
+      Array.prototype.forEach.call(btns, function (b, n) { b.setAttribute("aria-pressed", n === i); });
+    }
+    light(0);
+    Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener("click", function () { light(i); flash(); track("hero-lights", { color: L[i].name }); }); });
+    var rig = h.querySelector(".rt-rig"), lays = h.querySelectorAll(".rt-lay"), deep = h.querySelectorAll("[data-m]"), hz = h.querySelector(".rt-hz");
+    var tx = 0, ty = 0, x = 0, y = 0, last = -1e4, boost = 0, seen = true, raf = 0, nextBlink = 6500;
+    function flash() { boost = 1; if (RM) boost = 0; }
+    setTimeout(function () { h.classList.remove("rt-start"); }, 1600);
+    if (RM) return;
+    h.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = h.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; last = performance.now();
+    }, { passive: true });
+    h.addEventListener("pointerdown", function (e) { if (!e.target.closest("a,button")) flash(); });
+    function frame(t) {
+      raf = 0; if (!seen || document.hidden) return;
+      if (t - last > 2600) { tx = Math.sin(t / 2300) * .72; ty = Math.sin(t / 3100) * .4; }
+      x += (tx - x) * .07; y += (ty - y) * .07; boost *= .93;
+      if (t > nextBlink) { flash(); nextBlink = t + 7000 + Math.random() * 6000; }
+      var w = rig.offsetWidth / 1000, sc = Math.min(1, Math.max(0, scrollY / h.offsetHeight));
+      rig.style.transform = "perspective(1300px) translate3d(" + (x * 26 * w) + "px," + (y * 7 * w + sc * 40) + "px,0) rotateY(" + (x * 11) + "deg) rotateX(" + (-y * 2.2) + "deg) scale(" + (1 + sc * .16) + ")";
+      Array.prototype.forEach.call(lays, function (l) { var k = +l.getAttribute("data-k"); l.style.transform = "translate3d(" + (x * k * 13 * w) + "px," + (y * k * 3 * w) + "px,0)"; });
+      Array.prototype.forEach.call(deep, function (d) { d.style.transform = "translate3d(" + (x * d.getAttribute("data-m")) + "px," + (y * -6 + sc * -30) + "px,0)"; });
+      hz.style.setProperty("--la", (1 - x * .22 + boost * .9 + sc * .5).toFixed(3)); hz.style.setProperty("--lb", (1 + x * .22 + boost * .9 + sc * .5).toFixed(3));
+      go();
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(frame); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) go(); }).observe(h);
+    document.addEventListener("visibilitychange", go); go();
+  }
+
+  // Sound Battle: full-width tile above the grid. vote() finds its buttons by class.
+  function battleTile() {
+    var b = C.battle;
     function car(side, d) {
-      return '<button class="rt-car rt-' + side + ' rt-rv" style="--i:' + (side === "a" ? 3 : 4) + '" data-side="' + side + '" type="button">' +
-        '<span class="rt-tag">' + side.toUpperCase() + "</span>" +
+      return '<button class="rt-car rt-' + side + '" data-side="' + side + '" type="button"><span class="rt-tag">' + side.toUpperCase() + "</span>" +
         '<h3 class="rt-h">' + esc(d.name) + "</h3><small>" + esc(d.spec) + "</small>" +
         '<span class="rt-pick">Tap to vote &rarr;</span><span class="rt-pct"></span><span class="rt-bar"></span></button>';
     }
-    return '<section class="rt-hero' + (src ? "" : " rt-novid") + '" id="rt-battle"><div class="rt-glow"></div><div class="rt-lines">' + lines() + '</div><div class="rt-wrap"><div class="rt-hero-grid">' +
-      '<div class="rt-hero-top"><div class="rt-kicker rt-rv">Sound Battle #' + esc(b.number) + '</div>' +
-      '<h1 class="rt-h rt-rv" style="--i:1">Which one <span>sounds</span> better?</h1>' +
-      '<p class="rt-rv" style="--i:2">' + (src ? "Turn the sound up, hit play, then pick your winner." : "Two engines. One winner. Pick yours.") + "</p></div>" +
-      (src ? '<div class="rt-hero-vid rt-rv" style="--i:2"><div class="rt-phone rt-pv"><iframe src="' + esc(src) + '" title="Sound Battle #' + esc(b.number) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>' : "") +
-      '<div class="rt-hero-side"><div class="rt-battle">' + car("a", b.a) + '<div class="rt-vs rt-rv" style="--i:3"><span>VS</span></div>' + car("b", b.b) + "</div>" +
-      '<div class="rt-hero-note" aria-live="polite"></div>' +
-      '<div class="rt-hero-cta rt-rv" style="--i:5"><a class="rt-btn rt-ghost" href="#rt-tiles">Explore the garage</a><a class="rt-btn rt-ghost" href="' + esc(C.wallsUrl || "#rt-tiles") + '">Free wallpapers</a></div></div>' +
-      "</div></div></section>";
+    return '<div class="rt-tile rt-bt rt-rv" id="rt-battle" style="--i:0"><div class="rt-bt-l"><div class="rt-kicker">Sound Battle #' + esc(b.number) + "</div>" +
+      '<h2 class="rt-h">Which one <span>sounds</span> better?</h2><p>Turn the sound up, hit play, then pick your winner.</p>' +
+      '<div class="rt-battle">' + car("a", b.a) + '<div class="rt-vs"><span>VS</span></div>' + car("b", b.b) + '</div><div class="rt-hero-note" aria-live="polite"></div></div>' +
+      (b.video ? '<div class="rt-bt-v rt-vid" data-fb="' + esc(b.video) + '"></div>' : "") + "</div>";
   }
 
   function ticker() {
@@ -662,7 +733,7 @@ var RT_HOME = {
         '<div class="rt-tk">Dream Garage</div><div class="rt-ts">You have $1M. Which cars do you buy?</div></a>'
       : '<div class="rt-tile rt-full rt-rv" style="--i:5"><span class="rt-soon">Soon</span>' +
         '<div class="rt-tk">Dream Garage</div><div class="rt-ts">Build your fantasy garage on a budget</div></div>';
-    return '<section class="rt-sec" id="rt-tiles"><div class="rt-wrap">' + head("Explore", "Pick your <span>lane</span>") +
+    return '<section class="rt-sec" id="rt-tiles"><div class="rt-wrap">' + head("Explore", "Pick your <span>lane</span>") + battleTile() +
       '<div class="rt-tiles">' + s + "</div></div></section>";
   }
 
@@ -873,7 +944,7 @@ var RT_HOME = {
 
   function nav(home) {
     var h = home ? "" : (C.homeUrl || "/");
-    return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-battle" : h) + '">REV<b>.</b>THERAPY</a>' +
+    return '<div class="rt-prog"></div><nav class="rt-nav"><div class="rt-wrap"><a class="rt-logo" href="' + (home ? "#rt-top" : h) + '">REV<b>.</b>THERAPY</a>' +
       '<div class="rt-menu">' + (C.vaultUrl ? '<a href="' + esc(C.vaultUrl) + '">Car Vault</a>' : '') + '' + (C.labUrl ? '<a href="' + esc(C.labUrl) + '">Garage Lab</a>' : '') + '<a href="' + (home ? '#rt-games' : esc(C.gamesUrl || (h + '#rt-games'))) + '">Games</a><a href="' + esc(C.wallsUrl || (h + "#rt-tiles")) + '"' + (C.wallsUrl ? ' target="_blank" rel="noopener"' : '') + '>Wallpapers</a><a href="' + esc(C.videosLink || C.socials.tiktok || (h + "#rt-tiles")) + '" target="_blank" rel="noopener">Videos</a><a href="' + esc(C.blogUrl || (h + "#rt-blog")) + '">Blog</a>' +
       (C.gearUrl ? '<a href="' + esc(C.gearUrl) + '">Gear</a>' : "") +
       (C.subscribeUrl ? '<button class="rt-sub rt-menu-sub" type="button">Subscribe by email</button>' : "") + "</div>" +
@@ -1062,8 +1133,11 @@ var RT_HOME = {
     if (home && !home.getAttribute("data-rt")) {
       home.setAttribute("data-rt", "1"); home.className += " rt-root";
       home.innerHTML = nav(true) + hero() + ticker() + tiles() + games() + articles() + gear() + follow();
-      vswipe(home);
+      vswipe(home); heroMotion(home);
       vote(home); observe(home); progress(home); smooth(home);
+      // links like revtherapy.co/#rt-battle: the page is drawn by this script, so jump there ourselves
+      var goTo = /^#rt-[\w-]+$/.test(location.hash) && location.hash !== "#rt-email" && document.getElementById(location.hash.slice(1));
+      if (goTo) setTimeout(function () { scrollTo(0, goTo.getBoundingClientRect().top + scrollY - 80); }, 350);
       var sa = home.querySelector(".rt-showall");
       if (sa) sa.addEventListener("click", function () {
         var g = home.querySelector(".rt-thumbs"); g.classList.add("rt-open");
