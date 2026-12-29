@@ -35,6 +35,12 @@ const RT_PRODUCTS = [
     price:"From $18", rating:4.7, reviews:4600,
     article:"https://www.revtherapy.co/blog/car-emergency-kit#base-kit" },
 
+  { group:"Car Accessories", badge:"Tire Care", name:"Fanttik X8 APEX Tire Inflator",
+    url:"https://link.amazon/B0fKuXkLq", img:"https://m.media-amazon.com/images/I/41MNclE14ZL._AC_.jpg",
+    hook:"Set your PSI, press start, it stops by itself. Cordless, with enough battery to top up four low car tires.",
+    price:"$70", rating:4.9, reviews:50,
+    article:"" },
+
   { group:"Car Accessories", badge:"Emergency", name:"AstroAI Cordless Tire Inflator",
     url:"https://link.amazon/B09GOwwu6", img:"https://i.postimg.cc/B6NvLMHP/tire.jpg",
     hook:"Set your PSI, it inflates and auto-stops. Cordless, with an LED light for flats in the dark.",
