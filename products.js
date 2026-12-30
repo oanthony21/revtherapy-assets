@@ -39,7 +39,7 @@ const RT_PRODUCTS = [
     url:"https://link.amazon/B0fKuXkLq", img:"https://m.media-amazon.com/images/I/41MNclE14ZL._AC_.jpg",
     hook:"Set your PSI, press start, it stops by itself. Cordless, with enough battery to top up four low car tires.",
     price:"$70", rating:4.9, reviews:50,
-    article:"" },
+    article:"https://www.revtherapy.co/blog/fanttik-x8-apex-review" },
 
   { group:"Car Accessories", badge:"Emergency", name:"AstroAI Cordless Tire Inflator",
     url:"https://link.amazon/B09GOwwu6", img:"https://i.postimg.cc/B6NvLMHP/tire.jpg",

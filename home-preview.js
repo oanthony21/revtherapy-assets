@@ -153,6 +153,9 @@ var RT_HOME = {
   // Newest first. The homepage shows the first 6; the blog page shows all of them.
   // img = the article's cover image (right-click the cover on the blog > Copy image address).
   articles: [
+    { title: "The $70 Pump That Tops Up All Four Tires in Your Driveway", tag: "Safety", url: "https://www.revtherapy.co/blog/fanttik-x8-apex-review",
+      img: "https://m.media-amazon.com/images/I/613P25HnihL._AC_SL1500_.jpg",
+      ex: "Set your PSI, press start, it stops by itself. The ad says 17 tires per charge. Here's the real number." },
     { title: "Check Engine Light On But Car Runs Fine? 7 Causes, Ranked by Cost", tag: "Diagnostics", url: "https://www.revtherapy.co/blog/check-engine-light-on-car-runs-fine",
       go: [{ k: "Garage Lab", t: "Loss of power or smoke? Common turbo symptoms", u: "https://lab.revtherapy.co/how-does-a-turbocharger-work/#symptoms" },
            { k: "Garage Lab", t: "How car parts really work, animated", u: "https://lab.revtherapy.co/" },
